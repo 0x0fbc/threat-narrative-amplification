@@ -1,0 +1,90 @@
+{
+  "status": "frozen before new main outcomes",
+  "protocol_version": "2.0",
+  "date": "2026-10-31",
+  "nominal_new_executions": 62560,
+  "replication_amendment": null,
+  "pilot_acceptance": {
+    "status": "passed",
+    "scope": "Implementation pilot and invariants only; no scientific regime estimates.",
+    "pilot_executions": 6080,
+    "main_study_executions": 0,
+    "checks": {
+      "all_module_result_rows": 6080,
+      "source_alias_equivalences": 1744,
+      "fixed_w_full_trajectories": 288,
+      "direct_monotone_and_belief_decompositions": 108,
+      "fair_async_terminal_checks": 24,
+      "independent_repeat_digest": true
+    },
+    "numerical_saturation_totals": {
+      "belief_zero": 0,
+      "belief_one": 0,
+      "propensity_zero": 0,
+      "propensity_one": 0
+    },
+    "scientific_results_sha256": "b08c93168bf854dd4876a2774e1bd055616b7648c6f68c08e407c8296583359a"
+  },
+  "main_degree_chain_preflight": {
+    "chains": 20,
+    "targets": 40,
+    "cascade_outcomes": 0
+  },
+  "source_hashes": {
+    "analysis_plan.py": "1e453123ff3e7007c5019cb67b8d9b2c6c54e391eadd0584afb4ac13b409e470",
+    "design.py": "998de3fee86fe2b71032ea28320f8885e598d0da6ccf89b91197c55eaac280ea",
+    "model.py": "f19affad4a2a1135a00af25e063d9b3dd95eebc5dab09453f2d153e96851d13b",
+    "networks.py": "27ecd12c850786f7805560e433205b1ed0ec53ea0b03778c050bebb3ad8555ea",
+    "population.py": "d83d2b7164a4ed5d2e05b55d064b81916058c6e74a9f516274656b3061042368",
+    "runner.py": "c5d3ac9cbcefba106a2c00451fe4bb810c7ea595c34cc8ef4f82c871c463ecc7",
+    "test_analysis_plan.py": "59a2842a13d79d8fb7faa5e25c6eb714b98dcc28b32011ed9c85c4ac27f7a5d4",
+    "test_equation_oracle.py": "e509050fd816bd3010f1211dd6e019b0d5beeba23331f7e8f565ef1c18843ae0",
+    "test_model.py": "ae7a1341f3e8ae118541523d9d674b09b9a9683f108e7ce7fb087703dd888dd3",
+    "test_networks.py": "650c1ddabedd4f19329f6b9e7cb890221362ebb925e098bf5a4ea7eea2c33026",
+    "test_population_design.py": "2c4d4ecfc3f9b0a1a58c3b4148667d17dd99b73e9a5aa9c4db8f035e8afa1b65",
+    "test_runner.py": "99570193db05e5a926c1af000b1d031bb75a23e74c80f2cd71fb3cd2a4678c33",
+    "verify_pilot.py": "4db274f6ded52195aa0fea1fed9ebef8d88a8138e6ba3c47b52196716fd8e2c2"
+  },
+  "seed_schema": {
+    "version": 2,
+    "master_entropy": [
+      20261031,
+      2
+    ],
+    "families": {
+      "main": 10,
+      "pilot": 20,
+      "verification": 30
+    },
+    "kinds": {
+      "graph": 1,
+      "prior": 2,
+      "sensitivity": 3,
+      "threshold": 4,
+      "seed_A": 5,
+      "seed_B": 6,
+      "label_shuffle": 7,
+      "rewiring": 8,
+      "asynchronous_order": 9
+    },
+    "key_order": [
+      "master0",
+      "version",
+      "family",
+      "kind",
+      "N",
+      "graph_id",
+      "behavior_draw",
+      "extra_integers"
+    ],
+    "graph_extras": [
+      "round(expected_degree*1000)",
+      "round(mixing*10000)"
+    ],
+    "actor_pairing": "Actor keys exclude mixing, claim cues, coefficients, and mechanism.",
+    "prior_pairing": "Prior-shape parameters change the Beta draw only; every other trait has its own stream."
+  },
+  "analysis_plan_sha256": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+  "execution_plan_sha256": "a1c208a1f064f5e5d43c08d6cef0413ef42c90eab2d0b301d6a27142d36de2a4",
+  "protocol_design_sha256": "bc46c892163c1d8f2e5d6033645473557042b23bc1cc857593fbe357cc89a87b"
+}

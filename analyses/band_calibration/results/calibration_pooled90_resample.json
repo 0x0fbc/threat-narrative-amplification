@@ -1,0 +1,100 @@
+{
+  "units": 30,
+  "population_units": 90,
+  "contrasts": 792,
+  "mode": "pooled90_resample",
+  "replications": 1000,
+  "replicates": 5000,
+  "nominal": 0.95,
+  "coverage": {
+    "fixed_SE": 0.619,
+    "studentized": 0.984
+  },
+  "finite_fraction": {
+    "fixed_SE": 1.0,
+    "studentized": 1.0
+  },
+  "monte_carlo_se": 0.006892024376045114,
+  "distinct_population_rows_per_sample": {
+    "mean": 25.501,
+    "min": 20,
+    "max": 30
+  },
+  "seconds": 1904.333596320008,
+  "observed_coverage_se": {
+    "fixed_SE": 0.015357050498061143,
+    "studentized": 0.00396787096564392
+  },
+  "coverage_given_finite": {
+    "fixed_SE": 0.619,
+    "studentized": 0.984
+  },
+  "calibration_seed": 11220402,
+  "stand_in_population": {
+    "description": "STAND-IN population: 90 observed blocks stacked from original, confirmation_91 and confirmation_92 (not pooled parameter estimates)",
+    "shape": [
+      90,
+      792
+    ],
+    "stack_order": [
+      "original_sensitivity",
+      "confirmation_91",
+      "confirmation_92"
+    ],
+    "datasets": {
+      "original_sensitivity": {
+        "shape": [
+          30,
+          792
+        ],
+        "m1_rows": 25920,
+        "all_rows": 62560,
+        "results_jsonl_sha256": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+        "primary_block_matrix_npy_sha256": "b7940734617e8e73487f8a4e44813faa76b2eadbf1926c32d1d3de9dd74f0792",
+        "rebuilt_equals_archived_npy": true
+      },
+      "confirmation_91": {
+        "shape": [
+          30,
+          792
+        ],
+        "m1_rows": 25920,
+        "all_rows": 25920,
+        "results_jsonl_sha256": "d50a6ab0cc21c9fd0307f75656b31319260d64406dc17803fa0d7f6ff94b10ec",
+        "primary_block_matrix_npy_sha256": "f3129d193884788df0d4707723129b12ce723d1f08b994f3b5c04bfc08860d81",
+        "rebuilt_equals_archived_npy": true
+      },
+      "confirmation_92": {
+        "shape": [
+          30,
+          792
+        ],
+        "m1_rows": 25920,
+        "all_rows": 25920,
+        "results_jsonl_sha256": "531e7338cbbe31ef8eaa81f6ff8c713531f5cda57d1d0b20f378ad58190f957e",
+        "primary_block_matrix_npy_sha256": "552c559d1e94f992b3a7642e02071d80499a8728ed0e88cc8c976b8da342acb0",
+        "rebuilt_equals_archived_npy": true
+      }
+    }
+  },
+  "code_sha256": {
+    "bands.py": "a3159e60df622aa014da2d60436d683ebfc356bd775dffcb5b017f7796625496",
+    "calibrate_original_bands.py": "e047924c0e4934b6068d9aa3158c4f7d501068d91ec2b25a9228b94245073b8e",
+    "results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+    "prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "cpu_affinity": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  }
+}

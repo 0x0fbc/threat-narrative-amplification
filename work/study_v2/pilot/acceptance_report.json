@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "Implementation pilot and invariants only; no scientific regime estimates.",
+  "pilot_executions": 6080,
+  "main_study_executions": 0,
+  "checks": {
+    "all_module_result_rows": 6080,
+    "source_alias_equivalences": 1744,
+    "fixed_w_full_trajectories": 288,
+    "direct_monotone_and_belief_decompositions": 108,
+    "fair_async_terminal_checks": 24,
+    "independent_repeat_digest": true
+  },
+  "numerical_saturation_totals": {
+    "belief_zero": 0,
+    "belief_one": 0,
+    "propensity_zero": 0,
+    "propensity_one": 0
+  },
+  "scientific_results_sha256": "b08c93168bf854dd4876a2774e1bd055616b7648c6f68c08e407c8296583359a"
+}

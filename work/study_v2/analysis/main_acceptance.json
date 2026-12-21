@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "scope": "Independent acceptance audit of the completed new study; no scientific regime selection or effect summaries.",
+  "result_rows": 62560,
+  "complete_expected_run_id_inventory": true,
+  "module_counts": {
+    "M1": 25920,
+    "M2": 5760,
+    "M3": 4320,
+    "M4": 2880,
+    "M5": 2880,
+    "M6": 1920,
+    "M7": 1440,
+    "M8": 2880,
+    "M9": 2880,
+    "M10": 1440,
+    "M11": 8960,
+    "M12": 1280
+  },
+  "unique_run_ids": 62560,
+  "all_declared_source_hashes_match_preoutcome_freeze": true,
+  "frozen_execution_analysis_and_protocol_hashes_match": true,
+  "physical_design_matches_code_registry": true,
+  "scientific_results_sha256": "1b63a3b7c7b648f9b919b42904c039dd5a09275b4d850825df1931062621adc0",
+  "manifest_digest_matches_recomputed_rows": true,
+  "finite_bounds_and_weighted_denominator_rows_checked": 62560,
+  "numerical_saturation_totals": {
+    "belief_one": 0,
+    "belief_zero": 0,
+    "propensity_one": 0,
+    "propensity_zero": 0
+  },
+  "fixed_w_public_scalar_comparisons": 2880,
+  "fixed_w_scope": "All recorded transmission scalars; full node trajectories were checked separately in the pilot.",
+  "direct_only_monotonicity_comparisons": 6480,
+  "direct_only_metrics_checked": [
+    "total and both community amplification",
+    "total exposure",
+    "congruent community mean belief"
+  ],
+  "supportive_q_global_belief_nondec_comparisons": 4320,
+  "degree_chain_metadata_records_matching_preflight": 40,
+  "degree_chain_graphs_independently_regenerated": 40,
+  "degree_chain_regeneration_checks": [
+    "exact actor degree vectors",
+    "edge-count flags",
+    "digests",
+    "complete metadata agreement"
+  ],
+  "graph_provenance_records": 390,
+  "population_provenance_records": 300
+}

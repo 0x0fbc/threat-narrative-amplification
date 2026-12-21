@@ -1,0 +1,58 @@
+{
+  "specification_id": "2026-11-28-supplementary-analyses-and-diagnostics",
+  "date_local": "2026-11-28",
+  "timezone": "America/Chicago",
+  "recorded_iso": "2026-11-28T17:36:30-06:00",
+  "scope_rule": "Preserves all simulation runs and archived files under work/ untouched (62,560 main-design executions, 51,840 confirmation executions, and 12,960 direct-pathway replays). All extraction, replay, and coverage-diagnostic outputs live under analyses/.",
+  "analyses": {
+    "saved_extractions": {
+      "description": "Read-only extractions from archived replication files (analysis_results.json, counts_by_mode.csv, counts_by_beta_mode.csv, studentization_classification_changes.csv, original/confirmation_91/confirmation_92 analysis.json, results.jsonl).",
+      "outputs": [
+        "analyses/results/primary_studentized_summary.json",
+        "analyses/results/independent_margins.json",
+        "analyses/results/controls_summary.json",
+        "analyses/results/supporting_and_estimand_anchors.json"
+      ],
+      "estimands": [
+        "All three samples (Original, Fresh 91, Fresh 92) fixed-SE and studentized counts by mode and beta_N at margins 0.01, 0.02, 0.05 (joint dissociation, belief decrease, approximately_unchanged_belief standalone and joint, unresolved counts, max half-widths).",
+        "Independent (delta_R, delta_B) in {0.01, 0.02, 0.05}^2 reclassification of stored Original, Fresh 91, and Fresh 92 bands (fixed-SE and studentized).",
+        "Stored studentized anchor and mixing-interaction bands plus 48 reweighting mixing-interaction estimates and bands.",
+        "Complete disaggregated M2-M12 control summaries (within-control counts, matched M1 references, control-minus-main contrasts, M7 mode split and component effects, M10 denominator aliases and component ranges, M11 14-factor table, M12 kappa vs eta table), exact infinite-maximum probabilities (including primary), and deterministic Bonferroni-t sensitivity for M2-M12.",
+        "Prior mean belief, D=0 and D=1 absolute levels, community belief effects B_A/B_B, community-B amplification C, low-belief amplification U (population denominator and conditional among amplifiers), and overall exposure at the mixing anchors and mu=0, q=0.8 ceiling exception.",
+        "Descriptive check across the 9-point mu grid for interior mixing maxima."
+      ]
+    },
+    "m4_fixed_w_and_m5_m6_diffs": {
+      "description": "Descriptive extraction of M4 paired threat contrasts at w=4 and same-beta_N M1-vs-M4 comparison on the first 20 matched blocks, plus descriptive M5/M6 cross-mixing point differences.",
+      "pairing_rule": "Pair each M4 allocation (beta_N, alpha_N) in {(0,4),(0.5,3.5),(1,3),(2.5,1.5)} with its own D=0 baseline on graph_ids 0..19, draws 0..1 (using matched M1 blocks 0..19 for the beta_N=2.5 reference). Verify Proposition 4 invariance of Delta_R across allocations within 1e-12.",
+      "output": "analyses/results/m4_fixed_w_contrasts.json"
+    },
+    "combined_pathway_replay": {
+      "description": "Deterministic agent-level replay of the main M1 sample for the combined pathway (D=0 neither alias vs D=1 both) at the mixing anchors (beta_N=2.5, q=0.8, mu in {0.02, 0.15, 0.50}; 3 anchors x 30 blocks x 2 draws = 180 pairs = 360 executions), using DataFactory('main') and execute(..., keep_nodes=True).",
+      "decomposition_rule": "Partition nonseeds into common (E_L cap E_H), gained (E_H \\ E_L), and lost (E_L \\ E_H). Split common-exposure belief change into cue contribution and relay contribution via both exact orderings (cue-first and relay-first) and their symmetric midpoint average. Record community-A and community-B exposure fractions and community-specific decomposition terms. Require reconciliation to stored results.jsonl mean_belief, share_rate, and exposure_rate within 1e-12.",
+      "output": "analyses/results/combined_pathway_replay.json"
+    },
+    "band_calibration": {
+      "description": "Stand-in primary-band coverage diagnostic package (calibrate_original_bands.py and bands.py) under analyses/band_calibration/ with recorded code hashes.",
+      "calibration_parameters": {
+        "modes": [
+          "resample",
+          "gaussian"
+        ],
+        "replications": 1000,
+        "bootstrap_replicates": 5000,
+        "seed": 11220401,
+        "matrix": "30 x 792 original primary contrast block matrix",
+        "pooled_90_standin": {
+          "enabled": true,
+          "description": "Stand-in population stacking the 90 observed blocks across original, confirmation_91, and confirmation_92 (never pooled parameter estimates) to test whether repeated-row ties drive the 30-block resample result; draws synthetic 30-block samples of 792 contrasts with 5,000 inner resamples over 1,000 replications.",
+          "seed": 11220402
+        }
+      },
+      "outputs": [
+        "analyses/band_calibration/results/original_band_calibration.json",
+        "analyses/band_calibration/results/pooled90_standin_calibration.json"
+      ]
+    }
+  }
+}

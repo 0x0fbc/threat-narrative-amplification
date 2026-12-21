@@ -1,0 +1,5995 @@
+{
+ "provenance": {
+  "specification": "analyses/analysis_specification.json",
+  "specification_sha256": "fe167ec5a2bb95e82cb973c5adf72be4914bd83089bb2f117afec762152dd918",
+  "input_sha256": {
+   "work/study_v2/main/analysis/analysis_results.json": "89db34583dacac2f08fd51115b3c9457e50876d5e732f28fde990d81dd44c7bc",
+   "work/study_v2/prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+   "work/study_v2/prospective_execution_plan.json": "a1c208a1f064f5e5d43c08d6cef0413ef42c90eab2d0b301d6a27142d36de2a4",
+   "work/study_v2/main/results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+   "work/manuscript/statistics/counts_by_mode.csv": "7e9996a780725d84d25c288b70f4467575bea79c0cff1bc1a6ef2b9c780f3b6f",
+   "work/manuscript/statistics/counts_by_beta_mode.csv": "9f79912584564a92c89a4523fe9b31b4fca9d1cf6e0b84f47e8b80d1e7dfc4b7",
+   "work/manuscript/statistics/studentization_classification_changes.csv": "80b0f8f7bd45a18ea8de19aa1dc9a4052e1c75ec6315e7764f919ebe45070848",
+   "work/manuscript/statistics/critical_values.csv": "fe5bc37c8278764c0af44ea2b31f098a4a78b1ec7780f1ee41ab7b677184ce8a",
+   "work/manuscript/statistics/original_sensitivity/analysis.json": "b8dda37d73e61b0b2aa9aeaa3ad82b3d6c9107ae093901d2e30790c8d50b6f41",
+   "work/manuscript/statistics/confirmation_91/analysis.json": "d30bc00745d164e9a52ac7285b340850fe7691f08043fb94981b31927a56f397",
+   "work/manuscript/statistics/confirmation_92/analysis.json": "3f59a8df76415619b45ac20308b0d5d07729ef6523cc469a801530d4bc3b71af"
+  },
+  "code_sha256": {
+   "analyses/extract_saved_summaries.py": "fcf1273dc8e1f72895d404efbea31cc6eeec2e3d1f3dcdf178f556e66f0e9e76",
+   "analyses/analysis_common.py": "c1463e5e766ce7472c4ea92b57d2fbf3589cbe196801a0c645201b5cb27a399b"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scope": "descriptive, simulator-internal"
+ },
+ "definitions": {
+  "joint_dissociation": "R_lower > delta_R and B_upper < delta_B",
+  "joint_and_approx_equivalence": "R_lower > delta_R and B_lower > -delta_B and B_upper < delta_B (strict)",
+  "joint_and_belief_decrease": "R_lower > delta_R and B_upper < 0",
+  "standalone_approx_equivalence_strict": "B_lower > -delta_B and B_upper < delta_B",
+  "standalone_material_amplification": "R_lower > delta_R",
+  "note": "Strict inequalities as specified for the independent grid; diagonal cells are cross-checked against the stored (non-strict approx-equivalence) counts and any tie would appear as a diagonal difference."
+ },
+ "datasets": {
+  "original": {
+   "fixed_SE": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 83,
+       "joint_dissociation": 97,
+       "joint_and_approx_equivalence": 53,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 66,
+       "joint_dissociation": 88,
+       "joint_and_approx_equivalence": 44,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 9,
+       "joint_and_approx_equivalence": 9,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 146,
+       "joint_dissociation": 133,
+       "joint_and_approx_equivalence": 102,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 51,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 121,
+       "joint_dissociation": 116,
+       "joint_and_approx_equivalence": 85,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 75,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 17,
+       "joint_and_approx_equivalence": 17,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 262,
+       "joint_dissociation": 189,
+       "joint_and_approx_equivalence": 189,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 163,
+       "joint_and_approx_equivalence": 163,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 26,
+       "joint_and_approx_equivalence": 26,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 83,
+       "joint_dissociation": 96,
+       "joint_and_approx_equivalence": 52,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 66,
+       "joint_dissociation": 87,
+       "joint_and_approx_equivalence": 43,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 9,
+       "joint_and_approx_equivalence": 9,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 146,
+       "joint_dissociation": 127,
+       "joint_and_approx_equivalence": 96,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 51,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 121,
+       "joint_dissociation": 112,
+       "joint_and_approx_equivalence": 81,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 75,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 262,
+       "joint_dissociation": 182,
+       "joint_and_approx_equivalence": 182,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 159,
+       "joint_and_approx_equivalence": 159,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 23,
+       "joint_and_approx_equivalence": 23,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 83,
+       "joint_dissociation": 92,
+       "joint_and_approx_equivalence": 50,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 26,
+        "joint_and_approx_equivalence": 26,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 66,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 66,
+       "joint_dissociation": 85,
+       "joint_and_approx_equivalence": 43,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 63,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 146,
+       "joint_dissociation": 122,
+       "joint_and_approx_equivalence": 93,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 79,
+        "joint_and_approx_equivalence": 50,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 121,
+       "joint_dissociation": 109,
+       "joint_and_approx_equivalence": 80,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 73,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 262,
+       "joint_dissociation": 175,
+       "joint_and_approx_equivalence": 175,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 93,
+        "joint_and_approx_equivalence": 93,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 155,
+       "joint_and_approx_equivalence": 155,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 20,
+       "joint_and_approx_equivalence": 20,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   },
+   "studentized": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 223,
+       "approx_equivalence_standalone": 77,
+       "joint_dissociation": 92,
+       "joint_and_approx_equivalence": 47,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 24,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 7,
+        "approx_equivalence_standalone": 30,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 68,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 61,
+       "joint_dissociation": 84,
+       "joint_and_approx_equivalence": 39,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 20,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 19,
+        "joint_dissociation": 64,
+        "joint_and_approx_equivalence": 19,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 223,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 128,
+       "joint_and_approx_equivalence": 95,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 7,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 111,
+       "joint_and_approx_equivalence": 78,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 17,
+       "joint_and_approx_equivalence": 17,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 223,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 186,
+       "joint_and_approx_equivalence": 186,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 7,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 160,
+       "joint_and_approx_equivalence": 160,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 26,
+       "joint_and_approx_equivalence": 26,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 217,
+       "approx_equivalence_standalone": 77,
+       "joint_dissociation": 92,
+       "joint_and_approx_equivalence": 47,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 24,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 30,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 68,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 192,
+       "approx_equivalence_standalone": 61,
+       "joint_dissociation": 84,
+       "joint_and_approx_equivalence": 39,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 20,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 19,
+        "joint_dissociation": 64,
+        "joint_and_approx_equivalence": 19,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 217,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 124,
+       "joint_and_approx_equivalence": 91,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 192,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 109,
+       "joint_and_approx_equivalence": 76,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 217,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 180,
+       "joint_and_approx_equivalence": 180,
+       "joint_and_belief_decrease": 45
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 192,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 157,
+       "joint_and_approx_equivalence": 157,
+       "joint_and_belief_decrease": 44
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 44
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 23,
+       "joint_and_approx_equivalence": 23,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 77,
+       "joint_dissociation": 89,
+       "joint_and_approx_equivalence": 46,
+       "joint_and_belief_decrease": 43
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 24,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 30,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 43
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 61,
+       "joint_dissociation": 82,
+       "joint_and_approx_equivalence": 39,
+       "joint_and_belief_decrease": 42
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 20,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 19,
+        "joint_dissociation": 62,
+        "joint_and_approx_equivalence": 19,
+        "joint_and_belief_decrease": 42
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 120,
+       "joint_and_approx_equivalence": 89,
+       "joint_and_belief_decrease": 43
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 42,
+        "joint_and_approx_equivalence": 42,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 78,
+        "joint_and_approx_equivalence": 47,
+        "joint_and_belief_decrease": 43
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 107,
+       "joint_and_approx_equivalence": 76,
+       "joint_and_belief_decrease": 42
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 42
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 175,
+       "joint_and_approx_equivalence": 175,
+       "joint_and_belief_decrease": 43
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 93,
+        "joint_and_approx_equivalence": 93,
+        "joint_and_belief_decrease": 43
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 155,
+       "joint_and_approx_equivalence": 155,
+       "joint_and_belief_decrease": 42
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 42
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 20,
+       "joint_and_approx_equivalence": 20,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "confirmation_91": {
+   "fixed_SE": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 88,
+       "joint_dissociation": 102,
+       "joint_and_approx_equivalence": 58,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 32,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 73,
+        "joint_and_approx_equivalence": 29,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 72,
+       "joint_dissociation": 94,
+       "joint_and_approx_equivalence": 50,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 143,
+       "joint_dissociation": 133,
+       "joint_and_approx_equivalence": 100,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 45,
+        "joint_dissociation": 45,
+        "joint_and_approx_equivalence": 45,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 116,
+       "joint_and_approx_equivalence": 83,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 37,
+        "joint_dissociation": 37,
+        "joint_and_approx_equivalence": 37,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 17,
+       "joint_and_approx_equivalence": 17,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 261,
+       "joint_dissociation": 189,
+       "joint_and_approx_equivalence": 189,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 82,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 227,
+       "joint_dissociation": 163,
+       "joint_and_approx_equivalence": 163,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 70,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 26,
+       "joint_and_approx_equivalence": 26,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 88,
+       "joint_dissociation": 100,
+       "joint_and_approx_equivalence": 56,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 32,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 73,
+        "joint_and_approx_equivalence": 29,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 72,
+       "joint_dissociation": 92,
+       "joint_and_approx_equivalence": 48,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 143,
+       "joint_dissociation": 127,
+       "joint_and_approx_equivalence": 94,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 45,
+        "joint_dissociation": 45,
+        "joint_and_approx_equivalence": 45,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 112,
+       "joint_and_approx_equivalence": 79,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 37,
+        "joint_dissociation": 37,
+        "joint_and_approx_equivalence": 37,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 261,
+       "joint_dissociation": 182,
+       "joint_and_approx_equivalence": 182,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 82,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 227,
+       "joint_dissociation": 159,
+       "joint_and_approx_equivalence": 159,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 70,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 23,
+       "joint_and_approx_equivalence": 23,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 88,
+       "joint_dissociation": 97,
+       "joint_and_approx_equivalence": 55,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 27,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 32,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 70,
+        "joint_and_approx_equivalence": 28,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 72,
+       "joint_dissociation": 90,
+       "joint_and_approx_equivalence": 48,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 67,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 143,
+       "joint_dissociation": 122,
+       "joint_and_approx_equivalence": 91,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 45,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 78,
+        "joint_and_approx_equivalence": 47,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 109,
+       "joint_and_approx_equivalence": 78,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 37,
+        "joint_dissociation": 37,
+        "joint_and_approx_equivalence": 37,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 261,
+       "joint_dissociation": 175,
+       "joint_and_approx_equivalence": 175,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 82,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 93,
+        "joint_and_approx_equivalence": 93,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 227,
+       "joint_dissociation": 155,
+       "joint_and_approx_equivalence": 155,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 70,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 20,
+       "joint_and_approx_equivalence": 20,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   },
+   "studentized": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 81,
+       "joint_dissociation": 95,
+       "joint_and_approx_equivalence": 51,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 65,
+       "joint_dissociation": 87,
+       "joint_and_approx_equivalence": 43,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 21,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 131,
+       "joint_and_approx_equivalence": 98,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 114,
+       "joint_and_approx_equivalence": 81,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 39,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 17,
+       "joint_and_approx_equivalence": 17,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 260,
+       "joint_dissociation": 189,
+       "joint_and_approx_equivalence": 189,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 81,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 226,
+       "joint_dissociation": 163,
+       "joint_and_approx_equivalence": 163,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 69,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 26,
+       "joint_and_approx_equivalence": 26,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 218,
+       "approx_equivalence_standalone": 81,
+       "joint_dissociation": 94,
+       "joint_and_approx_equivalence": 50,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 193,
+       "approx_equivalence_standalone": 65,
+       "joint_dissociation": 86,
+       "joint_and_approx_equivalence": 42,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 21,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 8,
+       "joint_and_approx_equivalence": 8,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 218,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 125,
+       "joint_and_approx_equivalence": 92,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 193,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 110,
+       "joint_and_approx_equivalence": 77,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 39,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 218,
+       "approx_equivalence_standalone": 260,
+       "joint_dissociation": 181,
+       "joint_and_approx_equivalence": 181,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 81,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 193,
+       "approx_equivalence_standalone": 226,
+       "joint_dissociation": 158,
+       "joint_and_approx_equivalence": 158,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 69,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 23,
+       "joint_and_approx_equivalence": 23,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 211,
+       "approx_equivalence_standalone": 81,
+       "joint_dissociation": 90,
+       "joint_and_approx_equivalence": 49,
+       "joint_and_belief_decrease": 48
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 104,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 46
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 189,
+       "approx_equivalence_standalone": 65,
+       "joint_dissociation": 83,
+       "joint_and_approx_equivalence": 42,
+       "joint_and_belief_decrease": 47
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 21,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 93,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 62,
+        "joint_and_approx_equivalence": 21,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 16,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 211,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 120,
+       "joint_and_approx_equivalence": 90,
+       "joint_and_belief_decrease": 48
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 104,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 77,
+        "joint_and_approx_equivalence": 47,
+        "joint_and_belief_decrease": 46
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 189,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 107,
+       "joint_and_approx_equivalence": 77,
+       "joint_and_belief_decrease": 47
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 39,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 93,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 71,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 211,
+       "approx_equivalence_standalone": 260,
+       "joint_dissociation": 174,
+       "joint_and_approx_equivalence": 174,
+       "joint_and_belief_decrease": 48
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 81,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 104,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 92,
+        "joint_and_approx_equivalence": 92,
+        "joint_and_belief_decrease": 46
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 189,
+       "approx_equivalence_standalone": 226,
+       "joint_dissociation": 154,
+       "joint_and_approx_equivalence": 154,
+       "joint_and_belief_decrease": 47
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 69,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 93,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 45
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 20,
+       "joint_and_approx_equivalence": 20,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "confirmation_92": {
+   "fixed_SE": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 85,
+       "joint_dissociation": 99,
+       "joint_and_approx_equivalence": 55,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 28,
+        "joint_dissociation": 28,
+        "joint_and_approx_equivalence": 28,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 26,
+        "joint_dissociation": 70,
+        "joint_and_approx_equivalence": 26,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 68,
+       "joint_dissociation": 90,
+       "joint_and_approx_equivalence": 46,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 66,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 9,
+       "joint_and_approx_equivalence": 9,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 144,
+       "joint_dissociation": 133,
+       "joint_and_approx_equivalence": 101,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 49,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 115,
+       "joint_and_approx_equivalence": 83,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 42,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 42,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 26,
+       "joint_dissociation": 18,
+       "joint_and_approx_equivalence": 18,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 226,
+       "approx_equivalence_standalone": 263,
+       "joint_dissociation": 190,
+       "joint_and_approx_equivalence": 190,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 84,
+        "joint_dissociation": 84,
+        "joint_and_approx_equivalence": 84,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 10,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 198,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 163,
+       "joint_and_approx_equivalence": 163,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 6,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 35,
+       "joint_dissociation": 27,
+       "joint_and_approx_equivalence": 27,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 12,
+        "joint_and_approx_equivalence": 12,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 220,
+       "approx_equivalence_standalone": 85,
+       "joint_dissociation": 99,
+       "joint_and_approx_equivalence": 55,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 28,
+        "joint_dissociation": 28,
+        "joint_and_approx_equivalence": 28,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 26,
+        "joint_dissociation": 70,
+        "joint_and_approx_equivalence": 26,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 68,
+       "joint_dissociation": 90,
+       "joint_and_approx_equivalence": 46,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 66,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 9,
+       "joint_and_approx_equivalence": 9,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 220,
+       "approx_equivalence_standalone": 144,
+       "joint_dissociation": 127,
+       "joint_and_approx_equivalence": 95,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 44,
+        "joint_and_approx_equivalence": 44,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 49,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 112,
+       "joint_and_approx_equivalence": 80,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 42,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 42,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 26,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 220,
+       "approx_equivalence_standalone": 263,
+       "joint_dissociation": 184,
+       "joint_and_approx_equivalence": 184,
+       "joint_and_belief_decrease": 54
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 84,
+        "joint_dissociation": 84,
+        "joint_and_approx_equivalence": 84,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 52
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 195,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 160,
+       "joint_and_approx_equivalence": 160,
+       "joint_and_belief_decrease": 53
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 51
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 35,
+       "joint_dissociation": 24,
+       "joint_and_approx_equivalence": 24,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 12,
+        "joint_and_approx_equivalence": 12,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 85,
+       "joint_dissociation": 94,
+       "joint_and_approx_equivalence": 52,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 28,
+        "joint_dissociation": 27,
+        "joint_and_approx_equivalence": 27,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 31,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 26,
+        "joint_dissociation": 67,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 68,
+       "joint_dissociation": 87,
+       "joint_and_approx_equivalence": 45,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 23,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 23,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 64,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 17,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 5,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 144,
+       "joint_dissociation": 121,
+       "joint_and_approx_equivalence": 91,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 44,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 51,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 49,
+        "joint_dissociation": 78,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 118,
+       "joint_dissociation": 108,
+       "joint_and_approx_equivalence": 78,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 36,
+        "joint_dissociation": 36,
+        "joint_and_approx_equivalence": 36,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 42,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 42,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 26,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 263,
+       "joint_dissociation": 176,
+       "joint_and_approx_equivalence": 176,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 84,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 93,
+        "joint_and_approx_equivalence": 93,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 228,
+       "joint_dissociation": 155,
+       "joint_and_approx_equivalence": 155,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 71,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 35,
+       "joint_dissociation": 21,
+       "joint_and_approx_equivalence": 21,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   },
+   "studentized": {
+    "deltaR=0.01|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 225,
+       "approx_equivalence_standalone": 78,
+       "joint_dissociation": 94,
+       "joint_and_approx_equivalence": 49,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 9,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 197,
+       "approx_equivalence_standalone": 63,
+       "joint_dissociation": 87,
+       "joint_and_approx_equivalence": 42,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 5,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 15,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 3,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 225,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 130,
+       "joint_and_approx_equivalence": 97,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 9,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 197,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 113,
+       "joint_and_approx_equivalence": 80,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 5,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 17,
+       "joint_and_approx_equivalence": 17,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.01|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 225,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 188,
+       "joint_and_approx_equivalence": 188,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 9,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 9,
+        "joint_and_approx_equivalence": 9,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 197,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 162,
+       "joint_and_approx_equivalence": 162,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 5,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 5,
+        "joint_and_approx_equivalence": 5,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 28,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 26,
+       "joint_and_approx_equivalence": 26,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 4,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 78,
+       "joint_dissociation": 94,
+       "joint_and_approx_equivalence": 49,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 69,
+        "joint_and_approx_equivalence": 24,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 63,
+       "joint_dissociation": 87,
+       "joint_and_approx_equivalence": 42,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 65,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 15,
+       "joint_dissociation": 7,
+       "joint_and_approx_equivalence": 7,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 3,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 4,
+        "joint_and_approx_equivalence": 4,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 125,
+       "joint_and_approx_equivalence": 92,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 43,
+        "joint_and_approx_equivalence": 43,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 81,
+        "joint_and_approx_equivalence": 48,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 110,
+       "joint_and_approx_equivalence": 77,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 74,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 15,
+       "joint_and_approx_equivalence": 15,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 8,
+        "joint_and_approx_equivalence": 8,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.02|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 219,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 182,
+       "joint_and_approx_equivalence": 182,
+       "joint_and_belief_decrease": 52
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 3,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 108,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 96,
+        "joint_and_approx_equivalence": 96,
+        "joint_and_belief_decrease": 50
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 194,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 159,
+       "joint_and_approx_equivalence": 159,
+       "joint_and_belief_decrease": 51
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 2,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 2,
+        "joint_and_approx_equivalence": 2,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 85,
+        "joint_and_approx_equivalence": 85,
+        "joint_and_belief_decrease": 49
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 25,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 23,
+       "joint_and_approx_equivalence": 23,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 1,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 1,
+        "joint_and_approx_equivalence": 1,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 12,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 11,
+        "joint_and_approx_equivalence": 11,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.01": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 78,
+       "joint_dissociation": 91,
+       "joint_and_approx_equivalence": 48,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 25,
+        "joint_dissociation": 25,
+        "joint_and_approx_equivalence": 25,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 29,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 24,
+        "joint_dissociation": 66,
+        "joint_and_approx_equivalence": 23,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 63,
+       "joint_dissociation": 85,
+       "joint_and_approx_equivalence": 42,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 22,
+        "joint_dissociation": 22,
+        "joint_and_approx_equivalence": 22,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 21,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 20,
+        "joint_dissociation": 63,
+        "joint_and_approx_equivalence": 20,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 15,
+       "joint_dissociation": 6,
+       "joint_and_approx_equivalence": 6,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 3,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 4,
+        "joint_dissociation": 3,
+        "joint_and_approx_equivalence": 3,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.02": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 141,
+       "joint_dissociation": 120,
+       "joint_and_approx_equivalence": 89,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 43,
+        "joint_dissociation": 42,
+        "joint_and_approx_equivalence": 42,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 50,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 48,
+        "joint_dissociation": 78,
+        "joint_and_approx_equivalence": 47,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 116,
+       "joint_dissociation": 107,
+       "joint_and_approx_equivalence": 76,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 35,
+        "joint_dissociation": 35,
+        "joint_and_approx_equivalence": 35,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 40,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 41,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 41,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 25,
+       "joint_dissociation": 13,
+       "joint_and_approx_equivalence": 13,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 8,
+        "joint_dissociation": 7,
+        "joint_and_approx_equivalence": 7,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 10,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 7,
+        "joint_dissociation": 6,
+        "joint_and_approx_equivalence": 6,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    },
+    "deltaR=0.05|deltaB=0.05": {
+     "all": {
+      "total": {
+       "cases": 324,
+       "material_amplification": 212,
+       "approx_equivalence_standalone": 259,
+       "joint_dissociation": 175,
+       "joint_and_approx_equivalence": 175,
+       "joint_and_belief_decrease": 50
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 108,
+        "material_amplification": 107,
+        "approx_equivalence_standalone": 83,
+        "joint_dissociation": 82,
+        "joint_and_approx_equivalence": 82,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 108,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 80,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 108,
+        "material_amplification": 105,
+        "approx_equivalence_standalone": 96,
+        "joint_dissociation": 93,
+        "joint_and_approx_equivalence": 93,
+        "joint_and_belief_decrease": 48
+       }
+      }
+     },
+     "positive_mixing": {
+      "total": {
+       "cases": 288,
+       "material_amplification": 190,
+       "approx_equivalence_standalone": 225,
+       "joint_dissociation": 155,
+       "joint_and_approx_equivalence": 155,
+       "joint_and_belief_decrease": 49
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 96,
+        "material_amplification": 96,
+        "approx_equivalence_standalone": 72,
+        "joint_dissociation": 72,
+        "joint_and_approx_equivalence": 72,
+        "joint_and_belief_decrease": 2
+       },
+       "reweight": {
+        "cases": 96,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 68,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 96,
+        "material_amplification": 94,
+        "approx_equivalence_standalone": 85,
+        "joint_dissociation": 83,
+        "joint_and_approx_equivalence": 83,
+        "joint_and_belief_decrease": 47
+       }
+      }
+     },
+     "zero_mixing": {
+      "total": {
+       "cases": 36,
+       "material_amplification": 22,
+       "approx_equivalence_standalone": 34,
+       "joint_dissociation": 20,
+       "joint_and_approx_equivalence": 20,
+       "joint_and_belief_decrease": 1
+      },
+      "by_mode": {
+       "direct": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 0
+       },
+       "reweight": {
+        "cases": 12,
+        "material_amplification": 0,
+        "approx_equivalence_standalone": 12,
+        "joint_dissociation": 0,
+        "joint_and_approx_equivalence": 0,
+        "joint_and_belief_decrease": 0
+       },
+       "both": {
+        "cases": 12,
+        "material_amplification": 11,
+        "approx_equivalence_standalone": 11,
+        "joint_dissociation": 10,
+        "joint_and_approx_equivalence": 10,
+        "joint_and_belief_decrease": 1
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "diagonal_vs_stored_tally_mismatches": []
+}

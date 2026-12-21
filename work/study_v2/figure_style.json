@@ -1,0 +1,53 @@
+{
+  "id": "graphite-and-plum",
+  "name": "Graphite and plum",
+  "subtitle": "Modern technical",
+  "font": "Arial",
+  "titlefont": "Arial",
+  "colors": [
+    "#8E9097",
+    "#674963",
+    "#A67A31",
+    "#30343B"
+  ],
+  "map": [
+    "#674963",
+    "#FCFBFA",
+    "#A67A31"
+  ],
+  "dashes": [
+    [
+      0,
+      [
+        1,
+        3
+      ]
+    ],
+    "-",
+    [
+      0,
+      [
+        5,
+        3
+      ]
+    ],
+    "-"
+  ],
+  "markers": [
+    "o",
+    "s",
+    "^",
+    "D"
+  ],
+  "grid": true,
+  "frame": "box",
+  "weight": 2.2,
+  "status": "user selected",
+  "date": "2026-10-31",
+  "series_mapping": {
+    "Neither": "neutral gray",
+    "Direct": "deep plum",
+    "Reweighting": "subdued ochre",
+    "Both": "graphite"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "width_inches": 5.45,
+  "minimum_text_size_points": 8,
+  "style": "Graphite and plum",
+  "dataset": "Original protocol-2.0 main sample plus explicitly marked deterministic descriptive replays",
+  "preserved_release": true,
+  "source_analysis_sha256": "89db34583dacac2f08fd51115b3c9457e50876d5e732f28fde990d81dd44c7bc",
+  "original_results_sha256": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+  "source_decomposition_sha256": "c8db953a0088e0825e8b9ccc8338a0b03d572c6c352426d9e627982d7f6dbc9d",
+  "code_sha256": "4b71d88b63372987ddd98481c7e97bd83e582be58085d7bc1187d462c7393a36",
+  "numpy": "2.5.4",
+  "matplotlib": "3.10.7",
+  "figures": [
+    {
+      "stem": "figure_1_primary_regimes",
+      "role": "main",
+      "width_inches": 5.45,
+      "height_inches": 6.05,
+      "minimum_text_size_points": 8,
+      "caption": "Primary classification over all 324 mechanism–credibility–mixing–reinforcement cases at a 2-percentage-point margin. Columns show source credibility q; rows show belief reinforcement β_N. Plum denotes a lower band above the margin for amplification and an upper band below the margin for mean belief. Ochre denotes lower bands above the margin for both outcomes. Gray rules out a material amplification rise; hatching denotes unresolved cases. Classification uses the approximate simultaneous 95% Monte Carlo bands for the registered primary family. The μ=0 limiting case (0*) is separated by a gap because community B is unreachable from community-A seeds. Cells index tested settings and do not imply equal numerical spacing or population prevalence. No primary band is nonestimable.",
+      "margin": 0.02,
+      "case_count": 324,
+      "category_counts": {
+        "Dissociation": 127,
+        "Unresolved": 31,
+        "Material amplification rise ruled out": 97,
+        "Both materially rise": 69
+      }
+    },
+    {
+      "stem": "figure_2_effects_beta_2p5",
+      "role": "main",
+      "width_inches": 5.45,
+      "height_inches": 6.3,
+      "minimum_text_size_points": 8,
+      "caption": "Threat effects at belief reinforcement β_N=2.5. Rows show q=0.2, 0.5 and 0.8. Points are D=1 minus D=0 means over 30 paired graph blocks, each averaging two actor draws; shading and error bars show approximate simultaneous 95% Monte Carlo bands for the complete 792-contrast primary family. The dotted horizontal line marks the 2-percentage-point materiality margin. The disconnected μ=0 limiting case (0*) occupies a separate left slot; lines and shading connect only μ≥0.02, with numerical spacing on that positive-mixing axis. Both columns show effects in percentage points (pp).",
+      "beta_N": 2.5,
+      "estimates": 162
+    },
+    {
+      "stem": "figure_3_belief_decomposition",
+      "role": "main",
+      "width_inches": 5.45,
+      "height_inches": 6.75,
+      "minimum_text_size_points": 8,
+      "caption": "Exact decomposition of the direct-pathway mean-belief contrast into reinforcement among previously exposed nonseeds (plum) and change from prior belief among newly exposed nonseeds (ochre); the graphite curve is their sum. All terms use all nonseeds as the denominator. Columns show source credibility q and rows show β_N; every panel has the same vertical scale. Points average two paired actor draws within each of the 30 original graph blocks, then average blocks. This descriptive post hoc analysis reconstructs node states in 12,960 original-design executions (6,480 pairs); these deterministic replays are not additional main-study observations. The decomposition agrees with each stored belief contrast to within 2.75×10⁻¹⁶. No inferential intervals or additional hypothesis tests are introduced. The disconnected μ=0 limiting case (0*) occupies a separate slot; curves connect only μ≥0.02.",
+      "posthoc": true,
+      "contexts": 108,
+      "replayed_executions": 12960,
+      "inferential_intervals": false,
+      "common_y_scale": true
+    },
+    {
+      "stem": "figure_4_fixed_w",
+      "role": "main",
+      "width_inches": 5.45,
+      "height_inches": 5.95,
+      "minimum_text_size_points": 8,
+      "caption": "Equal transmission with different private beliefs at fixed total relay influence w=4, D=1, and both threat pathways. Increasing β_N is exactly offset by α_N=4−β_N with α_B=1. Rows show μ=0.02, 0.15 and 0.50; colors distinguish q=0.2 and q=0.8. Thin traces show 20 paired graph-block means, each averaging two actor draws; heavy traces show their means. Left panels are pointwise identical across allocations in every underlying run, whereas mean belief differs. The β_N=2.5 reference reuses the first 20 matching M1 blocks, and other allocations are M4. Both outcomes are levels, not D=1−D=0 contrasts. This registered descriptive comparison has no inferential intervals.",
+      "graph_blocks": 20,
+      "draws_per_block": 2
+    },
+    {
+      "stem": "supp_effects_beta_0",
+      "role": "supplement",
+      "width_inches": 5.45,
+      "height_inches": 6.3,
+      "minimum_text_size_points": 8,
+      "caption": "Threat effects at belief reinforcement β_N=0. Rows show q=0.2, 0.5 and 0.8. Points are D=1 minus D=0 means over 30 paired graph blocks, each averaging two actor draws; shading and error bars show approximate simultaneous 95% Monte Carlo bands for the complete 792-contrast primary family. The dotted horizontal line marks the 2-percentage-point materiality margin. The disconnected μ=0 limiting case (0*) occupies a separate left slot; lines and shading connect only μ≥0.02, with numerical spacing on that positive-mixing axis. Both columns show effects in percentage points (pp).",
+      "beta_N": 0,
+      "estimates": 162
+    },
+    {
+      "stem": "supp_effects_beta_0p5",
+      "role": "supplement",
+      "width_inches": 5.45,
+      "height_inches": 6.3,
+      "minimum_text_size_points": 8,
+      "caption": "Threat effects at belief reinforcement β_N=0.5. Rows show q=0.2, 0.5 and 0.8. Points are D=1 minus D=0 means over 30 paired graph blocks, each averaging two actor draws; shading and error bars show approximate simultaneous 95% Monte Carlo bands for the complete 792-contrast primary family. The dotted horizontal line marks the 2-percentage-point materiality margin. The disconnected μ=0 limiting case (0*) occupies a separate left slot; lines and shading connect only μ≥0.02, with numerical spacing on that positive-mixing axis. Both columns show effects in percentage points (pp).",
+      "beta_N": 0.5,
+      "estimates": 162
+    },
+    {
+      "stem": "supp_effects_beta_1",
+      "role": "supplement",
+      "width_inches": 5.45,
+      "height_inches": 6.3,
+      "minimum_text_size_points": 8,
+      "caption": "Threat effects at belief reinforcement β_N=1. Rows show q=0.2, 0.5 and 0.8. Points are D=1 minus D=0 means over 30 paired graph blocks, each averaging two actor draws; shading and error bars show approximate simultaneous 95% Monte Carlo bands for the complete 792-contrast primary family. The dotted horizontal line marks the 2-percentage-point materiality margin. The disconnected μ=0 limiting case (0*) occupies a separate left slot; lines and shading connect only μ≥0.02, with numerical spacing on that positive-mixing axis. Both columns show effects in percentage points (pp).",
+      "beta_N": 1,
+      "estimates": 162
+    },
+    {
+      "stem": "supp_regimes_margin_0p01",
+      "role": "supplement",
+      "width_inches": 5.45,
+      "height_inches": 6.05,
+      "minimum_text_size_points": 8,
+      "caption": "Primary classification over all 324 mechanism–credibility–mixing–reinforcement cases at a 1-percentage-point margin. Columns show source credibility q; rows show belief reinforcement β_N. Plum denotes a lower band above the margin for amplification and an upper band below the margin for mean belief. Ochre denotes lower bands above the margin for both outcomes. Gray rules out a material amplification rise; hatching denotes unresolved cases. Classification uses the approximate simultaneous 95% Monte Carlo bands for the registered primary family. The μ=0 limiting case (0*) is separated by a gap because community B is unreachable from community-A seeds. Cells index tested settings and do not imply equal numerical spacing or population prevalence. No primary band is nonestimable.",
+      "margin": 0.01,
+      "case_count": 324,
+      "category_counts": {
+        "Dissociation": 97,
+        "Both materially rise": 110,
+        "Unresolved": 39,
+        "Material amplification rise ruled out": 78
+      }
+    },
+    {
+      "stem": "supp_regimes_margin_0p05",
+      "role": "supplement",
+      "width_inches": 5.45,
+      "height_inches": 6.05,
+      "minimum_text_size_points": 8,
+      "caption": "Primary classification over all 324 mechanism–credibility–mixing–reinforcement cases at a 5-percentage-point margin. Columns show source credibility q; rows show belief reinforcement β_N. Plum denotes a lower band above the margin for amplification and an upper band below the margin for mean belief. Ochre denotes lower bands above the margin for both outcomes. Gray rules out a material amplification rise; hatching denotes unresolved cases. Classification uses the approximate simultaneous 95% Monte Carlo bands for the registered primary family. The μ=0 limiting case (0*) is separated by a gap because community B is unreachable from community-A seeds. Cells index tested settings and do not imply equal numerical spacing or population prevalence. No primary band is nonestimable.",
+      "margin": 0.05,
+      "case_count": 324,
+      "category_counts": {
+        "Dissociation": 175,
+        "Material amplification rise ruled out": 108,
+        "Unresolved": 11,
+        "Both materially rise": 30
+      }
+    }
+  ],
+  "documentation_copy": "The input analysis copy uses package-relative provenance paths; scientific results and figure files are preserved."
+}

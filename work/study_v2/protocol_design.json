@@ -1,0 +1,199 @@
+{
+  "version": "2.0",
+  "date": "2026-10-31",
+  "status": "Prospective design for new runs; implementation and pilot pending",
+  "primary_mu": [
+    0,
+    0.02,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "anchor_mu": [
+    0.02,
+    0.15,
+    0.5
+  ],
+  "primary_q": [
+    0.2,
+    0.5,
+    0.8
+  ],
+  "endpoint_q": [
+    0.2,
+    0.8
+  ],
+  "beta_N": [
+    0,
+    0.5,
+    1,
+    2.5
+  ],
+  "control_beta_N": [
+    0,
+    1,
+    2.5
+  ],
+  "primary_D": [
+    0,
+    1
+  ],
+  "alpha_D_extensions": [
+    0.5,
+    2
+  ],
+  "nominal_runs": 62560,
+  "modules": [
+    {
+      "id": "M1",
+      "name": "Primary regime map",
+      "scenarios": 432,
+      "graphs": 30,
+      "draws": 2,
+      "formula": "9 μ × 3 q × 4 βN × 4 states",
+      "detail": "αD = 1; q = {0.2,0.5,0.8}; βN = {0,0.5,1,2.5}. One D = 0 baseline plus direct, reweighting, and both at D = 1.",
+      "runs": 25920
+    },
+    {
+      "id": "M2",
+      "name": "Direct threat strength",
+      "scenarios": 96,
+      "graphs": 30,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 4 βN × 2 αD × 2 modes",
+      "detail": "Anchor μ; q endpoints; all four βN; αD = {0.5,2}; direct and both at D = 1. Reuse M1 baselines and αD = 1 results.",
+      "runs": 5760
+    },
+    {
+      "id": "M3",
+      "name": "Threat midpoint",
+      "scenarios": 72,
+      "graphs": 30,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 4 βN × 3 modes",
+      "detail": "Anchor μ; q endpoints; all four βN; D = 0.5, αD = 1, three active variants. Reuse M1 endpoints.",
+      "runs": 4320
+    },
+    {
+      "id": "M4",
+      "name": "Equal transmission control",
+      "scenarios": 72,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 allocations × 4 states",
+      "detail": "Anchor μ; q endpoints; βN = {0,0.5,1}, αN = {4,3.5,3}; w = 4. Compare with M1 βN = 2.5, αN = 1.5 on the same first 20 blocks.",
+      "runs": 2880
+    },
+    {
+      "id": "M5",
+      "name": "Shuffled congruence labels",
+      "scenarios": 72,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 βN × 4 states",
+      "detail": "Permute congruence labels independently of network community; preserve their total counts. A-only seeds remain in A.",
+      "runs": 2880
+    },
+    {
+      "id": "M6",
+      "name": "Fixed degree sequence",
+      "scenarios": 48,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "2 new μ × 2 q × 3 βN × 4 states",
+      "detail": "Reuse each M1 μ = 0.02 graph, then increase mixing along one degree-preserving swap chain to 0.15 and 0.50. The unchanged 0.02 reference is cached, not rerun.",
+      "runs": 1920
+    },
+    {
+      "id": "M7",
+      "name": "Skepticism alternative",
+      "scenarios": 36,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 βN × 2 modes",
+      "detail": "Subtract hχdD from the belief score, χ = 1; only reweighting and both at D = 1 need new executions. Other states reuse M1.",
+      "runs": 1440
+    },
+    {
+      "id": "M8",
+      "name": "Reversed seed community",
+      "scenarios": 72,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 βN × 4 states",
+      "detail": "Ten seeds in B. Keep fixed A/B labels; additionally report receiving-community amplification in A.",
+      "runs": 2880
+    },
+    {
+      "id": "M9",
+      "name": "Balanced seeding",
+      "scenarios": 72,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 βN × 4 states",
+      "detail": "Five seeds in each community. Community B amplification remains defined, but is not interpreted as spread into an unseeded community.",
+      "runs": 2880
+    },
+    {
+      "id": "M10",
+      "name": "Belief-only sharing",
+      "scenarios": 36,
+      "graphs": 20,
+      "draws": 2,
+      "formula": "3 μ × 2 q × 3 βN × 2 states",
+      "detail": "Set αD = αI = αN = 0; retain α0 and αB. Run D = 0 and h = 1,D = 1; the h = 0 high-threat result aliases its own baseline.",
+      "runs": 1440
+    },
+    {
+      "id": "M11",
+      "name": "General sensitivity",
+      "scenarios": 448,
+      "graphs": 10,
+      "draws": 2,
+      "formula": "14 settings × 2 μ × 2 q × 2 βN × 4 states",
+      "detail": "One-factor changes listed in the sensitivity bank; μ = {0.02,0.50}, q = {0.2,0.8}, βN = {0,2.5}.",
+      "runs": 8960
+    },
+    {
+      "id": "M12",
+      "name": "Cue pathway sensitivity",
+      "scenarios": 64,
+      "graphs": 10,
+      "draws": 2,
+      "formula": "4 settings × 2 μ × 2 q × 2 βN × 2 modes",
+      "detail": "κ = {0,2} or η = {0,2}, one at a time. Only reweighting and both at D = 1 are new; use matched M1 baselines.",
+      "runs": 1280
+    }
+  ],
+  "primary_family": {
+    "endpoint_contrasts": 648,
+    "anchor_mixing_contrasts": 144,
+    "total": 792
+  },
+  "exclusions": [
+    "864-run old-cue demonstration",
+    "2880-run corrected-cue exploratory diagnostic",
+    "288 paired exploratory equivalence comparisons",
+    "implementation pilot"
+  ],
+  "rng": {
+    "master_entropy": [
+      20261031,
+      2
+    ],
+    "families": {
+      "main": 10,
+      "pilot": 20,
+      "asynchronous_checks": 30,
+      "graph_rewiring": 40,
+      "label_shuffle": 50
+    },
+    "rule": "Use explicit integer SeedSequence keys; separate graph, prior, sensitivity, threshold, identity-shuffle, and seed-selection streams. No Python hash-based keys. Freeze exact key schema before pilot."
+  },
+  "future_research": "Full forecasting/classification pipeline belongs explicitly in the manuscript conclusion, with empirical calibration and independent validation.",
+  "selected_figure_style": "graphite-and-plum"
+}

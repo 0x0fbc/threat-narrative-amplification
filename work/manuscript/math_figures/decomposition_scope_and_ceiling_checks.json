@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-01",
+  "interpretation": "Context means, paired-run sums, and individual-actor contributions are different levels of aggregation. Positive mean new-exposure terms do not imply every newly exposed actor increased belief.",
+  "positive_mixing_summaries": [
+    {
+      "beta_N": 0,
+      "positive_mixing_contexts": 24,
+      "paired_draws": 1440,
+      "negative_mean_new_exposure_contexts": 3,
+      "negative_total_mean_belief_contexts": 3,
+      "negative_new_exposure_pairs": 165,
+      "pairs_containing_any_negative_new_actor_contribution": 480,
+      "contexts_containing_any_negative_new_actor_contribution": 8,
+      "ranges_pp": {
+        "reinforcement_existing": [
+          0.0,
+          0.0
+        ],
+        "new_exposure_change": [
+          -0.15743779037129763,
+          1.368466147981694
+        ],
+        "total_belief_effect": [
+          -0.15743779037129718,
+          1.3684661479816946
+        ]
+      }
+    },
+    {
+      "beta_N": 0.5,
+      "positive_mixing_contexts": 24,
+      "paired_draws": 1440,
+      "negative_mean_new_exposure_contexts": 2,
+      "negative_total_mean_belief_contexts": 0,
+      "negative_new_exposure_pairs": 98,
+      "pairs_containing_any_negative_new_actor_contribution": 480,
+      "contexts_containing_any_negative_new_actor_contribution": 8,
+      "ranges_pp": {
+        "reinforcement_existing": [
+          0.7490479096210022,
+          1.3258144692671607
+        ],
+        "new_exposure_change": [
+          -0.0550805316385486,
+          1.3813439017975568
+        ],
+        "total_belief_effect": [
+          0.7024080858355084,
+          2.540069168295149
+        ]
+      }
+    },
+    {
+      "beta_N": 1,
+      "positive_mixing_contexts": 24,
+      "paired_draws": 1440,
+      "negative_mean_new_exposure_contexts": 0,
+      "negative_total_mean_belief_contexts": 0,
+      "negative_new_exposure_pairs": 29,
+      "pairs_containing_any_negative_new_actor_contribution": 480,
+      "contexts_containing_any_negative_new_actor_contribution": 8,
+      "ranges_pp": {
+        "reinforcement_existing": [
+          1.8448453456774243,
+          3.1303546464011505
+        ],
+        "new_exposure_change": [
+          0.09597939689094659,
+          1.4071445807987029
+        ],
+        "total_belief_effect": [
+          1.977812898249936,
+          3.93609387722348
+        ]
+      }
+    },
+    {
+      "beta_N": 2.5,
+      "positive_mixing_contexts": 24,
+      "paired_draws": 1440,
+      "negative_mean_new_exposure_contexts": 0,
+      "negative_total_mean_belief_contexts": 0,
+      "negative_new_exposure_pairs": 0,
+      "pairs_containing_any_negative_new_actor_contribution": 360,
+      "contexts_containing_any_negative_new_actor_contribution": 8,
+      "ranges_pp": {
+        "reinforcement_existing": [
+          5.132960846054114,
+          12.467945484382389
+        ],
+        "new_exposure_change": [
+          0.0864404885388297,
+          1.8153977408314137
+        ],
+        "total_belief_effect": [
+          6.834321700294857,
+          13.163418444579817
+        ]
+      }
+    }
+  ],
+  "disconnected_near_ceiling": [
+    {
+      "beta_N": 1,
+      "q": 0.8,
+      "mu": 0,
+      "structural_max_exposure": 0.494949494949495,
+      "baseline_mean_exposure": 0.49333333333333335,
+      "new_mean_exposure": 0.0014814814814814816,
+      "new_mean_exposure_pp": 0.14814814814814817,
+      "baseline_pairs_at_full_seeded_community_exposure": 18,
+      "pairs_with_new_exposure": 40,
+      "total_newly_exposed_actor_occurrences": 88,
+      "reinforcement_existing_pp": 1.6128764686898174,
+      "new_exposure_change_pp": 0.0487800226920641,
+      "total_belief_effect_pp": 1.6616564913818812
+    },
+    {
+      "beta_N": 2.5,
+      "q": 0.8,
+      "mu": 0,
+      "structural_max_exposure": 0.494949494949495,
+      "baseline_mean_exposure": 0.4949326599326599,
+      "new_mean_exposure": 1.6835016835016834e-05,
+      "new_mean_exposure_pp": 0.0016835016835016834,
+      "baseline_pairs_at_full_seeded_community_exposure": 59,
+      "pairs_with_new_exposure": 1,
+      "total_newly_exposed_actor_occurrences": 1,
+      "reinforcement_existing_pp": 0.8263916688128444,
+      "new_exposure_change_pp": 0.0008544844096192482,
+      "total_belief_effect_pp": 0.8272461532224624
+    }
+  ]
+}

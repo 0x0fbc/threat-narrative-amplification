@@ -1,0 +1,3923 @@
+{
+ "provenance": {
+  "specification": "analyses/revision_specification.json",
+  "specification_sha256": "5f8ffad6429b002a3f686d9a1280f1f31d147457339847b4b4f45c7daa4b2f45",
+  "input_sha256": {
+   "work/study_v2/main/graph_provenance.json": "3f8fd163b8edef7d5116c6800398fc5b93b5216a3a32e8370d70dae4d66e4f0c",
+   "work/manuscript/statistics/confirmation_91/graph_provenance.json": "3e542703dbe330bf78dc4df72f94f470267f9b426036f0d2187a430514e0b3a8",
+   "work/manuscript/statistics/confirmation_92/graph_provenance.json": "c23f100560acbc61ce140fb2a4e0183e775dd659eda159e86f87453b3ee2c16a",
+   "work/study_v2/main/results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+   "work/manuscript/statistics/confirmation_91/results.jsonl": "d50a6ab0cc21c9fd0307f75656b31319260d64406dc17803fa0d7f6ff94b10ec",
+   "work/manuscript/statistics/confirmation_92/results.jsonl": "531e7338cbbe31ef8eaa81f6ff8c713531f5cda57d1d0b20f378ad58190f957e",
+   "work/manuscript/statistics/original_sensitivity/primary_block_matrix.npy": "b7940734617e8e73487f8a4e44813faa76b2eadbf1926c32d1d3de9dd74f0792",
+   "work/manuscript/statistics/confirmation_91/primary_block_matrix.npy": "f3129d193884788df0d4707723129b12ce723d1f08b994f3b5c04bfc08860d81",
+   "work/manuscript/statistics/confirmation_92/primary_block_matrix.npy": "552c559d1e94f992b3a7642e02071d80499a8728ed0e88cc8c976b8da342acb0",
+   "work/study_v2/prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+   "work/study_v2/prospective_execution_plan.json": "a1c208a1f064f5e5d43c08d6cef0413ef42c90eab2d0b301d6a27142d36de2a4",
+   "work/manuscript/statistics/amendment.json": "11dd5744d01e34a0d52f0b5d51435d6720edcbf71b9e09a5b5f5d17ec7b11cc4"
+  },
+  "code_sha256": {
+   "analyses/extract_graph_diagnostics.py": "0ecc4d2b9b2be992e6454fda06df3631c232380cb3f8a2e9f0ee64fe7130b789",
+   "analyses/analysis_common.py": "c1463e5e766ce7472c4ea92b57d2fbf3589cbe196801a0c645201b5cb27a399b",
+   "analyses/band_calibration/bands.py": "a3159e60df622aa014da2d60436d683ebfc356bd775dffcb5b017f7796625496"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scope": "read-only graph, seed, diffusion, and descriptive block-influence diagnostics"
+ },
+ "scope_notes": {
+  "seed_placement_reuse": "Within each dataset, actor traits and seed placements are shared across the 9 mixing values for each (graph_id, draw) block-draw; thus 5,400 seed slots per M1 dataset reflect 600 unique seed assignments evaluated across 9 independent graphs per block.",
+  "whole_block_exclusion_scope": "Whole-block isolate-exclusion recomputes the 5,000-resample bootstrap after dropping the entire paired graph-label blocks containing any isolate across mu. This is a descriptive influence diagnostic, not recalibrated nominal coverage for reduced n=27 or n=29 designs."
+ },
+ "graph_diagnostics": {
+  "original": {
+   "graphs_verified": 390,
+   "populations_verified": 300,
+   "degree_chains_verified": 40,
+   "M1_by_mu": {
+    "0": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.962333333333335,
+      "sd": 0.12855706725120125,
+      "min": 11.66,
+      "max": 12.214
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.418004851663091,
+      "sd": 0.0805395270389103,
+      "min": 3.267655669371174,
+      "max": 3.559849509252959
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "cross_edges": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "b_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "a_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "partition_modularity": {
+      "mean": 0.4999393735911794,
+      "sd": 6.419695480739857e-05,
+      "min": 0.49978349159208824,
+      "max": 0.5
+     },
+     "mean_local_clustering": {
+      "mean": 0.023785955448352148,
+      "sd": 0.0010547478663912064,
+      "min": 0.02158332155236521,
+      "max": 0.02597575296482292
+     },
+     "components_min_max": [
+      2,
+      2
+     ],
+     "lcf_min_max": [
+      0.5,
+      0.5
+     ],
+     "second_component_size_max": 500,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.105000000000002,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 0.0,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       0
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "-1": 60
+      }
+     }
+    },
+    "0.02": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.030199999999999,
+      "sd": 0.16983184381150015,
+      "min": 11.65,
+      "max": 12.34
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.456661027866239,
+      "sd": 0.08001572900509049,
+      "min": 3.321286941374826,
+      "max": 3.6906808484512887
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.01994141659229227,
+      "sd": 0.0019364591616213862,
+      "min": 0.016227852293426066,
+      "max": 0.02316792638843247
+     },
+     "cross_edges": {
+      "mean": 119.96666666666667,
+      "sd": 11.926450850318274,
+      "min": 97.0,
+      "max": 141.0
+     },
+     "b_boundary_nodes": {
+      "mean": 105.73333333333333,
+      "sd": 10.408661291686721,
+      "min": 86.0,
+      "max": 125.0
+     },
+     "a_boundary_nodes": {
+      "mean": 107.1,
+      "sd": 10.266618151848352,
+      "min": 87.0,
+      "max": 124.0
+     },
+     "partition_modularity": {
+      "mean": 0.47998701676983374,
+      "sd": 0.001954181338908615,
+      "min": 0.4766472838811949,
+      "max": 0.48377147591272174
+     },
+     "mean_local_clustering": {
+      "mean": 0.022600908668281332,
+      "sd": 0.001232163464889757,
+      "min": 0.02044774619952375,
+      "max": 0.024831907174651925
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.971666666666668,
+      "seed_degree_min": 3,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 1.9666666666666666,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       6
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 53,
+       "2": 7
+      }
+     }
+    },
+    "0.05": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.989866666666666,
+      "sd": 0.1686702012259699,
+      "min": 11.442,
+      "max": 12.296
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4333772016731987,
+      "sd": 0.08037400519710598,
+      "min": 3.2241326013411777,
+      "max": 3.5564797972923383
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 26,
+     "realized_mixing": {
+      "mean": 0.05104601713372173,
+      "sd": 0.003046889549527732,
+      "min": 0.04484228473998295,
+      "max": 0.05807103181282612
+     },
+     "cross_edges": {
+      "mean": 306.06666666666666,
+      "sd": 19.463375568121453,
+      "min": 263.0,
+      "max": 345.0
+     },
+     "b_boundary_nodes": {
+      "mean": 229.03333333333333,
+      "sd": 12.290964815341146,
+      "min": 203.0,
+      "max": 250.0
+     },
+     "a_boundary_nodes": {
+      "mean": 229.33333333333334,
+      "sd": 11.888369666751338,
+      "min": 205.0,
+      "max": 258.0
+     },
+     "partition_modularity": {
+      "mean": 0.448855056083376,
+      "sd": 0.003069102650349708,
+      "min": 0.4418383050226742,
+      "max": 0.45509817730420676
+     },
+     "mean_local_clustering": {
+      "mean": 0.020830726989912878,
+      "sd": 0.0009456275174351304,
+      "min": 0.01893994781298933,
+      "max": 0.02311080059095277
+     },
+     "components_min_max": [
+      1,
+      2
+     ],
+     "lcf_min_max": [
+      0.999,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 1,
+     "isolates_max_per_graph": 1,
+     "graphs_with_isolates": 1,
+     "isolate_graph_ids": [
+      2
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.944999999999999,
+      "seed_degree_min": 4,
+      "seed_degree_max": 25,
+      "seeds_with_cross_edge_mean": 4.85,
+      "seeds_with_cross_edge_min_max": [
+       2,
+       9
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.1": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.9478,
+      "sd": 0.12452763161034885,
+      "min": 11.72,
+      "max": 12.192
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4059736640983096,
+      "sd": 0.09118204467662674,
+      "min": 3.2474824313831387,
+      "max": 3.568140640113227
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.09891357161120046,
+      "sd": 0.0044426996376253,
+      "min": 0.08890784982935153,
+      "max": 0.10919062655808542
+     },
+     "cross_edges": {
+      "mean": 590.9333333333333,
+      "sd": 27.93827350493909,
+      "min": 521.0,
+      "max": 657.0
+     },
+     "b_boundary_nodes": {
+      "mean": 345.7,
+      "sd": 10.014300120155763,
+      "min": 329.0,
+      "max": 363.0
+     },
+     "a_boundary_nodes": {
+      "mean": 346.96666666666664,
+      "sd": 12.024352684085093,
+      "min": 315.0,
+      "max": 369.0
+     },
+     "partition_modularity": {
+      "mean": 0.4010214509890181,
+      "sd": 0.004465071934917225,
+      "min": 0.3906235391060987,
+      "max": 0.411092019126606
+     },
+     "mean_local_clustering": {
+      "mean": 0.017919201037992775,
+      "sd": 0.000972243781597566,
+      "min": 0.015455805855651077,
+      "max": 0.01989494744719747
+     },
+     "components_min_max": [
+      1,
+      2
+     ],
+     "lcf_min_max": [
+      0.999,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 1,
+     "isolates_max_per_graph": 1,
+     "graphs_with_isolates": 1,
+     "isolate_graph_ids": [
+      13
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.041666666666664,
+      "seed_degree_min": 3,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 6.85,
+      "seeds_with_cross_edge_min_max": [
+       3,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.15": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.018333333333333,
+      "sd": 0.18777174943280853,
+      "min": 11.502,
+      "max": 12.372
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.439063161565948,
+      "sd": 0.07137262906045308,
+      "min": 3.2621044320078605,
+      "max": 3.538810418654718
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.15009253099978007,
+      "sd": 0.0052702362286661765,
+      "min": 0.14058137625225817,
+      "max": 0.164625183733464
+     },
+     "cross_edges": {
+      "mean": 901.8333333333334,
+      "sd": 32.18490043625977,
+      "min": 846.0,
+      "max": 1008.0
+     },
+     "b_boundary_nodes": {
+      "mean": 418.5,
+      "sd": 8.398480979237894,
+      "min": 402.0,
+      "max": 435.0
+     },
+     "a_boundary_nodes": {
+      "mean": 418.1333333333333,
+      "sd": 8.20736983084288,
+      "min": 405.0,
+      "max": 440.0
+     },
+     "partition_modularity": {
+      "mean": 0.34982665698622883,
+      "sd": 0.005281829834640523,
+      "min": 0.3351528837661837,
+      "max": 0.3594072821549058
+     },
+     "mean_local_clustering": {
+      "mean": 0.016124880046134077,
+      "sd": 0.0007617608513983214,
+      "min": 0.014159984987193919,
+      "max": 0.017320666202002212
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.076666666666666,
+      "seed_degree_min": 4,
+      "seed_degree_max": 25,
+      "seeds_with_cross_edge_mean": 8.566666666666666,
+      "seeds_with_cross_edge_min_max": [
+       6,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.2": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.023466666666666,
+      "sd": 0.14112643715607573,
+      "min": 11.686,
+      "max": 12.252
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4003752138918397,
+      "sd": 0.0720093541393945,
+      "min": 3.2335522045978875,
+      "max": 3.625216986360706
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 26,
+     "realized_mixing": {
+      "mean": 0.19984836420948537,
+      "sd": 0.004685227198784634,
+      "min": 0.19046817110138092,
+      "max": 0.21131949095780309
+     },
+     "cross_edges": {
+      "mean": 1201.4,
+      "sd": 30.092501070692936,
+      "min": 1131.0,
+      "max": 1269.0
+     },
+     "b_boundary_nodes": {
+      "mean": 456.76666666666665,
+      "sd": 7.337590196042395,
+      "min": 443.0,
+      "max": 471.0
+     },
+     "a_boundary_nodes": {
+      "mean": 455.46666666666664,
+      "sd": 5.864759355578929,
+      "min": 445.0,
+      "max": 467.0
+     },
+     "partition_modularity": {
+      "mean": 0.3001023320793879,
+      "sd": 0.004687427238542651,
+      "min": 0.28864546046318407,
+      "max": 0.30952943240474906
+     },
+     "mean_local_clustering": {
+      "mean": 0.014405124150516348,
+      "sd": 0.0006923027270754171,
+      "min": 0.01292299448132671,
+      "max": 0.015767469227426854
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.121666666666668,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.066666666666666,
+      "seeds_with_cross_edge_min_max": [
+       7,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.3": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.97413333333333,
+      "sd": 0.11242644594189766,
+      "min": 11.71,
+      "max": 12.216
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4324166350929515,
+      "sd": 0.07975961710910641,
+      "min": 3.2834044442841246,
+      "max": 3.591996441874412
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.30132770972768524,
+      "sd": 0.004921352071179205,
+      "min": 0.2917842323651452,
+      "max": 0.3127606338615513
+     },
+     "cross_edges": {
+      "mean": 1804.1333333333334,
+      "sd": 37.392358921939206,
+      "min": 1740.0,
+      "max": 1894.0
+     },
+     "b_boundary_nodes": {
+      "mean": 486.46666666666664,
+      "sd": 3.6363427376619946,
+      "min": 477.0,
+      "max": 492.0
+     },
+     "a_boundary_nodes": {
+      "mean": 486.96666666666664,
+      "sd": 3.9434217010920456,
+      "min": 476.0,
+      "max": 493.0
+     },
+     "partition_modularity": {
+      "mean": 0.198599108806766,
+      "sd": 0.004953998188486834,
+      "min": 0.18697442475346082,
+      "max": 0.20821266851466058
+     },
+     "mean_local_clustering": {
+      "mean": 0.012646240247318112,
+      "sd": 0.0011123876040431387,
+      "min": 0.01079744186087168,
+      "max": 0.015654840597027327
+     },
+     "components_min_max": [
+      1,
+      2
+     ],
+     "lcf_min_max": [
+      0.999,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 1,
+     "isolates_max_per_graph": 1,
+     "graphs_with_isolates": 1,
+     "isolate_graph_ids": [
+      25
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.781666666666666,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.833333333333334,
+      "seeds_with_cross_edge_min_max": [
+       8,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.4": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.978933333333336,
+      "sd": 0.1432728126707043,
+      "min": 11.642,
+      "max": 12.302
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.43697764827129,
+      "sd": 0.08418562177519134,
+      "min": 3.252336651346796,
+      "max": 3.6024677338976647
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.40170971333057987,
+      "sd": 0.006822711645316697,
+      "min": 0.3889625455750746,
+      "max": 0.414716282202391
+     },
+     "cross_edges": {
+      "mean": 2406.0,
+      "sd": 48.613181127245156,
+      "min": 2321.0,
+      "max": 2503.0
+     },
+     "b_boundary_nodes": {
+      "mean": 496.26666666666665,
+      "sd": 1.760355241055806,
+      "min": 492.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 496.3666666666667,
+      "sd": 1.6914252984479943,
+      "min": 491.0,
+      "max": 499.0
+     },
+     "partition_modularity": {
+      "mean": 0.09825418970070303,
+      "sd": 0.00680600154655737,
+      "min": 0.08528281055523201,
+      "max": 0.1110120624603328
+     },
+     "mean_local_clustering": {
+      "mean": 0.011967323530123159,
+      "sd": 0.0008849249022814066,
+      "min": 0.009472612206297776,
+      "max": 0.013773178347504664
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.968333333333334,
+      "seed_degree_min": 4,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 9.933333333333334,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.5": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.048800000000002,
+      "sd": 0.17579109859383546,
+      "min": 11.628,
+      "max": 12.424
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.443909868504704,
+      "sd": 0.0815659075310846,
+      "min": 3.2751095160837513,
+      "max": 3.6283694774740165
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.5003853420642694,
+      "sd": 0.00701458504200356,
+      "min": 0.48791714614499426,
+      "max": 0.5162588538312942
+     },
+     "cross_edges": {
+      "mean": 3014.633333333333,
+      "sd": 66.86191809957312,
+      "min": 2920.0,
+      "max": 3207.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.43333333333334,
+      "sd": 1.1943352886058403,
+      "min": 495.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 499.06666666666666,
+      "sd": 0.8683449709106096,
+      "min": 497.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": -0.0004378023723448273,
+      "sd": 0.0070091139983665006,
+      "min": -0.016268299541962072,
+      "max": 0.012066301093409226
+     },
+     "mean_local_clustering": {
+      "mean": 0.012044226707310045,
+      "sd": 0.0008660967835470327,
+      "min": 0.009679784039041687,
+      "max": 0.0138283761851436
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.251666666666669,
+      "seed_degree_min": 2,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 9.966666666666667,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    }
+   },
+   "M6_degree_preserving_chains": {
+    "mu0.15": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.050600000000001,
+      "sd": 0.16128836548897532,
+      "min": 11.824,
+      "max": 12.34
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.458109194715721,
+      "sd": 0.08443302617914716,
+      "min": 3.3267803455394325,
+      "max": 3.6906808484512887
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.14999278033871327,
+      "sd": 8.803852783740199e-05,
+      "min": 0.1498409509459233,
+      "max": 0.1501592089827384
+     },
+     "cross_edges": {
+      "mean": 903.75,
+      "sd": 11.990676202344623,
+      "min": 887.0,
+      "max": 926.0
+     },
+     "b_boundary_nodes": {
+      "mean": 419.3,
+      "sd": 7.46993975879324,
+      "min": 406.0,
+      "max": 431.0
+     },
+     "a_boundary_nodes": {
+      "mean": 418.05,
+      "sd": 6.0998274350051975,
+      "min": 407.0,
+      "max": 430.0
+     },
+     "partition_modularity": {
+      "mean": 0.3499348481871422,
+      "sd": 0.00013287662915381895,
+      "min": 0.3495536270110152,
+      "max": 0.35014630972483174
+     },
+     "mean_local_clustering": {
+      "mean": 0.01607682117462231,
+      "sd": 0.0011799653270251206,
+      "min": 0.013763357683357028,
+      "max": 0.01766969661296964
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.877500000000001,
+      "seed_degree_min": 3,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 8.475,
+      "seeds_with_cross_edge_min_max": [
+       5,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 40
+      }
+     }
+    },
+    "mu0.5": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.050600000000001,
+      "sd": 0.16128836548897532,
+      "min": 11.824,
+      "max": 12.34
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.458109194715721,
+      "sd": 0.08443302617914716,
+      "min": 3.3267803455394325,
+      "max": 3.6906808484512887
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.49995003886089107,
+      "sd": 0.00010932837265895379,
+      "min": 0.49983085250338294,
+      "max": 0.5000837942014412
+     },
+     "cross_edges": {
+      "mean": 3012.35,
+      "sd": 40.40228628236409,
+      "min": 2955.0,
+      "max": 3084.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.95,
+      "sd": 1.190974832912761,
+      "min": 497.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 498.7,
+      "sd": 1.260743306232687,
+      "min": 496.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": -2.2410335035522035e-05,
+      "sd": 0.0001685188579666792,
+      "min": -0.00037095820768762167,
+      "max": 0.00016627868307284022
+     },
+     "mean_local_clustering": {
+      "mean": 0.01209510951039617,
+      "sd": 0.0008482625299691261,
+      "min": 0.010639643766965752,
+      "max": 0.013735102144904967
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.877500000000001,
+      "seed_degree_min": 3,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 10.0,
+      "seeds_with_cross_edge_min_max": [
+       10,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 40
+      }
+     }
+    }
+   },
+   "M8_reversed_seeds_B": {
+    "mu0.02": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.050600000000001,
+      "sd": 0.16128836548897532,
+      "min": 11.824,
+      "max": 12.34
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.458109194715721,
+      "sd": 0.08443302617914716,
+      "min": 3.3267803455394325,
+      "max": 3.6906808484512887
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.020074678043593,
+      "sd": 0.0018851536715316596,
+      "min": 0.016379742604044793,
+      "max": 0.022788656313301823
+     },
+     "cross_edges": {
+      "mean": 120.95,
+      "sd": 11.348429058916622,
+      "min": 97.0,
+      "max": 136.0
+     },
+     "b_boundary_nodes": {
+      "mean": 106.45,
+      "sd": 10.241684688719815,
+      "min": 88.0,
+      "max": 125.0
+     },
+     "a_boundary_nodes": {
+      "mean": 108.15,
+      "sd": 9.337389469507158,
+      "min": 87.0,
+      "max": 121.0
+     },
+     "partition_modularity": {
+      "mean": 0.47985295048226256,
+      "sd": 0.001890466277136888,
+      "min": 0.4771993615050144,
+      "max": 0.4836031466837246
+     },
+     "mean_local_clustering": {
+      "mean": 0.022333355126316127,
+      "sd": 0.0011546736189258044,
+      "min": 0.02044774619952375,
+      "max": 0.024008390944841407
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.35,
+      "seed_degree_min": 4,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 2.575,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       5
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 38,
+       "2": 2
+      }
+     }
+    },
+    "mu0.15": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.0354,
+      "sd": 0.19979368305698153,
+      "min": 11.502,
+      "max": 12.372
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4450695772996838,
+      "sd": 0.05887189089946975,
+      "min": 3.3631245303447512,
+      "max": 3.538810418654718
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.15051258560936803,
+      "sd": 0.004995275860882711,
+      "min": 0.14218487394957982,
+      "max": 0.164625183733464
+     },
+     "cross_edges": {
+      "mean": 905.7,
+      "sd": 32.730317508550485,
+      "min": 846.0,
+      "max": 1008.0
+     },
+     "b_boundary_nodes": {
+      "mean": 418.9,
+      "sd": 9.29572623928811,
+      "min": 402.0,
+      "max": 435.0
+     },
+     "a_boundary_nodes": {
+      "mean": 419.75,
+      "sd": 8.025452930323754,
+      "min": 406.0,
+      "max": 440.0
+     },
+     "partition_modularity": {
+      "mean": 0.3494029764875009,
+      "sd": 0.0049957970408435505,
+      "min": 0.3351528837661837,
+      "max": 0.3578024150836806
+     },
+     "mean_local_clustering": {
+      "mean": 0.016017746833811138,
+      "sd": 0.0007427571810317443,
+      "min": 0.014159984987193919,
+      "max": 0.016922296036399574
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.892500000000002,
+      "seed_degree_min": 3,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 8.425,
+      "seeds_with_cross_edge_min_max": [
+       6,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 40
+      }
+     }
+    },
+    "mu0.5": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.02,
+      "sd": 0.18414639485160184,
+      "min": 11.628,
+      "max": 12.424
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.450902040815978,
+      "sd": 0.08127733737815283,
+      "min": 3.2751095160837513,
+      "max": 3.5727760535371824
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.5017330871925217,
+      "sd": 0.007118944701380022,
+      "min": 0.49178150423377054,
+      "max": 0.5162588538312942
+     },
+     "cross_edges": {
+      "mean": 3015.65,
+      "sd": 74.27705957391802,
+      "min": 2920.0,
+      "max": 3207.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.25,
+      "sd": 1.332784974957958,
+      "min": 495.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 498.9,
+      "sd": 0.9119095061289915,
+      "min": 497.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": -0.001795145554603189,
+      "sd": 0.0071126032098484315,
+      "min": -0.016268299541962072,
+      "max": 0.008188049082645144
+     },
+     "mean_local_clustering": {
+      "mean": 0.01209751324952077,
+      "sd": 0.0008552520389827227,
+      "min": 0.010469430935795186,
+      "max": 0.0138283761851436
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.95,
+      "seed_degree_min": 5,
+      "seed_degree_max": 21,
+      "seeds_with_cross_edge_mean": 9.975,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 40
+      }
+     }
+    }
+   },
+   "M9_balanced_seeds": {
+    "mu0.02": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.050600000000001,
+      "sd": 0.16128836548897532,
+      "min": 11.824,
+      "max": 12.34
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.458109194715721,
+      "sd": 0.08443302617914716,
+      "min": 3.3267803455394325,
+      "max": 3.6906808484512887
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.020074678043593,
+      "sd": 0.0018851536715316596,
+      "min": 0.016379742604044793,
+      "max": 0.022788656313301823
+     },
+     "cross_edges": {
+      "mean": 120.95,
+      "sd": 11.348429058916622,
+      "min": 97.0,
+      "max": 136.0
+     },
+     "b_boundary_nodes": {
+      "mean": 106.45,
+      "sd": 10.241684688719815,
+      "min": 88.0,
+      "max": 125.0
+     },
+     "a_boundary_nodes": {
+      "mean": 108.15,
+      "sd": 9.337389469507158,
+      "min": 87.0,
+      "max": 121.0
+     },
+     "partition_modularity": {
+      "mean": 0.47985295048226256,
+      "sd": 0.001890466277136888,
+      "min": 0.4771993615050144,
+      "max": 0.4836031466837246
+     },
+     "mean_local_clustering": {
+      "mean": 0.022333355126316127,
+      "sd": 0.0011546736189258044,
+      "min": 0.02044774619952375,
+      "max": 0.024008390944841407
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.0425,
+      "seed_degree_min": 3,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 2.275,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       6
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "0": 40
+      }
+     }
+    },
+    "mu0.15": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.0354,
+      "sd": 0.19979368305698153,
+      "min": 11.502,
+      "max": 12.372
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4450695772996838,
+      "sd": 0.05887189089946975,
+      "min": 3.3631245303447512,
+      "max": 3.538810418654718
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.15051258560936803,
+      "sd": 0.004995275860882711,
+      "min": 0.14218487394957982,
+      "max": 0.164625183733464
+     },
+     "cross_edges": {
+      "mean": 905.7,
+      "sd": 32.730317508550485,
+      "min": 846.0,
+      "max": 1008.0
+     },
+     "b_boundary_nodes": {
+      "mean": 418.9,
+      "sd": 9.29572623928811,
+      "min": 402.0,
+      "max": 435.0
+     },
+     "a_boundary_nodes": {
+      "mean": 419.75,
+      "sd": 8.025452930323754,
+      "min": 406.0,
+      "max": 440.0
+     },
+     "partition_modularity": {
+      "mean": 0.3494029764875009,
+      "sd": 0.0049957970408435505,
+      "min": 0.3351528837661837,
+      "max": 0.3578024150836806
+     },
+     "mean_local_clustering": {
+      "mean": 0.016017746833811138,
+      "sd": 0.0007427571810317443,
+      "min": 0.014159984987193919,
+      "max": 0.016922296036399574
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.8225,
+      "seed_degree_min": 4,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 8.675,
+      "seeds_with_cross_edge_min_max": [
+       7,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "0": 40
+      }
+     }
+    },
+    "mu0.5": {
+     "n_graphs": 20,
+     "mean_degree": {
+      "mean": 12.02,
+      "sd": 0.18414639485160184,
+      "min": 11.628,
+      "max": 12.424
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.450902040815978,
+      "sd": 0.08127733737815283,
+      "min": 3.2751095160837513,
+      "max": 3.5727760535371824
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.5017330871925217,
+      "sd": 0.007118944701380022,
+      "min": 0.49178150423377054,
+      "max": 0.5162588538312942
+     },
+     "cross_edges": {
+      "mean": 3015.65,
+      "sd": 74.27705957391802,
+      "min": 2920.0,
+      "max": 3207.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.25,
+      "sd": 1.332784974957958,
+      "min": 495.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 498.9,
+      "sd": 0.9119095061289915,
+      "min": 497.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": -0.001795145554603189,
+      "sd": 0.0071126032098484315,
+      "min": -0.016268299541962072,
+      "max": 0.008188049082645144
+     },
+     "mean_local_clustering": {
+      "mean": 0.01209751324952077,
+      "sd": 0.0008552520389827227,
+      "min": 0.010469430935795186,
+      "max": 0.0138283761851436
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 40,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.115,
+      "seed_degree_min": 3,
+      "seed_degree_max": 22,
+      "seeds_with_cross_edge_mean": 9.95,
+      "seeds_with_cross_edge_min_max": [
+       8,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "0": 40
+      }
+     }
+    }
+   },
+   "M5_shuffled_congruence_populations": {
+    "n_populations": 40,
+    "all_exact_500_500_totals": true,
+    "community_A_positive_fraction_range": [
+     0.462,
+     0.516
+    ],
+    "community_A_positive_fraction_mean": 0.4946
+   },
+   "M11_network_variants": {
+    "sbm/N1000/k24/mu0.02": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 24.034,
+      "sd": 0.17353834030425527,
+      "min": 23.792,
+      "max": 24.324
+     },
+     "within_graph_degree_sd": {
+      "mean": 4.7791325536887435,
+      "sd": 0.10155143011138487,
+      "min": 4.669544801010977,
+      "max": 5.041840552432828
+     },
+     "degree_min_overall": 6,
+     "degree_max_overall": 43,
+     "realized_mixing": {
+      "mean": 0.02067556210013005,
+      "sd": 0.000988674723443912,
+      "min": 0.01886005173996495,
+      "max": 0.022529189278079263
+     },
+     "cross_edges": {
+      "mean": 248.5,
+      "sd": 12.989311845599143,
+      "min": 226.0,
+      "max": 274.0
+     },
+     "b_boundary_nodes": {
+      "mean": 196.7,
+      "sd": 8.844960900610772,
+      "min": 188.0,
+      "max": 212.0
+     },
+     "a_boundary_nodes": {
+      "mean": 194.9,
+      "sd": 9.243015380996255,
+      "min": 184.0,
+      "max": 215.0
+     },
+     "partition_modularity": {
+      "mean": 0.4792862362279564,
+      "sd": 0.0010090393288057938,
+      "min": 0.47738854683934284,
+      "max": 0.4811377719593285
+     },
+     "mean_local_clustering": {
+      "mean": 0.04538179885481695,
+      "sd": 0.00045623804371683373,
+      "min": 0.04470739415605009,
+      "max": 0.04618070059737025
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 200,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 23.6,
+      "seed_degree_min": 11,
+      "seed_degree_max": 36,
+      "seeds_with_cross_edge_mean": 3.25,
+      "seeds_with_cross_edge_min_max": [
+       1,
+       5
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    },
+    "sbm/N1000/k24/mu0.5": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 23.999599999999997,
+      "sd": 0.19031622806967077,
+      "min": 23.778,
+      "max": 24.344
+     },
+     "within_graph_degree_sd": {
+      "mean": 4.839960906233816,
+      "sd": 0.12026944734490164,
+      "min": 4.655361252189607,
+      "max": 5.03601881305913
+     },
+     "degree_min_overall": 9,
+     "degree_max_overall": 43,
+     "realized_mixing": {
+      "mean": 0.4986523879409444,
+      "sd": 0.004221289101485151,
+      "min": 0.4899941388260906,
+      "max": 0.5059298511228867
+     },
+     "cross_edges": {
+      "mean": 5983.6,
+      "sd": 55.49614601233335,
+      "min": 5852.0,
+      "max": 6054.0
+     },
+     "b_boundary_nodes": {
+      "mean": 500.0,
+      "sd": 0.0,
+      "min": 500.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 500.0,
+      "sd": 0.0,
+      "min": 500.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": 0.0013346777463175252,
+      "sd": 0.004220475867422407,
+      "min": -0.00593075668723364,
+      "max": 0.010005437015081609
+     },
+     "mean_local_clustering": {
+      "mean": 0.024221633925202445,
+      "sd": 0.000575294402655179,
+      "min": 0.023019105039624337,
+      "max": 0.025025509358089896
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 200,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 24.215000000000003,
+      "seed_degree_min": 14,
+      "seed_degree_max": 37,
+      "seeds_with_cross_edge_mean": 10.0,
+      "seeds_with_cross_edge_min_max": [
+       10,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    },
+    "sbm/N1000/k6/mu0.02": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 5.9616,
+      "sd": 0.12798194317081524,
+      "min": 5.772,
+      "max": 6.2
+     },
+     "within_graph_degree_sd": {
+      "mean": 2.4155906065236707,
+      "sd": 0.07413235684778872,
+      "min": 2.2923286786084516,
+      "max": 2.5126474876905034
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 17,
+     "realized_mixing": {
+      "mean": 0.020072725818273043,
+      "sd": 0.0014363030546515883,
+      "min": 0.01805416248746239,
+      "max": 0.022199798183652877
+     },
+     "cross_edges": {
+      "mean": 59.8,
+      "sd": 3.9665266081716037,
+      "min": 54.0,
+      "max": 66.0
+     },
+     "b_boundary_nodes": {
+      "mean": 56.1,
+      "sd": 2.8848262031225076,
+      "min": 53.0,
+      "max": 60.0
+     },
+     "a_boundary_nodes": {
+      "mean": 56.7,
+      "sd": 4.595891885393109,
+      "min": 51.0,
+      "max": 65.0
+     },
+     "partition_modularity": {
+      "mean": 0.47968477254610686,
+      "sd": 0.0014494244635889634,
+      "min": 0.47778385331194106,
+      "max": 0.48194578162214274
+     },
+     "mean_local_clustering": {
+      "mean": 0.011012564771829473,
+      "sd": 0.0014491345924105368,
+      "min": 0.009820834720834717,
+      "max": 0.013927206127206123
+     },
+     "components_min_max": [
+      1,
+      7
+     ],
+     "lcf_min_max": [
+      0.994,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 25,
+     "isolates_max_per_graph": 6,
+     "graphs_with_isolates": 9,
+     "isolate_graph_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 200,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 5.789999999999999,
+      "seed_degree_min": 1,
+      "seed_degree_max": 13,
+      "seeds_with_cross_edge_mean": 1.0,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       4
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 15,
+       "2": 5
+      }
+     }
+    },
+    "sbm/N1000/k6/mu0.5": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 6.024600000000001,
+      "sd": 0.07413531172420078,
+      "min": 5.904,
+      "max": 6.156
+     },
+     "within_graph_degree_sd": {
+      "mean": 2.4271398211087467,
+      "sd": 0.07254449157697677,
+      "min": 2.311414856454513,
+      "max": 2.5575725165041123
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 16,
+     "realized_mixing": {
+      "mean": 0.5037384443008587,
+      "sd": 0.010335257297559512,
+      "min": 0.4837533156498674,
+      "max": 0.51657824933687
+     },
+     "cross_edges": {
+      "mean": 1517.4,
+      "sd": 35.790128992968626,
+      "min": 1459.0,
+      "max": 1560.0
+     },
+     "b_boundary_nodes": {
+      "mean": 477.9,
+      "sd": 5.933895104491746,
+      "min": 465.0,
+      "max": 484.0
+     },
+     "a_boundary_nodes": {
+      "mean": 476.8,
+      "sd": 5.266244708835067,
+      "min": 470.0,
+      "max": 487.0
+     },
+     "partition_modularity": {
+      "mean": -0.0039064831722554596,
+      "sd": 0.010361527339259801,
+      "min": -0.016580228172997757,
+      "max": 0.016135374817946913
+     },
+     "mean_local_clustering": {
+      "mean": 0.00622030802530802,
+      "sd": 0.0010216228121829967,
+      "min": 0.004606182706182704,
+      "max": 0.008063078588078582
+     },
+     "components_min_max": [
+      1,
+      6
+     ],
+     "lcf_min_max": [
+      0.995,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 17,
+     "isolates_max_per_graph": 5,
+     "graphs_with_isolates": 8,
+     "isolate_graph_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      9
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 200,
+      "seeds_isolate": 1,
+      "seeds_outside_giant": 1,
+      "seed_degree_mean": 5.92,
+      "seed_degree_min": 0,
+      "seed_degree_max": 15,
+      "seeds_with_cross_edge_mean": 9.6,
+      "seeds_with_cross_edge_min_max": [
+       8,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    },
+    "sbm/N2000/k12/mu0.02": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 11.9388,
+      "sd": 0.084504832208973,
+      "min": 11.79,
+      "max": 12.088
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4564823868340526,
+      "sd": 0.051982483498254156,
+      "min": 3.385854545827796,
+      "max": 3.549395738016899
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.020060597046472516,
+      "sd": 0.0018257711604968644,
+      "min": 0.018049636500376033,
+      "max": 0.02328503224725689
+     },
+     "cross_edges": {
+      "mean": 239.5,
+      "sd": 21.884799392373797,
+      "min": 216.0,
+      "max": 278.0
+     },
+     "b_boundary_nodes": {
+      "mean": 213.7,
+      "sd": 18.583445440618497,
+      "min": 192.0,
+      "max": 251.0
+     },
+     "a_boundary_nodes": {
+      "mean": 212.5,
+      "sd": 17.902513789968157,
+      "min": 190.0,
+      "max": 244.0
+     },
+     "partition_modularity": {
+      "mean": 0.4798824062422076,
+      "sd": 0.0018092620719150072,
+      "min": 0.47671016558254653,
+      "max": 0.48195027621466113
+     },
+     "mean_local_clustering": {
+      "mean": 0.011352532508096102,
+      "sd": 0.0005591883346362509,
+      "min": 0.010311091170984882,
+      "max": 0.01202817506449227
+     },
+     "components_min_max": [
+      1,
+      2
+     ],
+     "lcf_min_max": [
+      0.9995,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 1,
+     "isolates_max_per_graph": 1,
+     "graphs_with_isolates": 1,
+     "isolate_graph_ids": [
+      1
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.9125,
+      "seed_degree_min": 4,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 4.1,
+      "seeds_with_cross_edge_min_max": [
+       2,
+       7
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    },
+    "sbm/N2000/k12/mu0.5": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 12.0339,
+      "sd": 0.10943435373673918,
+      "min": 11.907,
+      "max": 12.282
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.478179704591187,
+      "sd": 0.04580458159445452,
+      "min": 3.396875090460363,
+      "max": 3.562277489255326
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.4964308433778587,
+      "sd": 0.004600932794700334,
+      "min": 0.4879239040529363,
+      "max": 0.5024548556212033
+     },
+     "cross_edges": {
+      "mean": 5973.9,
+      "sd": 68.53620292306185,
+      "min": 5880.0,
+      "max": 6091.0
+     },
+     "b_boundary_nodes": {
+      "mean": 997.4,
+      "sd": 0.8432740427115678,
+      "min": 996.0,
+      "max": 999.0
+     },
+     "a_boundary_nodes": {
+      "mean": 997.5,
+      "sd": 1.0801234497346435,
+      "min": 996.0,
+      "max": 999.0
+     },
+     "partition_modularity": {
+      "mean": 0.003548061304779193,
+      "sd": 0.004605689221808461,
+      "min": -0.0024573797145397425,
+      "max": 0.012064982030962956
+     },
+     "mean_local_clustering": {
+      "mean": 0.006043542916452002,
+      "sd": 0.00045889705332876127,
+      "min": 0.005228745728404509,
+      "max": 0.006710338766354733
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 400,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.06,
+      "seed_degree_min": 4,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 20.0,
+      "seeds_with_cross_edge_min_max": [
+       20,
+       20
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    },
+    "sbm/N500/k12/mu0.02": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 12.06,
+      "sd": 0.19509541825020418,
+      "min": 11.76,
+      "max": 12.44
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.3032178877601965,
+      "sd": 0.06933602784565325,
+      "min": 3.21294974940231,
+      "max": 3.418150304332156
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.019958895025359948,
+      "sd": 0.001710086731923003,
+      "min": 0.017886717456111294,
+      "max": 0.02309694209499024
+     },
+     "cross_edges": {
+      "mean": 60.2,
+      "sd": 5.553777493242275,
+      "min": 53.0,
+      "max": 71.0
+     },
+     "b_boundary_nodes": {
+      "mean": 54.5,
+      "sd": 5.421151989096864,
+      "min": 49.0,
+      "max": 67.0
+     },
+     "a_boundary_nodes": {
+      "mean": 53.7,
+      "sd": 5.417051268397267,
+      "min": 44.0,
+      "max": 61.0
+     },
+     "partition_modularity": {
+      "mean": 0.47992895886685216,
+      "sd": 0.001746629023344939,
+      "min": 0.4766210845977068,
+      "max": 0.48199210015929816
+     },
+     "mean_local_clustering": {
+      "mean": 0.045015350700022154,
+      "sd": 0.002783149627282953,
+      "min": 0.04068463897942297,
+      "max": 0.051327499263722244
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 100,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.91,
+      "seed_degree_min": 5,
+      "seed_degree_max": 20,
+      "seeds_with_cross_edge_mean": 1.1,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       2
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 14,
+       "2": 6
+      }
+     }
+    },
+    "sbm/N500/k12/mu0.5": {
+     "n_graphs": 10,
+     "mean_degree": {
+      "mean": 11.941199999999998,
+      "sd": 0.26920822176647347,
+      "min": 11.616,
+      "max": 12.512
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.456712115039143,
+      "sd": 0.15634673281482425,
+      "min": 3.1114656412812516,
+      "max": 3.632288954102108
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.5066688316675168,
+      "sd": 0.008720700926918472,
+      "min": 0.49505962521294716,
+      "max": 0.5240027045300879
+     },
+     "cross_edges": {
+      "mean": 1512.6,
+      "sd": 44.3350876845868,
+      "min": 1453.0,
+      "max": 1581.0
+     },
+     "b_boundary_nodes": {
+      "mean": 249.4,
+      "sd": 0.6992058987801011,
+      "min": 248.0,
+      "max": 250.0
+     },
+     "a_boundary_nodes": {
+      "mean": 249.1,
+      "sd": 1.1972189997378646,
+      "min": 247.0,
+      "max": 250.0
+     },
+     "partition_modularity": {
+      "mean": -0.006777695096117675,
+      "sd": 0.008660408140376462,
+      "min": -0.024006361771585993,
+      "max": 0.0046051153760205965
+     },
+     "mean_local_clustering": {
+      "mean": 0.024538827799556698,
+      "sd": 0.0016097581592111796,
+      "min": 0.022199925375621963,
+      "max": 0.027312025470229803
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 20,
+      "total_seed_slots": 100,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.749999999999998,
+      "seed_degree_min": 4,
+      "seed_degree_max": 20,
+      "seeds_with_cross_edge_mean": 5.0,
+      "seeds_with_cross_edge_min_max": [
+       5,
+       5
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 20
+      }
+     }
+    }
+   }
+  },
+  "confirmation_91": {
+   "graphs_verified": 270,
+   "populations_verified": 60,
+   "degree_chains_verified": 0,
+   "M1_by_mu": {
+    "0": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.995066666666668,
+      "sd": 0.11076129453837238,
+      "min": 11.836,
+      "max": 12.238
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4131988753088094,
+      "sd": 0.081661689601302,
+      "min": 3.2394589199577903,
+      "max": 3.530805940658675
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "cross_edges": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "b_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "a_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "partition_modularity": {
+      "mean": 0.4999375068366022,
+      "sd": 0.000101303878229745,
+      "min": 0.4995225726525985,
+      "max": 0.4999997821564335
+     },
+     "mean_local_clustering": {
+      "mean": 0.023987870059842906,
+      "sd": 0.0011337089227662271,
+      "min": 0.0218028162748247,
+      "max": 0.026002108489243447
+     },
+     "components_min_max": [
+      2,
+      2
+     ],
+     "lcf_min_max": [
+      0.5,
+      0.5
+     ],
+     "second_component_size_max": 500,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.846666666666668,
+      "seed_degree_min": 2,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 0.0,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       0
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "-1": 60
+      }
+     }
+    },
+    "0.02": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.998133333333334,
+      "sd": 0.1749639831573882,
+      "min": 11.65,
+      "max": 12.448
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.433295748791316,
+      "sd": 0.07435491817934922,
+      "min": 3.29417479614965,
+      "max": 3.544652954037188
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.02018674980668774,
+      "sd": 0.0020918880648351477,
+      "min": 0.015656565656565657,
+      "max": 0.023474954537940157
+     },
+     "cross_edges": {
+      "mean": 121.1,
+      "sd": 12.581732790041283,
+      "min": 93.0,
+      "max": 142.0
+     },
+     "b_boundary_nodes": {
+      "mean": 108.36666666666666,
+      "sd": 10.152232074374286,
+      "min": 86.0,
+      "max": 127.0
+     },
+     "a_boundary_nodes": {
+      "mean": 108.23333333333333,
+      "sd": 9.8319792560783,
+      "min": 86.0,
+      "max": 125.0
+     },
+     "partition_modularity": {
+      "mean": 0.4797255859336055,
+      "sd": 0.002065952425498803,
+      "min": 0.4765210963389005,
+      "max": 0.4842410496661338
+     },
+     "mean_local_clustering": {
+      "mean": 0.0225143185453794,
+      "sd": 0.0011308722895920797,
+      "min": 0.020269443325702633,
+      "max": 0.02438864838553571
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.918333333333333,
+      "seed_degree_min": 4,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 2.05,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       6
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 58,
+       "2": 2
+      }
+     }
+    },
+    "0.05": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.024000000000001,
+      "sd": 0.11652674696661153,
+      "min": 11.806,
+      "max": 12.234
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.3947053395338043,
+      "sd": 0.07430008053207848,
+      "min": 3.1853543731400564,
+      "max": 3.5281649547531004
+     },
+     "degree_min_overall": 0,
+     "degree_max_overall": 26,
+     "realized_mixing": {
+      "mean": 0.04984140690978144,
+      "sd": 0.002618866317952715,
+      "min": 0.04367622259696459,
+      "max": 0.05453940804788826
+     },
+     "cross_edges": {
+      "mean": 299.6666666666667,
+      "sd": 16.369301237026146,
+      "min": 259.0,
+      "max": 330.0
+     },
+     "b_boundary_nodes": {
+      "mean": 225.13333333333333,
+      "sd": 11.930064408108164,
+      "min": 197.0,
+      "max": 249.0
+     },
+     "a_boundary_nodes": {
+      "mean": 226.13333333333333,
+      "sd": 12.621091633570705,
+      "min": 185.0,
+      "max": 252.0
+     },
+     "partition_modularity": {
+      "mean": 0.4500974745829004,
+      "sd": 0.002637402828502955,
+      "min": 0.44534358307503086,
+      "max": 0.45630431197017485
+     },
+     "mean_local_clustering": {
+      "mean": 0.02062019120953984,
+      "sd": 0.0008554405881964536,
+      "min": 0.018461919501282162,
+      "max": 0.022209000114093075
+     },
+     "components_min_max": [
+      1,
+      2
+     ],
+     "lcf_min_max": [
+      0.999,
+      1.0
+     ],
+     "second_component_size_max": 1,
+     "isolates_total": 1,
+     "isolates_max_per_graph": 1,
+     "graphs_with_isolates": 1,
+     "isolate_graph_ids": [
+      13
+     ],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.824999999999998,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 4.383333333333334,
+      "seeds_with_cross_edge_min_max": [
+       1,
+       8
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.1": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.028599999999999,
+      "sd": 0.12388442890104436,
+      "min": 11.72,
+      "max": 12.246
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4251775923890784,
+      "sd": 0.07639875662131163,
+      "min": 3.2916212982010506,
+      "max": 3.5922009837852764
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.10053145327012354,
+      "sd": 0.004295664654837781,
+      "min": 0.09302709847984138,
+      "max": 0.11029778738978539
+     },
+     "cross_edges": {
+      "mean": 604.6,
+      "sd": 25.887821660866482,
+      "min": 556.0,
+      "max": 663.0
+     },
+     "b_boundary_nodes": {
+      "mean": 353.3666666666667,
+      "sd": 11.388086131880389,
+      "min": 322.0,
+      "max": 375.0
+     },
+     "a_boundary_nodes": {
+      "mean": 351.1,
+      "sd": 9.770998607773079,
+      "min": 329.0,
+      "max": 365.0
+     },
+     "partition_modularity": {
+      "mean": 0.39936464903737934,
+      "sd": 0.004339844122467989,
+      "min": 0.389569311472194,
+      "max": 0.40697179576955667
+     },
+     "mean_local_clustering": {
+      "mean": 0.01834010324153713,
+      "sd": 0.0009655315316593725,
+      "min": 0.016053455173175208,
+      "max": 0.0195521828767993
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.25,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 6.866666666666666,
+      "seeds_with_cross_edge_min_max": [
+       4,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.15": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.969133333333332,
+      "sd": 0.12400187243673422,
+      "min": 11.748,
+      "max": 12.25
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.423019363551275,
+      "sd": 0.08496943138199879,
+      "min": 3.2631187449959502,
+      "max": 3.5739778003391844
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.149313262992575,
+      "sd": 0.00504910705954913,
+      "min": 0.13817330210772832,
+      "max": 0.15967385765245456
+     },
+     "cross_edges": {
+      "mean": 893.5,
+      "sd": 29.28074570371317,
+      "min": 826.0,
+      "max": 940.0
+     },
+     "b_boundary_nodes": {
+      "mean": 417.8333333333333,
+      "sd": 7.724048131661913,
+      "min": 393.0,
+      "max": 430.0
+     },
+     "a_boundary_nodes": {
+      "mean": 417.06666666666666,
+      "sd": 9.482955065885802,
+      "min": 394.0,
+      "max": 432.0
+     },
+     "partition_modularity": {
+      "mean": 0.3506201000624093,
+      "sd": 0.005049454913337039,
+      "min": 0.3403219728878939,
+      "max": 0.36169775403758253
+     },
+     "mean_local_clustering": {
+      "mean": 0.016246678421546895,
+      "sd": 0.0008687029671797336,
+      "min": 0.014995657819394546,
+      "max": 0.018333737749365732
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.94,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 8.483333333333333,
+      "seeds_with_cross_edge_min_max": [
+       6,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.2": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.008866666666666,
+      "sd": 0.15302439141462418,
+      "min": 11.68,
+      "max": 12.336
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.435441857094679,
+      "sd": 0.08808973726138368,
+      "min": 3.2535379987806365,
+      "max": 3.618160732621906
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.19970242141098402,
+      "sd": 0.00547407108557633,
+      "min": 0.18973509933774835,
+      "max": 0.21302555647155813
+     },
+     "cross_edges": {
+      "mean": 1199.2333333333333,
+      "sd": 40.45575133515572,
+      "min": 1118.0,
+      "max": 1292.0
+     },
+     "b_boundary_nodes": {
+      "mean": 453.3333333333333,
+      "sd": 6.556562037159905,
+      "min": 444.0,
+      "max": 468.0
+     },
+     "a_boundary_nodes": {
+      "mean": 454.6,
+      "sd": 6.886268195123716,
+      "min": 441.0,
+      "max": 465.0
+     },
+     "partition_modularity": {
+      "mean": 0.3002539315275013,
+      "sd": 0.0054848247775458195,
+      "min": 0.2867819561238547,
+      "max": 0.3101488969782028
+     },
+     "mean_local_clustering": {
+      "mean": 0.014704996964447223,
+      "sd": 0.0005925734725583732,
+      "min": 0.013725237860208935,
+      "max": 0.016084601523048834
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.128333333333332,
+      "seed_degree_min": 1,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.066666666666666,
+      "seeds_with_cross_edge_min_max": [
+       7,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.3": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.983733333333333,
+      "sd": 0.1663172981928245,
+      "min": 11.588,
+      "max": 12.33
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4353670356332393,
+      "sd": 0.0703871046699551,
+      "min": 3.274747008238647,
+      "max": 3.5845464110502143
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.3008501310344324,
+      "sd": 0.0047301169873215365,
+      "min": 0.2939715137462736,
+      "max": 0.31304205531009655
+     },
+     "cross_edges": {
+      "mean": 1802.6666666666667,
+      "sd": 38.55075770384066,
+      "min": 1738.0,
+      "max": 1913.0
+     },
+     "b_boundary_nodes": {
+      "mean": 487.3666666666667,
+      "sd": 2.976729672010861,
+      "min": 481.0,
+      "max": 492.0
+     },
+     "a_boundary_nodes": {
+      "mean": 487.3666666666667,
+      "sd": 3.1892419738577527,
+      "min": 483.0,
+      "max": 494.0
+     },
+     "partition_modularity": {
+      "mean": 0.19911131908911392,
+      "sd": 0.0047224366836426555,
+      "min": 0.1869514644542607,
+      "max": 0.20593850463022034
+     },
+     "mean_local_clustering": {
+      "mean": 0.012704866266527228,
+      "sd": 0.0006857326803677501,
+      "min": 0.011414430108934769,
+      "max": 0.014216768348535752
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.018333333333336,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.7,
+      "seeds_with_cross_edge_min_max": [
+       8,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.4": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.0024,
+      "sd": 0.13194502512475567,
+      "min": 11.74,
+      "max": 12.286
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4335340914667123,
+      "sd": 0.07792836783260453,
+      "min": 3.263483771420708,
+      "max": 3.566597905654718
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.4011255761034963,
+      "sd": 0.006086494553790771,
+      "min": 0.39059613769941226,
+      "max": 0.41265406737880034
+     },
+     "cross_edges": {
+      "mean": 2407.3333333333335,
+      "sd": 50.47931179741093,
+      "min": 2326.0,
+      "max": 2528.0
+     },
+     "b_boundary_nodes": {
+      "mean": 496.4,
+      "sd": 1.9930915164897594,
+      "min": 492.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 496.53333333333336,
+      "sd": 2.3153659624840914,
+      "min": 491.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": 0.09881296022007087,
+      "sd": 0.006080552063933586,
+      "min": 0.08731217367761146,
+      "max": 0.10936425655331306
+     },
+     "mean_local_clustering": {
+      "mean": 0.01228691534973672,
+      "sd": 0.0007893790493652236,
+      "min": 0.010973741948065562,
+      "max": 0.013802353607490934
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.066666666666668,
+      "seed_degree_min": 3,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.95,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.5": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.049133333333332,
+      "sd": 0.1400568193401455,
+      "min": 11.832,
+      "max": 12.294
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4307304867475916,
+      "sd": 0.07892462860506472,
+      "min": 3.329241332172819,
+      "max": 3.6191814647064153
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 27,
+     "realized_mixing": {
+      "mean": 0.5006926249538813,
+      "sd": 0.0077480472110779295,
+      "min": 0.48678929765886286,
+      "max": 0.5163377011112954
+     },
+     "cross_edges": {
+      "mean": 3016.6,
+      "sd": 65.53156649200865,
+      "min": 2907.0,
+      "max": 3113.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.9,
+      "sd": 1.1551981469084383,
+      "min": 496.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 499.1666666666667,
+      "sd": 0.6989318615762461,
+      "min": 498.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": -0.0007283850280588089,
+      "sd": 0.0077531494813657155,
+      "min": -0.0163940440356819,
+      "max": 0.013210017225758208
+     },
+     "mean_local_clustering": {
+      "mean": 0.011907690291607835,
+      "sd": 0.0008197151445593448,
+      "min": 0.01011572763284636,
+      "max": 0.01354034773751898
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.545,
+      "seed_degree_min": 4,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 9.966666666666667,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    }
+   }
+  },
+  "confirmation_92": {
+   "graphs_verified": 270,
+   "populations_verified": 60,
+   "degree_chains_verified": 0,
+   "M1_by_mu": {
+    "0": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.033800000000003,
+      "sd": 0.15262697370860864,
+      "min": 11.674,
+      "max": 12.31
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4133742485807073,
+      "sd": 0.06901549491852821,
+      "min": 3.250353950080022,
+      "max": 3.5452764328025235
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "cross_edges": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "b_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "a_boundary_nodes": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "partition_modularity": {
+      "mean": 0.4999480910025397,
+      "sd": 5.9775368157233855e-05,
+      "min": 0.49979299176769765,
+      "max": 0.49999998613423036
+     },
+     "mean_local_clustering": {
+      "mean": 0.023971726419321757,
+      "sd": 0.0008508253628486159,
+      "min": 0.021462932404189713,
+      "max": 0.025501381508068938
+     },
+     "components_min_max": [
+      2,
+      2
+     ],
+     "lcf_min_max": [
+      0.5,
+      0.5
+     ],
+     "second_component_size_max": 500,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.904999999999998,
+      "seed_degree_min": 2,
+      "seed_degree_max": 25,
+      "seeds_with_cross_edge_mean": 0.0,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       0
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "-1": 60
+      }
+     }
+    },
+    "0.02": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.007333333333333,
+      "sd": 0.1594372286671387,
+      "min": 11.67,
+      "max": 12.28
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.440103237585848,
+      "sd": 0.08850246421608968,
+      "min": 3.3029067793677123,
+      "max": 3.6238974368258043
+     },
+     "degree_min_overall": 2,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.020915984577618594,
+      "sd": 0.002009716670254675,
+      "min": 0.017232725447548936,
+      "max": 0.024232365145228217
+     },
+     "cross_edges": {
+      "mean": 125.6,
+      "sd": 12.488891615876224,
+      "min": 103.0,
+      "max": 146.0
+     },
+     "b_boundary_nodes": {
+      "mean": 110.06666666666666,
+      "sd": 10.18089262848026,
+      "min": 92.0,
+      "max": 128.0
+     },
+     "a_boundary_nodes": {
+      "mean": 110.86666666666666,
+      "sd": 10.656820167946629,
+      "min": 91.0,
+      "max": 130.0
+     },
+     "partition_modularity": {
+      "mean": 0.4790416552918991,
+      "sd": 0.002016055277819896,
+      "min": 0.4756633804514384,
+      "max": 0.482648812528781
+     },
+     "mean_local_clustering": {
+      "mean": 0.022752421705312487,
+      "sd": 0.0009311404260819461,
+      "min": 0.020569342765414285,
+      "max": 0.024101907278943308
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.261666666666667,
+      "seed_degree_min": 4,
+      "seed_degree_max": 29,
+      "seeds_with_cross_edge_mean": 2.316666666666667,
+      "seeds_with_cross_edge_min_max": [
+       0,
+       7
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 54,
+       "2": 6
+      }
+     }
+    },
+    "0.05": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.041333333333334,
+      "sd": 0.17658393204782608,
+      "min": 11.752,
+      "max": 12.438
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.412931907605045,
+      "sd": 0.061839572077707176,
+      "min": 3.2810012144113827,
+      "max": 3.522192760460711
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.0497640848975034,
+      "sd": 0.0036848853248551694,
+      "min": 0.04247038917089679,
+      "max": 0.05818305546104117
+     },
+     "cross_edges": {
+      "mean": 299.6,
+      "sd": 22.336918566232068,
+      "min": 251.0,
+      "max": 342.0
+     },
+     "b_boundary_nodes": {
+      "mean": 226.1,
+      "sd": 13.951517035297877,
+      "min": 197.0,
+      "max": 252.0
+     },
+     "a_boundary_nodes": {
+      "mean": 226.1,
+      "sd": 14.664877111304246,
+      "min": 198.0,
+      "max": 253.0
+     },
+     "partition_modularity": {
+      "mean": 0.45017514129427616,
+      "sd": 0.0036739209439258214,
+      "min": 0.44179141697213886,
+      "max": 0.4574763442614972
+     },
+     "mean_local_clustering": {
+      "mean": 0.02109554191100049,
+      "sd": 0.0008977328087688178,
+      "min": 0.019589997755942078,
+      "max": 0.022696588578260474
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.941666666666665,
+      "seed_degree_min": 2,
+      "seed_degree_max": 25,
+      "seeds_with_cross_edge_mean": 4.316666666666666,
+      "seeds_with_cross_edge_min_max": [
+       1,
+       7
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.1": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.006266666666667,
+      "sd": 0.14533930178612461,
+      "min": 11.794,
+      "max": 12.346
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.443270904653121,
+      "sd": 0.08193404269045831,
+      "min": 3.2504106154714005,
+      "max": 3.56724280379416
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 31,
+     "realized_mixing": {
+      "mean": 0.10059621419519353,
+      "sd": 0.0038685568294530752,
+      "min": 0.09309309309309309,
+      "max": 0.10955477738869435
+     },
+     "cross_edges": {
+      "mean": 603.9,
+      "sd": 24.49679782029226,
+      "min": 549.0,
+      "max": 657.0
+     },
+     "b_boundary_nodes": {
+      "mean": 350.03333333333336,
+      "sd": 11.065582968681841,
+      "min": 319.0,
+      "max": 370.0
+     },
+     "a_boundary_nodes": {
+      "mean": 349.46666666666664,
+      "sd": 10.966196754771811,
+      "min": 332.0,
+      "max": 371.0
+     },
+     "partition_modularity": {
+      "mean": 0.39931208027787896,
+      "sd": 0.00388576353280777,
+      "min": 0.3903809361186624,
+      "max": 0.4069033442295593
+     },
+     "mean_local_clustering": {
+      "mean": 0.018069519744865394,
+      "sd": 0.0010299845752122434,
+      "min": 0.01574490837679696,
+      "max": 0.01965915998682527
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 11.92666666666667,
+      "seed_degree_min": 3,
+      "seed_degree_max": 27,
+      "seeds_with_cross_edge_mean": 7.1,
+      "seeds_with_cross_edge_min_max": [
+       5,
+       9
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.15": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.055466666666668,
+      "sd": 0.11326372439738937,
+      "min": 11.852,
+      "max": 12.306
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.4491158896509093,
+      "sd": 0.08484471932064114,
+      "min": 3.3252388204778933,
+      "max": 3.6438130266759536
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 30,
+     "realized_mixing": {
+      "mean": 0.15117323596050164,
+      "sd": 0.004340103420789882,
+      "min": 0.14082644628099172,
+      "max": 0.15854461639776093
+     },
+     "cross_edges": {
+      "mean": 911.2333333333333,
+      "sd": 27.586457613803205,
+      "min": 851.0,
+      "max": 963.0
+     },
+     "b_boundary_nodes": {
+      "mean": 420.26666666666665,
+      "sd": 8.39101873447431,
+      "min": 401.0,
+      "max": 435.0
+     },
+     "a_boundary_nodes": {
+      "mean": 420.73333333333335,
+      "sd": 7.763456985635722,
+      "min": 405.0,
+      "max": 435.0
+     },
+     "partition_modularity": {
+      "mean": 0.34878048050543337,
+      "sd": 0.004328845585138811,
+      "min": 0.34142793972571195,
+      "max": 0.3588981080527286
+     },
+     "mean_local_clustering": {
+      "mean": 0.016376047195947242,
+      "sd": 0.0008357504456445939,
+      "min": 0.014476968862414435,
+      "max": 0.01751079896457473
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.253333333333334,
+      "seed_degree_min": 2,
+      "seed_degree_max": 23,
+      "seeds_with_cross_edge_mean": 8.7,
+      "seeds_with_cross_edge_min_max": [
+       5,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.2": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.014399999999998,
+      "sd": 0.11322653521088652,
+      "min": 11.806,
+      "max": 12.3
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.455214849194879,
+      "sd": 0.07987980397915369,
+      "min": 3.254008692762294,
+      "max": 3.611847926677623
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 32,
+     "realized_mixing": {
+      "mean": 0.20091796776292473,
+      "sd": 0.005515556329736568,
+      "min": 0.19174434087882822,
+      "max": 0.21174886382763844
+     },
+     "cross_edges": {
+      "mean": 1206.8666666666666,
+      "sd": 31.73894956579738,
+      "min": 1152.0,
+      "max": 1260.0
+     },
+     "b_boundary_nodes": {
+      "mean": 457.1666666666667,
+      "sd": 6.928617980985587,
+      "min": 446.0,
+      "max": 471.0
+     },
+     "a_boundary_nodes": {
+      "mean": 454.3333333333333,
+      "sd": 4.663381438053466,
+      "min": 443.0,
+      "max": 463.0
+     },
+     "partition_modularity": {
+      "mean": 0.2990265933308049,
+      "sd": 0.0055092693447507095,
+      "min": 0.2882448889136827,
+      "max": 0.3082536644438575
+     },
+     "mean_local_clustering": {
+      "mean": 0.01477197952788045,
+      "sd": 0.0006705892912689805,
+      "min": 0.013094428783701925,
+      "max": 0.016530440665435304
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.083333333333337,
+      "seed_degree_min": 3,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 8.883333333333333,
+      "seeds_with_cross_edge_min_max": [
+       7,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.3": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.029066666666665,
+      "sd": 0.13945186620660804,
+      "min": 11.736,
+      "max": 12.33
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.429501689379252,
+      "sd": 0.07548705804841283,
+      "min": 3.2906401067744118,
+      "max": 3.633660342889452
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.30041507678255114,
+      "sd": 0.004845919145982206,
+      "min": 0.29018653690186536,
+      "max": 0.3143964935940661
+     },
+     "cross_edges": {
+      "mean": 1806.8,
+      "sd": 32.71549248102284,
+      "min": 1731.0,
+      "max": 1865.0
+     },
+     "b_boundary_nodes": {
+      "mean": 486.23333333333335,
+      "sd": 4.673353173585052,
+      "min": 475.0,
+      "max": 494.0
+     },
+     "a_boundary_nodes": {
+      "mean": 486.03333333333336,
+      "sd": 2.6585364567660195,
+      "min": 481.0,
+      "max": 494.0
+     },
+     "partition_modularity": {
+      "mean": 0.1995285268267648,
+      "sd": 0.004827061516638848,
+      "min": 0.18560178710028552,
+      "max": 0.20980920075064668
+     },
+     "mean_local_clustering": {
+      "mean": 0.012794510010995831,
+      "sd": 0.0009408900466542533,
+      "min": 0.011192077022676702,
+      "max": 0.015002252123969747
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.093333333333334,
+      "seed_degree_min": 3,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 9.833333333333334,
+      "seeds_with_cross_edge_min_max": [
+       8,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.4": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 12.0232,
+      "sd": 0.18201295899297765,
+      "min": 11.556,
+      "max": 12.38
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.44299115311488,
+      "sd": 0.082900549502175,
+      "min": 3.265416810599674,
+      "max": 3.6056345628197817
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 29,
+     "realized_mixing": {
+      "mean": 0.4009174337916722,
+      "sd": 0.005335449890110409,
+      "min": 0.38811780636425186,
+      "max": 0.4112321877619447
+     },
+     "cross_edges": {
+      "mean": 2410.133333333333,
+      "sd": 47.47684250992944,
+      "min": 2293.0,
+      "max": 2506.0
+     },
+     "b_boundary_nodes": {
+      "mean": 495.8666666666667,
+      "sd": 1.9428619723691547,
+      "min": 491.0,
+      "max": 499.0
+     },
+     "a_boundary_nodes": {
+      "mean": 495.6666666666667,
+      "sd": 1.6883645082279117,
+      "min": 492.0,
+      "max": 499.0
+     },
+     "partition_modularity": {
+      "mean": 0.09900321183478601,
+      "sd": 0.005326176853545793,
+      "min": 0.08863830573567943,
+      "max": 0.11187977274196215
+     },
+     "mean_local_clustering": {
+      "mean": 0.012181738203059723,
+      "sd": 0.0007095945327487408,
+      "min": 0.010479242492823738,
+      "max": 0.013485804716439405
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.055,
+      "seed_degree_min": 2,
+      "seed_degree_max": 21,
+      "seeds_with_cross_edge_mean": 9.933333333333334,
+      "seeds_with_cross_edge_min_max": [
+       9,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    },
+    "0.5": {
+     "n_graphs": 30,
+     "mean_degree": {
+      "mean": 11.99733333333333,
+      "sd": 0.15098146342796712,
+      "min": 11.744,
+      "max": 12.334
+     },
+     "within_graph_degree_sd": {
+      "mean": 3.441793391910055,
+      "sd": 0.06997232516196156,
+      "min": 3.257761963835451,
+      "max": 3.613346409116108
+     },
+     "degree_min_overall": 1,
+     "degree_max_overall": 28,
+     "realized_mixing": {
+      "mean": 0.49822557369729564,
+      "sd": 0.005976511674888761,
+      "min": 0.4804221995233231,
+      "max": 0.506631299734748
+     },
+     "cross_edges": {
+      "mean": 2988.733333333333,
+      "sd": 54.389992318144486,
+      "min": 2822.0,
+      "max": 3109.0
+     },
+     "b_boundary_nodes": {
+      "mean": 498.93333333333334,
+      "sd": 1.0482607379429243,
+      "min": 496.0,
+      "max": 500.0
+     },
+     "a_boundary_nodes": {
+      "mean": 498.93333333333334,
+      "sd": 1.1121068335350712,
+      "min": 495.0,
+      "max": 500.0
+     },
+     "partition_modularity": {
+      "mean": 0.0017253042617250912,
+      "sd": 0.0059708450597355045,
+      "min": -0.006684123665824604,
+      "max": 0.01946558120021069
+     },
+     "mean_local_clustering": {
+      "mean": 0.01211221076016875,
+      "sd": 0.0008659007414706611,
+      "min": 0.010542176471619208,
+      "max": 0.014389109134759317
+     },
+     "components_min_max": [
+      1,
+      1
+     ],
+     "lcf_min_max": [
+      1.0,
+      1.0
+     ],
+     "second_component_size_max": 0,
+     "isolates_total": 0,
+     "isolates_max_per_graph": 0,
+     "graphs_with_isolates": 0,
+     "isolate_graph_ids": [],
+     "seed_placements": {
+      "n_graph_draw_pairs": 60,
+      "total_seed_slots": 600,
+      "seeds_isolate": 0,
+      "seeds_outside_giant": 0,
+      "seed_degree_mean": 12.004999999999999,
+      "seed_degree_min": 2,
+      "seed_degree_max": 24,
+      "seeds_with_cross_edge_mean": 10.0,
+      "seeds_with_cross_edge_min_max": [
+       10,
+       10
+      ],
+      "min_seed_dist_to_receiving_community_counts": {
+       "1": 60
+      }
+     }
+    }
+   }
+  }
+ },
+ "realized_diffusion": {
+  "original": {
+   "M1_total_runs": 25920,
+   "M1_zero_endogenous_sharing": 0,
+   "M1_exposure_rate_min_med_max": [
+    0.38282828282828285,
+    0.898989898989899,
+    1.0
+   ],
+   "M1_positive_mu_runs": 23040,
+   "M1_positive_mu_zero_community_B_amplification": 133,
+   "M1_positive_mu_zero_community_B_fraction": 0.005772569444444445,
+   "M1_positive_mu_zero_community_B_breakdown": {
+    "mu=0.02|q=0.2|D=1|mode=reweight": 42,
+    "mu=0.02|q=0.2|D=0|mode=neither": 34,
+    "mu=0.02|q=0.5|D=1|mode=reweight": 21,
+    "mu=0.02|q=0.5|D=0|mode=neither": 9,
+    "mu=0.02|q=0.8|D=1|mode=reweight": 9,
+    "mu=0.02|q=0.2|D=1|mode=both": 7,
+    "mu=0.05|q=0.2|D=1|mode=reweight": 6,
+    "mu=0.05|q=0.2|D=0|mode=neither": 3,
+    "mu=0.02|q=0.2|D=1|mode=direct": 1,
+    "mu=0.05|q=0.5|D=1|mode=reweight": 1
+   },
+   "M1_positive_mu_exposure_rate_min_med_max": [
+    0.39595959595959596,
+    0.9161616161616162,
+    1.0
+   ],
+   "all_modules_zero_endogenous_sharing_count": 2,
+   "all_modules_zero_endogenous_sharing_runs": [
+    {
+     "run_id": "main/M11-0016/g04/b1",
+     "module": "M11",
+     "scenario_id": "M11-0016",
+     "setting": "e_neg2",
+     "mu": 0.5,
+     "q": 0.2,
+     "beta_N": 0.0,
+     "threat": 0.0,
+     "mode": "neither",
+     "evidence": -2.0
+    },
+    {
+     "run_id": "main/M11-0016/g05/b1",
+     "module": "M11",
+     "scenario_id": "M11-0016",
+     "setting": "e_neg2",
+     "mu": 0.5,
+     "q": 0.2,
+     "beta_N": 0.0,
+     "threat": 0.0,
+     "mode": "neither",
+     "evidence": -2.0
+    }
+   ]
+  },
+  "confirmation_91": {
+   "M1_total_runs": 25920,
+   "M1_zero_endogenous_sharing": 0,
+   "M1_exposure_rate_min_med_max": [
+    0.4171717171717172,
+    0.9030303030303031,
+    1.0
+   ],
+   "M1_positive_mu_runs": 23040,
+   "M1_positive_mu_zero_community_B_amplification": 103,
+   "M1_positive_mu_zero_community_B_fraction": 0.004470486111111111,
+   "M1_positive_mu_zero_community_B_breakdown": {
+    "mu=0.02|q=0.2|D=1|mode=reweight": 39,
+    "mu=0.02|q=0.2|D=0|mode=neither": 33,
+    "mu=0.02|q=0.5|D=1|mode=reweight": 11,
+    "mu=0.02|q=0.5|D=0|mode=neither": 9,
+    "mu=0.02|q=0.2|D=1|mode=both": 3,
+    "mu=0.02|q=0.8|D=1|mode=reweight": 3,
+    "mu=0.02|q=0.2|D=1|mode=direct": 2,
+    "mu=0.02|q=0.5|D=1|mode=both": 2,
+    "mu=0.02|q=0.8|D=0|mode=neither": 1
+   },
+   "M1_positive_mu_exposure_rate_min_med_max": [
+    0.4313131313131313,
+    0.9202020202020202,
+    1.0
+   ],
+   "all_modules_zero_endogenous_sharing_count": 0,
+   "all_modules_zero_endogenous_sharing_runs": []
+  },
+  "confirmation_92": {
+   "M1_total_runs": 25920,
+   "M1_zero_endogenous_sharing": 0,
+   "M1_exposure_rate_min_med_max": [
+    0.40606060606060607,
+    0.9030303030303031,
+    1.0
+   ],
+   "M1_positive_mu_runs": 23040,
+   "M1_positive_mu_zero_community_B_amplification": 97,
+   "M1_positive_mu_zero_community_B_fraction": 0.004210069444444444,
+   "M1_positive_mu_zero_community_B_breakdown": {
+    "mu=0.02|q=0.2|D=1|mode=reweight": 38,
+    "mu=0.02|q=0.2|D=0|mode=neither": 20,
+    "mu=0.02|q=0.5|D=1|mode=reweight": 19,
+    "mu=0.02|q=0.5|D=0|mode=neither": 7,
+    "mu=0.02|q=0.2|D=1|mode=both": 4,
+    "mu=0.05|q=0.2|D=1|mode=reweight": 4,
+    "mu=0.05|q=0.2|D=0|mode=neither": 3,
+    "mu=0.02|q=0.8|D=1|mode=reweight": 1,
+    "mu=0.05|q=0.5|D=0|mode=neither": 1
+   },
+   "M1_positive_mu_exposure_rate_min_med_max": [
+    0.4585858585858586,
+    0.9191919191919192,
+    1.0
+   ],
+   "all_modules_zero_endogenous_sharing_count": 0,
+   "all_modules_zero_endogenous_sharing_runs": []
+  }
+ },
+ "block_influence": {
+  "whole_block_isolate_exclusion": {
+   "original": {
+    "isolate_blocks": [
+     2,
+     13,
+     25
+    ],
+    "n_blocks_retained": 27,
+    "studentized": {
+     "full_critical": 5.1768110232736815,
+     "reduced_critical": 5.25387608242944,
+     "full_dissociation": 124,
+     "reduced_dissociation": 124,
+     "full_decrease": 45,
+     "reduced_decrease": 45,
+     "four_class_changes_count": 1,
+     "four_class_changes": [
+      {
+       "mode": "both",
+       "beta_N": 2.5,
+       "q": 0.5,
+       "mu": 0.2,
+       "full_class": "both_materially_rise",
+       "reduced_class": "unresolved"
+      }
+     ]
+    },
+    "fixed_SE": {
+     "full_critical": 3.7418882383616485,
+     "reduced_critical": 3.739126802705805,
+     "full_dissociation": 127,
+     "reduced_dissociation": 126,
+     "full_decrease": 52,
+     "reduced_decrease": 50,
+     "four_class_changes_count": 2,
+     "four_class_changes": [
+      {
+       "mode": "direct",
+       "beta_N": 0.5,
+       "q": 0.2,
+       "mu": 0.5,
+       "full_class": "dissociation",
+       "reduced_class": "unresolved"
+      },
+      {
+       "mode": "reweight",
+       "beta_N": 0.5,
+       "q": 0.2,
+       "mu": 0.02,
+       "full_class": "amp_ruled_out",
+       "reduced_class": "unresolved"
+      }
+     ]
+    }
+   },
+   "confirmation_91": {
+    "isolate_blocks": [
+     13
+    ],
+    "n_blocks_retained": 29,
+    "studentized": {
+     "full_critical": 5.062811086718319,
+     "reduced_critical": 5.052604386531556,
+     "full_dissociation": 125,
+     "reduced_dissociation": 125,
+     "full_decrease": 51,
+     "reduced_decrease": 51,
+     "four_class_changes_count": 1,
+     "four_class_changes": [
+      {
+       "mode": "reweight",
+       "beta_N": 1.0,
+       "q": 0.2,
+       "mu": 0.05,
+       "full_class": "amp_ruled_out",
+       "reduced_class": "unresolved"
+      }
+     ]
+    },
+    "fixed_SE": {
+     "full_critical": 3.7624967063709085,
+     "reduced_critical": 3.7786015459783533,
+     "full_dissociation": 127,
+     "reduced_dissociation": 126,
+     "full_decrease": 54,
+     "reduced_decrease": 54,
+     "four_class_changes_count": 2,
+     "four_class_changes": [
+      {
+       "mode": "direct",
+       "beta_N": 1.0,
+       "q": 0.2,
+       "mu": 0.1,
+       "full_class": "both_materially_rise",
+       "reduced_class": "unresolved"
+      },
+      {
+       "mode": "reweight",
+       "beta_N": 2.5,
+       "q": 0.2,
+       "mu": 0.05,
+       "full_class": "dissociation",
+       "reduced_class": "unresolved"
+      }
+     ]
+    }
+   },
+   "confirmation_92": {
+    "isolate_blocks": [],
+    "n_blocks_retained": 30,
+    "note": "No isolate blocks present; full 30-block matrix unchanged."
+   }
+  },
+  "original_robustness_estimators": {
+   "studentized": {
+    "n_dissociation_contexts": 124,
+    "median_clears_point_criteria": 124,
+    "trimmed_10pct_clears_point_criteria": 124,
+    "all_30_leave_one_block_out_means_clear_point_criteria": 124
+   },
+   "fixed_SE": {
+    "n_dissociation_contexts": 127,
+    "median_clears_point_criteria": 127,
+    "trimmed_10pct_clears_point_criteria": 127,
+    "all_30_leave_one_block_out_means_clear_point_criteria": 127
+   }
+  }
+ }
+}

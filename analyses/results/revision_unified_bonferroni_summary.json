@@ -1,0 +1,2590 @@
+{
+ "provenance": {
+  "specification": "analyses/revision_specification.json",
+  "specification_sha256": "5f8ffad6429b002a3f686d9a1280f1f31d147457339847b4b4f45c7daa4b2f45",
+  "input_sha256": {
+   "work/study_v2/main/analysis/analysis_results.json": "89db34583dacac2f08fd51115b3c9457e50876d5e732f28fde990d81dd44c7bc",
+   "work/study_v2/prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+   "work/manuscript/statistics/original_sensitivity/analysis.json": "b8dda37d73e61b0b2aa9aeaa3ad82b3d6c9107ae093901d2e30790c8d50b6f41",
+   "analyses/results/controls_summary.json": "c01daf4d24f2eb83f37f0fb469d4716df250cffc4402f1a5b3646212b4821f07"
+  },
+  "code_sha256": {
+   "analyses/extract_unified_bonferroni.py": "c88b6a7dd08ecfa9a138a3187eb73e07a022fc620111b0efacc1448065aa54c8",
+   "analyses/analysis_common.py": "c1463e5e766ce7472c4ea92b57d2fbf3589cbe196801a0c645201b5cb27a399b"
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scope": "read-only unified 12-family deterministic nominal Bonferroni-t and within-family comparator extraction"
+ },
+ "notes": {
+  "bonferroni_t_caveat": "Bonferroni-t is a deterministic nominal sensitivity relying on Gaussian marginal t_{n-1} pivots; it is not a distribution-free finite-sample simultaneous coverage guarantee for bounded/skewed/sparse cascade contrasts, and differing (n, m) yield differing multipliers and precision across families.",
+  "within_family_rule": "Formal control-vs.-main comparisons use the paired within-family control_minus_main_threat_effect contrasts in M5-M12 (20 blocks for M5-M10; 10 blocks for M11-M12). M2 and M3 have no registered control_minus_main contrasts."
+ },
+ "families_12": {
+  "primary": {
+   "blocks": 30,
+   "df": 29,
+   "contrasts_total": 792,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 792,
+   "fixed_SE_critical": 3.74188823836165,
+   "bonferroni_t_multiplier": 4.671659484993198,
+   "studentized_critical": 5.1768110232736815,
+   "exact_prob_studentized_max_infinite": 4.5738318989041105e-24
+  },
+  "supporting": {
+   "blocks": 30,
+   "df": 29,
+   "contrasts_total": 1296,
+   "nonestimable": 72,
+   "structural_zeros": 0,
+   "m_estimable": 1224,
+   "fixed_SE_critical": 3.907434288632726,
+   "bonferroni_t_multiplier": 4.828529611100473,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": null
+  },
+  "M2": {
+   "blocks": 30,
+   "df": 29,
+   "contrasts_total": 192,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 192,
+   "fixed_SE_critical": 3.367459858264861,
+   "bonferroni_t_multiplier": 4.157538732178827,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 2.2409663236502425e-26
+  },
+  "M3": {
+   "blocks": 30,
+   "df": 29,
+   "contrasts_total": 144,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 144,
+   "fixed_SE_critical": 3.3794698069926494,
+   "bonferroni_t_multiplier": 4.052102051099405,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 2.241366327300809e-26
+  },
+  "M5": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 216,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 216,
+   "fixed_SE_critical": 3.402540607929426,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 6.695513387680054e-17
+  },
+  "M6": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 216,
+   "nonestimable": 36,
+   "structural_zeros": 36,
+   "m_estimable": 180,
+   "fixed_SE_critical": 3.352046420783391,
+   "bonferroni_t_multiplier": 4.445033190187965,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 6.708513362884521e-17
+  },
+  "M7": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 144,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 144,
+   "fixed_SE_critical": 3.3169458903321187,
+   "bonferroni_t_multiplier": 4.346918749070975,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 1.0024770107269287e-16
+  },
+  "M8": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 216,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 216,
+   "fixed_SE_critical": 3.446145295469366,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 2.002754023742676e-16
+  },
+  "M9": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 216,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 216,
+   "fixed_SE_critical": 3.413102722872122,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 1.0686125402164459e-14
+  },
+  "M10": {
+   "blocks": 20,
+   "df": 19,
+   "contrasts_total": 144,
+   "nonestimable": 36,
+   "structural_zeros": 36,
+   "m_estimable": 108,
+   "fixed_SE_critical": 3.2869030481038832,
+   "bonferroni_t_multiplier": 4.220672223849109,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 3.3999954223632813e-19
+  },
+  "M11": {
+   "blocks": 10,
+   "df": 9,
+   "contrasts_total": 1344,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 1344,
+   "fixed_SE_critical": 3.4092230829866077,
+   "bonferroni_t_multiplier": 7.492931843536379,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 0.1296859538
+  },
+  "M12": {
+   "blocks": 10,
+   "df": 9,
+   "contrasts_total": 256,
+   "nonestimable": 0,
+   "structural_zeros": 0,
+   "m_estimable": 256,
+   "fixed_SE_critical": 3.219827519396087,
+   "bonferroni_t_multiplier": 6.02951170488277,
+   "studentized_critical": null,
+   "exact_prob_studentized_max_infinite": 2.6582e-06
+  }
+ },
+ "supporting_bonferroni_summary": {
+  "group0_mean_belief": {
+   "total": 324,
+   "estimated": 324,
+   "nonestimable_mu0": 0,
+   "bonf_positive": 270,
+   "bonf_negative": 47,
+   "bonf_straddles_zero": 7
+  },
+  "group1_mean_belief": {
+   "total": 324,
+   "estimated": 288,
+   "nonestimable_mu0": 36,
+   "bonf_positive": 86,
+   "bonf_negative": 194,
+   "bonf_straddles_zero": 8
+  },
+  "group1_share_rate": {
+   "total": 324,
+   "estimated": 288,
+   "nonestimable_mu0": 36,
+   "bonf_positive": 192,
+   "bonf_negative": 96,
+   "bonf_straddles_zero": 0
+  },
+  "low_belief_rate": {
+   "total": 324,
+   "estimated": 324,
+   "nonestimable_mu0": 0,
+   "bonf_positive": 222,
+   "bonf_negative": 48,
+   "bonf_straddles_zero": 54
+  }
+ },
+ "controls": {
+  "M2": {
+   "blocks": 30,
+   "fixed_SE_critical": 3.367459858264861,
+   "bonferroni_t_multiplier": 4.157538732178827,
+   "overall": {
+    "tested": 96,
+    "distinct_m1_contexts": 48,
+    "fixed_SE": {
+     "dissociation": 44,
+     "decrease": 11
+    },
+    "bonferroni_t": {
+     "dissociation": 44,
+     "decrease": 11
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 54,
+     "decrease": 26
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 52,
+     "decrease": 22
+    },
+    "matched_m1_studentized": {
+     "dissociation": 52,
+     "decrease": 22
+    }
+   },
+   "by_slice": {
+    "alphaD_0.5|both": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 8,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 8,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 18,
+      "decrease": 12
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 18,
+      "decrease": 11
+     },
+     "matched_m1_studentized": {
+      "dissociation": 18,
+      "decrease": 11
+     }
+    },
+    "alphaD_0.5|direct": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 16,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 16,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 9,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 8,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 8,
+      "decrease": 0
+     }
+    },
+    "alphaD_2|both": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 14,
+      "decrease": 9
+     },
+     "bonferroni_t": {
+      "dissociation": 14,
+      "decrease": 9
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 18,
+      "decrease": 12
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 18,
+      "decrease": 11
+     },
+     "matched_m1_studentized": {
+      "dissociation": 18,
+      "decrease": 11
+     }
+    },
+    "alphaD_2|direct": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 9,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 8,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 8,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": false,
+    "blocks_used": null,
+    "total_contrasts": 0,
+    "structural_zeros": 0
+   }
+  },
+  "M3": {
+   "blocks": 30,
+   "fixed_SE_critical": 3.3794698069926494,
+   "bonferroni_t_multiplier": 4.052102051099405,
+   "overall": {
+    "tested": 72,
+    "distinct_m1_contexts": 72,
+    "fixed_SE": {
+     "dissociation": 36,
+     "decrease": 11
+    },
+    "bonferroni_t": {
+     "dissociation": 36,
+     "decrease": 10
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 27,
+     "decrease": 13
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 26,
+     "decrease": 11
+    },
+    "matched_m1_studentized": {
+     "dissociation": 26,
+     "decrease": 11
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 20,
+      "decrease": 11
+     },
+     "bonferroni_t": {
+      "dissociation": 20,
+      "decrease": 10
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 18,
+      "decrease": 12
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 18,
+      "decrease": 11
+     },
+     "matched_m1_studentized": {
+      "dissociation": 18,
+      "decrease": 11
+     }
+    },
+    "default|direct": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 16,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 16,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 9,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 8,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 8,
+      "decrease": 0
+     }
+    },
+    "default|reweight": {
+     "tested": 24,
+     "distinct_m1_contexts": 24,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": false,
+    "blocks_used": null,
+    "total_contrasts": 0,
+    "structural_zeros": 0
+   }
+  },
+  "M5": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.402540607929426,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "overall": {
+    "tested": 54,
+    "distinct_m1_contexts": 54,
+    "fixed_SE": {
+     "dissociation": 18,
+     "decrease": 6
+    },
+    "bonferroni_t": {
+     "dissociation": 17,
+     "decrease": 6
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 18,
+     "decrease": 10
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 18,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 12,
+      "decrease": 6
+     },
+     "bonferroni_t": {
+      "dissociation": 11,
+      "decrease": 6
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    },
+    "default|direct": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 0
+     }
+    },
+    "default|reweight": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 108,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 9,
+     "bonf_strictly_positive": 6,
+     "bonf_strictly_negative": 3,
+     "bonf_straddles_zero": 45,
+     "estimate_range_pp": [
+      -8.510101010101009,
+      8.853535353535353
+     ],
+     "bonf_band_envelope_pp": [
+      -11.940422190215372,
+      15.06543545035219
+     ]
+    },
+    "mean_belief": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 24,
+     "bonf_strictly_positive": 11,
+     "bonf_strictly_negative": 13,
+     "bonf_straddles_zero": 30,
+     "estimate_range_pp": [
+      -3.9798453638855134,
+      6.770109430588449
+     ],
+     "bonf_band_envelope_pp": [
+      -6.132594775232097,
+      9.756663564825677
+     ]
+    }
+   }
+  },
+  "M6": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.352046420783391,
+   "bonferroni_t_multiplier": 4.445033190187965,
+   "overall": {
+    "tested": 54,
+    "distinct_m1_contexts": 54,
+    "fixed_SE": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 18,
+     "decrease": 10
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 18,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    },
+    "default|direct": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 0
+     }
+    },
+    "default|reweight": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 108,
+    "structural_zeros": 36,
+    "share_rate": {
+     "total": 54,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 0,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 0,
+     "bonf_straddles_zero": 36,
+     "estimate_range_pp": [
+      -1.3333333333333335,
+      1.6515151515151518
+     ],
+     "bonf_band_envelope_pp": [
+      -4.8241390356687655,
+      4.427243312145208
+     ]
+    },
+    "mean_belief": {
+     "total": 54,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 0,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 0,
+     "bonf_straddles_zero": 36,
+     "estimate_range_pp": [
+      -0.5331435337079293,
+      0.7496142350812968
+     ],
+     "bonf_band_envelope_pp": [
+      -1.8786662130985847,
+      2.1807473971819387
+     ]
+    }
+   }
+  },
+  "M7": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.3169458903321187,
+   "bonferroni_t_multiplier": 4.346918749070975,
+   "overall": {
+    "tested": 36,
+    "distinct_m1_contexts": 36,
+    "fixed_SE": {
+     "dissociation": 1,
+     "decrease": 1
+    },
+    "bonferroni_t": {
+     "dissociation": 0,
+     "decrease": 0
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 12,
+     "decrease": 9
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 12,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 12,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 1,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    },
+    "default|reweight": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 72,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 36,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 36,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 36,
+     "bonf_straddles_zero": 0,
+     "estimate_range_pp": [
+      -27.469696969696972,
+      -5.469696969696971
+     ],
+     "bonf_band_envelope_pp": [
+      -30.59077465453992,
+      -4.540217107402971
+     ]
+    },
+    "mean_belief": {
+     "total": 36,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 36,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 36,
+     "bonf_straddles_zero": 0,
+     "estimate_range_pp": [
+      -20.650180380437963,
+      -4.8335659616788345
+     ],
+     "bonf_band_envelope_pp": [
+      -22.092511570521996,
+      -4.389726977382207
+     ]
+    }
+   }
+  },
+  "M8": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.446145295469366,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "overall": {
+    "tested": 54,
+    "distinct_m1_contexts": 54,
+    "fixed_SE": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "bonferroni_t": {
+     "dissociation": 17,
+     "decrease": 8
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 18,
+     "decrease": 10
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 18,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "bonferroni_t": {
+      "dissociation": 11,
+      "decrease": 8
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    },
+    "default|direct": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 0
+     }
+    },
+    "default|reweight": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 108,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 0,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 0,
+     "bonf_straddles_zero": 54,
+     "estimate_range_pp": [
+      -1.9444444444444449,
+      5.575757575757576
+     ],
+     "bonf_band_envelope_pp": [
+      -8.475129814962445,
+      12.250843433786624
+     ]
+    },
+    "mean_belief": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 10,
+     "bonf_strictly_positive": 5,
+     "bonf_strictly_negative": 5,
+     "bonf_straddles_zero": 44,
+     "estimate_range_pp": [
+      -2.192712041116953,
+      3.872313172021909
+     ],
+     "bonf_band_envelope_pp": [
+      -6.238208295815966,
+      8.372060203167509
+     ]
+    }
+   }
+  },
+  "M9": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.413102722872122,
+   "bonferroni_t_multiplier": 4.525351877987939,
+   "overall": {
+    "tested": 54,
+    "distinct_m1_contexts": 54,
+    "fixed_SE": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 18,
+     "decrease": 10
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 18,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    },
+    "default|direct": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 0
+     }
+    },
+    "default|reweight": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 108,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 0,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 0,
+     "bonf_straddles_zero": 54,
+     "estimate_range_pp": [
+      -0.3964646464646465,
+      0.9166666666666656
+     ],
+     "bonf_band_envelope_pp": [
+      -1.240709590123513,
+      2.2279569713939362
+     ]
+    },
+    "mean_belief": {
+     "total": 54,
+     "non_structural_zero": 54,
+     "bonf_excludes_zero_total": 10,
+     "bonf_strictly_positive": 5,
+     "bonf_strictly_negative": 5,
+     "bonf_straddles_zero": 44,
+     "estimate_range_pp": [
+      -0.5090655571456567,
+      0.5347734857825559
+     ],
+     "bonf_band_envelope_pp": [
+      -0.8091646398742509,
+      1.089512827309829
+     ]
+    }
+   }
+  },
+  "M10": {
+   "blocks": 20,
+   "fixed_SE_critical": 3.2869030481038832,
+   "bonferroni_t_multiplier": 4.220672223849109,
+   "overall": {
+    "tested": 36,
+    "distinct_m1_contexts": 36,
+    "fixed_SE": {
+     "dissociation": 0,
+     "decrease": 0
+    },
+    "bonferroni_t": {
+     "dissociation": 0,
+     "decrease": 0
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 18,
+     "decrease": 10
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 18,
+     "decrease": 8
+    },
+    "matched_m1_studentized": {
+     "dissociation": 18,
+     "decrease": 8
+    }
+   },
+   "by_slice": {
+    "default|h=0|main=direct": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 0
+     }
+    },
+    "default|h=1|main=both": {
+     "tested": 18,
+     "distinct_m1_contexts": 18,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 12,
+      "decrease": 9
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 12,
+      "decrease": 8
+     },
+     "matched_m1_studentized": {
+      "dissociation": 12,
+      "decrease": 8
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 20,
+    "total_contrasts": 72,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 36,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 36,
+     "bonf_strictly_positive": 0,
+     "bonf_strictly_negative": 36,
+     "bonf_straddles_zero": 0,
+     "estimate_range_pp": [
+      -26.91414141414142,
+      -8.358585858585858
+     ],
+     "bonf_band_envelope_pp": [
+      -29.909170265066614,
+      -7.001525707035435
+     ]
+    },
+    "mean_belief": {
+     "total": 36,
+     "non_structural_zero": 36,
+     "bonf_excludes_zero_total": 32,
+     "bonf_strictly_positive": 2,
+     "bonf_strictly_negative": 30,
+     "bonf_straddles_zero": 4,
+     "estimate_range_pp": [
+      -13.395645122163213,
+      0.6467470291225216
+     ],
+     "bonf_band_envelope_pp": [
+      -14.973137716760727,
+      0.9527651069220642
+     ]
+    }
+   }
+  },
+  "M11": {
+   "blocks": 10,
+   "fixed_SE_critical": 3.4092230829866077,
+   "bonferroni_t_multiplier": 7.492931843536379,
+   "overall": {
+    "tested": 336,
+    "distinct_m1_contexts": 24,
+    "fixed_SE": {
+     "dissociation": 114,
+     "decrease": 47
+    },
+    "bonferroni_t": {
+     "dissociation": 98,
+     "decrease": 29
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 140,
+     "decrease": 56
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 140,
+     "decrease": 42
+    },
+    "matched_m1_studentized": {
+     "dissociation": 140,
+     "decrease": 42
+    }
+   },
+   "by_slice": {
+    "N_2000|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "N_2000|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "N_2000|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "N_500|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 2
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "N_500|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "N_500|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "alphaB_double|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 2,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 2,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "alphaB_double|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "alphaB_double|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "alphaB_half|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 2
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "alphaB_half|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 2,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "alphaB_half|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "betaQ_double|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 2,
+      "decrease": 2
+     },
+     "bonferroni_t": {
+      "dissociation": 2,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "betaQ_double|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "betaQ_double|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "betaQ_half|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 2
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "betaQ_half|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "betaQ_half|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "e_neg2|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "bonferroni_t": {
+      "dissociation": 3,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "e_neg2|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 1,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "e_neg2|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "e_pos2|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "e_pos2|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "e_pos2|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "g_high|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 3
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "g_high|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "g_high|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 1,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "g_low|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 2
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "g_low|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "g_low|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "k_24|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 5
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "k_24|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "k_24|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "k_6|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 2,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "k_6|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 2,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "k_6|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "prior_2_2|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 5
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 4
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "prior_2_2|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "prior_2_2|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "prior_4_2|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 5
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "prior_4_2|direct": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 1
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 4,
+      "decrease": 1
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 4,
+      "decrease": 0
+     }
+    },
+    "prior_4_2|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 10,
+    "total_contrasts": 672,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 336,
+     "non_structural_zero": 336,
+     "bonf_excludes_zero_total": 94,
+     "bonf_strictly_positive": 27,
+     "bonf_strictly_negative": 67,
+     "bonf_straddles_zero": 242,
+     "estimate_range_pp": [
+      -26.707070707070706,
+      17.277777777777775
+     ],
+     "bonf_band_envelope_pp": [
+      -36.93908105776568,
+      25.75279955781344
+     ]
+    },
+    "mean_belief": {
+     "total": 336,
+     "non_structural_zero": 336,
+     "bonf_excludes_zero_total": 147,
+     "bonf_strictly_positive": 48,
+     "bonf_strictly_negative": 99,
+     "bonf_straddles_zero": 189,
+     "estimate_range_pp": [
+      -14.806555529077805,
+      11.410400721284116
+     ],
+     "bonf_band_envelope_pp": [
+      -19.097909589147434,
+      15.56310840846861
+     ]
+    }
+   }
+  },
+  "M12": {
+   "blocks": 10,
+   "fixed_SE_critical": 3.219827519396087,
+   "bonferroni_t_multiplier": 6.02951170488277,
+   "overall": {
+    "tested": 64,
+    "distinct_m1_contexts": 16,
+    "fixed_SE": {
+     "dissociation": 18,
+     "decrease": 11
+    },
+    "bonferroni_t": {
+     "dissociation": 16,
+     "decrease": 11
+    },
+    "matched_m1_fixed_SE": {
+     "dissociation": 24,
+     "decrease": 12
+    },
+    "matched_m1_bonferroni_t": {
+     "dissociation": 24,
+     "decrease": 12
+    },
+    "matched_m1_studentized": {
+     "dissociation": 24,
+     "decrease": 12
+    }
+   },
+   "by_slice": {
+    "eta_double|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 3
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 3
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "eta_double|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "eta_zero|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "bonferroni_t": {
+      "dissociation": 4,
+      "decrease": 4
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "eta_zero|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "kappa_double|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "bonferroni_t": {
+      "dissociation": 5,
+      "decrease": 4
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "kappa_double|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    },
+    "kappa_zero|both": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 4,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 3,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 6,
+      "decrease": 3
+     },
+     "matched_m1_studentized": {
+      "dissociation": 6,
+      "decrease": 3
+     }
+    },
+    "kappa_zero|reweight": {
+     "tested": 8,
+     "distinct_m1_contexts": 8,
+     "fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_fixed_SE": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_bonferroni_t": {
+      "dissociation": 0,
+      "decrease": 0
+     },
+     "matched_m1_studentized": {
+      "dissociation": 0,
+      "decrease": 0
+     }
+    }
+   },
+   "within_family_control_minus_main": {
+    "has_registered_contrasts": true,
+    "blocks_used": 10,
+    "total_contrasts": 128,
+    "structural_zeros": 0,
+    "share_rate": {
+     "total": 64,
+     "non_structural_zero": 64,
+     "bonf_excludes_zero_total": 43,
+     "bonf_strictly_positive": 27,
+     "bonf_strictly_negative": 16,
+     "bonf_straddles_zero": 21,
+     "estimate_range_pp": [
+      -6.722222222222222,
+      14.424242424242422
+     ],
+     "bonf_band_envelope_pp": [
+      -11.611749031983132,
+      20.92753412043657
+     ]
+    },
+    "mean_belief": {
+     "total": 64,
+     "non_structural_zero": 64,
+     "bonf_excludes_zero_total": 54,
+     "bonf_strictly_positive": 27,
+     "bonf_strictly_negative": 27,
+     "bonf_straddles_zero": 10,
+     "estimate_range_pp": [
+      -5.214916833039714,
+      10.29496623113945
+     ],
+     "bonf_band_envelope_pp": [
+      -6.304879320910595,
+      13.340089513961551
+     ]
+    }
+   }
+  }
+ },
+ "m2_m3_direct_alias_check": {
+  "description": "Exact algebraic alias in direct mode: (alpha_D=0.5, D=1) in M2 == (alpha_D=1, D=0.5) in M3 because alpha_D * D = 0.5.",
+  "contrasts_compared": 48,
+  "contexts_compared": 24,
+  "max_abs_estimate_diff": 0.0,
+  "max_abs_se_diff": 0.0
+ }
+}

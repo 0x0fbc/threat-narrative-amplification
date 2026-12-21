@@ -1,0 +1,216 @@
+{
+  "reference_file": "read-only comparison against the earlier archived run",
+  "checks": {
+    "resample.coverage": {
+      "ref": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "new": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "equal": true
+    },
+    "resample.finite_fraction": {
+      "ref": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "new": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "equal": true
+    },
+    "resample.observed_coverage_se": {
+      "ref": {
+        "fixed_SE": 0.015284501954594399,
+        "studentized": 0.005891010100144119
+      },
+      "new": {
+        "fixed_SE": 0.015284501954594399,
+        "studentized": 0.005891010100144119
+      },
+      "equal": true
+    },
+    "resample.coverage_given_finite": {
+      "ref": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "new": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "equal": true
+    },
+    "resample.replications": {
+      "ref": 1000,
+      "new": 1000,
+      "equal": true
+    },
+    "resample.replicates": {
+      "ref": 5000,
+      "new": 5000,
+      "equal": true
+    },
+    "resample.units": {
+      "ref": 30,
+      "new": 30,
+      "equal": true
+    },
+    "resample.contrasts": {
+      "ref": 792,
+      "new": 792,
+      "equal": true
+    },
+    "resample.nominal": {
+      "ref": 0.95,
+      "new": 0.95,
+      "equal": true
+    },
+    "resample.monte_carlo_se": {
+      "ref": 0.006892024376045114,
+      "new": 0.006892024376045114,
+      "equal": true
+    },
+    "gaussian.coverage": {
+      "ref": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "new": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "equal": true
+    },
+    "gaussian.finite_fraction": {
+      "ref": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "new": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "equal": true
+    },
+    "gaussian.observed_coverage_se": {
+      "ref": {
+        "fixed_SE": 0.013939296969359681,
+        "studentized": 0.0035820385257559714
+      },
+      "new": {
+        "fixed_SE": 0.013939296969359681,
+        "studentized": 0.0035820385257559714
+      },
+      "equal": true
+    },
+    "gaussian.coverage_given_finite": {
+      "ref": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "new": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "equal": true
+    },
+    "gaussian.replications": {
+      "ref": 1000,
+      "new": 1000,
+      "equal": true
+    },
+    "gaussian.replicates": {
+      "ref": 5000,
+      "new": 5000,
+      "equal": true
+    },
+    "gaussian.units": {
+      "ref": 30,
+      "new": 30,
+      "equal": true
+    },
+    "gaussian.contrasts": {
+      "ref": 792,
+      "new": 792,
+      "equal": true
+    },
+    "gaussian.nominal": {
+      "ref": 0.95,
+      "new": 0.95,
+      "equal": true
+    },
+    "gaussian.monte_carlo_se": {
+      "ref": 0.006892024376045114,
+      "new": 0.006892024376045114,
+      "equal": true
+    },
+    "critical_values_reproduced": {
+      "ref": {
+        "fixed_SE": 3.7418882383616485,
+        "studentized": 5.1768110232736815
+      },
+      "new": {
+        "fixed_SE": 3.7418882383616485,
+        "studentized": 5.1768110232736815
+      },
+      "equal": true
+    },
+    "matrix_shape": {
+      "ref": [
+        30,
+        792
+      ],
+      "new": [
+        30,
+        792
+      ],
+      "equal": true
+    },
+    "valid_contrasts": {
+      "ref": 792,
+      "new": 792,
+      "equal": true
+    },
+    "bootstrap_seed_original": {
+      "ref": [
+        20261031,
+        2,
+        60,
+        1
+      ],
+      "new": [
+        20261031,
+        2,
+        60,
+        1
+      ],
+      "equal": true
+    },
+    "calibration_seed": {
+      "ref": 11220401,
+      "new": 11220401,
+      "equal": true
+    },
+    "results_jsonl_sha256": {
+      "ref": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+      "new": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+      "equal": true
+    }
+  },
+  "all_equal": true,
+  "seconds": {
+    "resample": {
+      "ref": 973.4227182399482,
+      "new": 1912.5105845620274
+    },
+    "gaussian": {
+      "ref": 967.11535150907,
+      "new": 1906.0862237510155
+    }
+  }
+}

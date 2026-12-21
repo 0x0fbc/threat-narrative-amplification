@@ -1,0 +1,31 @@
+{
+  "title": "Descriptive post hoc decomposition of direct-pathway mean-belief effects",
+  "dated": "2026-11-01",
+  "status_at_creation": "Recorded before computing the decomposition",
+  "role": "Mechanistic description of the completed original M1 sample; not a new confirmatory study",
+  "source": "work/study_v2/main/results.jsonl and frozen protocol-2.0 source code",
+  "selection": {
+    "module": "M1",
+    "mu": [0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40, 0.50],
+    "q": [0.2, 0.5, 0.8],
+    "beta_N": [0, 0.5, 1, 2.5],
+    "low_condition": {"D": 0, "mode": "neither", "note": "Exact canonical alias of direct-only D=0"},
+    "high_condition": {"D": 1, "mode": "direct"},
+    "graph_ids": "0 through 29 inclusive",
+    "actor_draws": [0, 1],
+    "paired_contexts": 108,
+    "paired_replays": 6480,
+    "replayed_executions": 12960
+  },
+  "quantities": {
+    "reinforcement_existing": "Sum of b_high-b_low over nonseeds exposed at D=0, divided by all nonseeds",
+    "new_exposure_change": "Sum of b_high-b_prior over nonseeds exposed at D=1 but not D=0, divided by all nonseeds",
+    "total_belief_effect": "Mean belief at D=1 minus mean belief at D=0, over all nonseeds",
+    "additional_descriptive_checks": ["Numbers newly and previously exposed", "Positive and negative contributions among newly exposed agents", "Nested exposure sets", "Nonnegative existing-exposure reinforcement"]
+  },
+  "aggregation": "First average the two actor draws within each paired graph block; then average the 30 graph blocks within each mu-q-beta_N context. Retain all 6480 pair records, 3240 block records, and 108 context means.",
+  "verification": "Recreate identical graphs, traits, seeds and persistent thresholds with DataFactory('main'); compare replayed share rate, exposure rate and mean belief to original stored values; require nested exposed/shared sets; require the decomposition to equal the replayed and stored mean-belief contrasts within 1e-12.",
+  "presentation": "All three q panels and all four beta_N levels. Show mu=0 as a separated disconnected limiting case. Plot descriptive means without inferential intervals or new hypothesis tests. Label the analysis post hoc.",
+  "accounting": "Do not add these deterministic replays to the 62560 original main-study execution count. Do not pool them with any original or fresh replication sample.",
+  "preservation": "All new files remain under work/manuscript/math_figures. No original source, result or release file is modified. Record input and code checksums in the output manifest."
+}

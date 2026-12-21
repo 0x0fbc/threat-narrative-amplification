@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-01",
+  "analysis_sha256": "556835d8de7dc38a661531b72ffd1e0f73e72b39ca93cc4ca4d6ab99ed32ae01",
+  "source_results_sha256": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+  "method": "Recomputed weighted paired differences directly from original raw rows; averaged two draws per graph block; recomputed sample SE and stored critical-value endpoints.",
+  "units": "percentage points",
+  "intervals": "Original approximate simultaneous 95% Monte Carlo bands for the 792-contrast primary family",
+  "interactions": [
+    {
+      "id": "primary-00718",
+      "kind": "difference_in_threat_effect_by_mixing",
+      "metric": "share_rate",
+      "condition": {
+        "mu_low": 0.02,
+        "mu_high": 0.15,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 2.7643097643097656,
+      "lower_pp": 1.7696115571064555,
+      "upper_pp": 3.7590079715130758,
+      "standard_error_pp": 0.26582787722137563,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 2.0816681711721685e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0092": 1.0,
+        "M1-0095": -1.0,
+        "M1-0236": -1.0,
+        "M1-0239": 1.0
+      }
+    },
+    {
+      "id": "primary-00719",
+      "kind": "difference_in_threat_effect_by_mixing",
+      "metric": "mean_belief",
+      "condition": {
+        "mu_low": 0.02,
+        "mu_high": 0.15,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 0.8575603530586072,
+      "lower_pp": 0.3674649041291784,
+      "upper_pp": 1.347655801988036,
+      "standard_error_pp": 0.13097543745561263,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 2.168404344971009e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0092": 1.0,
+        "M1-0095": -1.0,
+        "M1-0236": -1.0,
+        "M1-0239": 1.0
+      }
+    },
+    {
+      "id": "primary-00790",
+      "kind": "difference_in_threat_effect_by_mixing",
+      "metric": "share_rate",
+      "condition": {
+        "mu_low": 0.15,
+        "mu_high": 0.5,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 5.715488215488216,
+      "lower_pp": 3.960905098766271,
+      "upper_pp": 7.470071332210162,
+      "standard_error_pp": 0.4689031325773036,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 8.673617379884035e-19,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0236": 1.0,
+        "M1-0239": -1.0,
+        "M1-0428": -1.0,
+        "M1-0431": 1.0
+      }
+    },
+    {
+      "id": "primary-00791",
+      "kind": "difference_in_threat_effect_by_mixing",
+      "metric": "mean_belief",
+      "condition": {
+        "mu_low": 0.15,
+        "mu_high": 0.5,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 2.747178606231737,
+      "lower_pp": 2.0428002579029525,
+      "upper_pp": 3.451556954560522,
+      "standard_error_pp": 0.18824141809141529,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 6.938893903907228e-18,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0236": 1.0,
+        "M1-0239": -1.0,
+        "M1-0428": -1.0,
+        "M1-0431": 1.0
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "primary-00142",
+      "kind": "endpoint_threat_effect",
+      "metric": "share_rate",
+      "condition": {
+        "mu": 0.02,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 4.725589225589224,
+      "lower_pp": 4.004751220642016,
+      "upper_pp": 5.446427230536431,
+      "standard_error_pp": 0.19264017496760397,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 6.938893903907228e-18,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0092": -1.0,
+        "M1-0095": 1.0
+      }
+    },
+    {
+      "id": "primary-00143",
+      "kind": "endpoint_threat_effect",
+      "metric": "mean_belief",
+      "condition": {
+        "mu": 0.02,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": -3.032156235947425,
+      "lower_pp": -3.4154741434305254,
+      "upper_pp": -2.648838328464324,
+      "standard_error_pp": 0.1024396997091855,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 6.938893903907228e-18,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0092": -1.0,
+        "M1-0095": 1.0
+      }
+    },
+    {
+      "id": "primary-00358",
+      "kind": "endpoint_threat_effect",
+      "metric": "share_rate",
+      "condition": {
+        "mu": 0.15,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 7.489898989898987,
+      "lower_pp": 6.702461120739536,
+      "upper_pp": 8.277336859058437,
+      "standard_error_pp": 0.21043863926417608,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 2.7755575615628914e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0236": -1.0,
+        "M1-0239": 1.0
+      }
+    },
+    {
+      "id": "primary-00359",
+      "kind": "endpoint_threat_effect",
+      "metric": "mean_belief",
+      "condition": {
+        "mu": 0.15,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": -2.1745958828888177,
+      "lower_pp": -2.4930064440364235,
+      "upper_pp": -1.8561853217412119,
+      "standard_error_pp": 0.08509355193543108,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 1.3877787807814457e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0236": -1.0,
+        "M1-0239": 1.0
+      }
+    },
+    {
+      "id": "primary-00646",
+      "kind": "endpoint_threat_effect",
+      "metric": "share_rate",
+      "condition": {
+        "mu": 0.5,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 13.205387205387206,
+      "lower_pp": 11.465284511718314,
+      "upper_pp": 14.945489899056097,
+      "standard_error_pp": 0.4650333154874715,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 2.7755575615628914e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0428": -1.0,
+        "M1-0431": 1.0
+      }
+    },
+    {
+      "id": "primary-00647",
+      "kind": "endpoint_threat_effect",
+      "metric": "mean_belief",
+      "condition": {
+        "mu": 0.5,
+        "q": 0.8,
+        "beta_N": 2.5,
+        "mode": "both",
+        "D_high": 1.0,
+        "D_low": 0.0
+      },
+      "estimate_pp": 0.5725827233429196,
+      "lower_pp": -0.12293341088008099,
+      "upper_pp": 1.2680988575659202,
+      "standard_error_pp": 0.18587303786697962,
+      "graph_blocks": 30,
+      "draws_per_block": 2,
+      "raw_recalculation_max_error": 1.474514954580286e-17,
+      "critical_value": 3.74188823836165,
+      "weights": {
+        "M1-0428": -1.0,
+        "M1-0431": 1.0
+      }
+    }
+  ]
+}

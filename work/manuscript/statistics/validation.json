@@ -1,0 +1,23 @@
+{
+  "original_sources_unchanged": true,
+  "confirmation_checks": {
+    "confirmation_91": {
+      "unique_executions": 25920,
+      "deterministic_replays_identical": 12,
+      "unique_graph_hashes": 270,
+      "unique_population_hashes": 60,
+      "analysis_uses_unchanged_estimates_across_methods": true,
+      "raw_file_sha256_verified": true
+    },
+    "confirmation_92": {
+      "unique_executions": 25920,
+      "deterministic_replays_identical": 12,
+      "unique_graph_hashes": 270,
+      "unique_population_hashes": 60,
+      "analysis_uses_unchanged_estimates_across_methods": true,
+      "raw_file_sha256_verified": true
+    }
+  },
+  "graph_or_population_hash_overlap_between_confirmations": false,
+  "graph_or_population_hash_overlap_with_original": false
+}

@@ -1,0 +1,88 @@
+{
+  "amendment_id": "2026-11-01-confirmation-and-studentization",
+  "date_local": "2026-11-01",
+  "timezone": "America/Los_Angeles",
+  "recorded_utc": "2026-11-01T07:34:15.862319+00:00",
+  "status": "declared before generating the two new confirmation datasets",
+  "reason": "Fresh-stream stability checks and studentized Monte Carlo band sensitivity were specified after inspection of the original results.",
+  "prior_results_already_inspected": true,
+  "original_study": "The 62,560-run original study, its source, estimates, and prespecified bands remain unchanged.",
+  "confirmation_datasets": [
+    {
+      "name": "confirmation_91",
+      "stream_family": 91,
+      "graphs": 30,
+      "draws": 2,
+      "physical_M1_scenarios": 432,
+      "executions": 25920,
+      "bootstrap_seed": [
+        20261101,
+        2,
+        91,
+        60
+      ]
+    },
+    {
+      "name": "confirmation_92",
+      "stream_family": 92,
+      "graphs": 30,
+      "draws": 2,
+      "physical_M1_scenarios": 432,
+      "executions": 25920,
+      "bootstrap_seed": [
+        20261101,
+        2,
+        92,
+        60
+      ]
+    }
+  ],
+  "simulation_seed_schema": "Original master entropy [20261031,2], with only a new in-memory family mapping; all graph/trait keys and model rules unchanged.",
+  "primary_contrasts": 792,
+  "primary_endpoint_cases": 324,
+  "margins": [
+    0.02,
+    0.01,
+    0.05
+  ],
+  "main_comparison": "Within each dataset, classify each endpoint case by lower amplification band > margin and upper belief band < margin. Report belief-decrease subset using upper belief band <0. Report agreement with original classifications, overall and by mode/betaN; report connected mu>0 and disconnected mu=0 separately.",
+  "bootstrap": {
+    "resamples": 5000,
+    "coverage": 0.95,
+    "quantile_method": "higher",
+    "unit": "Complete 30-dimensional graph-block resampling after averaging the two actor draws in each block.",
+    "original_paired_seed": [
+      20261031,
+      2,
+      60,
+      1
+    ],
+    "fixed_SE_statistic": "Max across all 792 contrasts of abs(mean_star-mean)/SE_original.",
+    "studentized_statistic": "Max across all 792 contrasts of abs(mean_star-mean)/SE_star, where SE_star uses resampled-block sample SD with ddof=1 divided by sqrt(30). Final intervals mean +/- critical*SE_original.",
+    "zero_bootstrap_SE": "A zero denominator with exactly zero numerator contributes zero; a zero denominator with nonzero numerator contributes infinity. Never omit an offending contrast or resample. If the 95% critical value is infinite, report no finite studentized bands.",
+    "pairing": "Use the same resample indices for fixed-SE and studentized statistics within a dataset."
+  },
+  "scope": "Confirmatory checks are dated after exploration and do not establish empirical validity or independent human review. They are not pooled into original estimates. The original studentized analysis is explicitly post hoc sensitivity.",
+  "expected_new_simulations": 51840,
+  "source_sha256": {
+    "analysis_plan.py": "1e453123ff3e7007c5019cb67b8d9b2c6c54e391eadd0584afb4ac13b409e470",
+    "design.py": "998de3fee86fe2b71032ea28320f8885e598d0da6ccf89b91197c55eaac280ea",
+    "model.py": "f19affad4a2a1135a00af25e063d9b3dd95eebc5dab09453f2d153e96851d13b",
+    "networks.py": "27ecd12c850786f7805560e433205b1ed0ec53ea0b03778c050bebb3ad8555ea",
+    "population.py": "d83d2b7164a4ed5d2e05b55d064b81916058c6e74a9f516274656b3061042368",
+    "runner.py": "c5d3ac9cbcefba106a2c00451fe4bb810c7ea595c34cc8ef4f82c871c463ecc7",
+    "test_analysis_plan.py": "59a2842a13d79d8fb7faa5e25c6eb714b98dcc28b32011ed9c85c4ac27f7a5d4",
+    "test_equation_oracle.py": "e509050fd816bd3010f1211dd6e019b0d5beeba23331f7e8f565ef1c18843ae0",
+    "test_model.py": "ae7a1341f3e8ae118541523d9d674b09b9a9683f108e7ce7fb087703dd888dd3",
+    "test_networks.py": "650c1ddabedd4f19329f6b9e7cb890221362ebb925e098bf5a4ea7eea2c33026",
+    "test_population_design.py": "2c4d4ecfc3f9b0a1a58c3b4148667d17dd99b73e9a5aa9c4db8f035e8afa1b65",
+    "test_runner.py": "99570193db05e5a926c1af000b1d031bb75a23e74c80f2cd71fb3cd2a4678c33",
+    "verify_pilot.py": "4db274f6ded52195aa0fea1fed9ebef8d88a8138e6ba3c47b52196716fd8e2c2"
+  },
+  "analysis_plan_sha256": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+  "execution_plan_sha256": "a1c208a1f064f5e5d43c08d6cef0413ef42c90eab2d0b301d6a27142d36de2a4",
+  "documentation_copy": {
+    "recorded_document_sha256": "974bcc9af10ea1415f35fb30235380debe0d9acaf1410a240e3480e19885135d",
+    "description": "Explanatory reason wording standardized for submission. Recorded date, design, seeds, margins and numerical rules are preserved."
+  }
+}

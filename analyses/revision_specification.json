@@ -1,0 +1,118 @@
+{
+  "specification_id": "2026-12-19-minor-revision-analyses",
+  "scope_rule": "Preserves all archived study files under work/ (114 files) and all prior hashed analyses/ scripts, specification, and JSON outputs untouched. All revision scripts, specifications, outputs, and unit tests live as new sibling files under analyses/.",
+  "workstreams": {
+    "A1_criterion_endpoints": {
+      "script": "analyses/extract_criterion_endpoints.py",
+      "description": "Read-only extraction of counts, effect-size medians/ranges, and simultaneous band endpoint spans across all classification criteria, mode splits, mixing scopes, margins, samples (Original, Fresh 91, Fresh 92), and three band rules (studentized, nominal Bonferroni-t, fixed-SE), plus the 144 mixing-interaction contrasts and flat per-context CSVs.",
+      "outputs": [
+        "analyses/results/revision_criterion_endpoints_summary.json",
+        "analyses/results/primary_324_contexts_all_bands.csv",
+        "analyses/results/primary_144_mixing_interactions_all_bands.csv"
+      ]
+    },
+    "A2_graph_and_block_diagnostics": {
+      "script": "analyses/extract_graph_diagnostics.py",
+      "description": "Hash-verified reconstruction of all 930 graphs and 420 populations (Original M1/M6/M11, Fresh 91 M1, Fresh 92 M1), seed component membership and bridge proximity, realized diffusion and zero-community-B-amplification audit, whole-block isolate-exclusion bootstrap, and leave-one-block-out/median/trimmed-mean block checks.",
+      "outputs": [
+        "analyses/results/revision_graph_and_block_diagnostics.json"
+      ]
+    },
+    "A3_unified_bonferroni": {
+      "script": "analyses/extract_unified_bonferroni.py",
+      "description": "Unified 12-family deterministic nominal Bonferroni-t table (including primary and supporting families), matched M1 Bonferroni-t and studentized reference counts, paired within-family control_minus_main_threat_effect summaries for M5-M12 using exact archived block counts (20 for M5-M10, 10 for M11-M12), M2/M3 handling, and exact verification of the M2/M3 direct-mode alias.",
+      "outputs": [
+        "analyses/results/revision_unified_bonferroni_summary.json"
+      ]
+    },
+    "B_joint_coefficient_sensitivity": {
+      "script": "analyses/run_joint_sensitivity.py",
+      "part1_factorial": {
+        "description": "Inferential 30-block nested factorial over (beta_N, alpha_N, alpha_D) on the exact 30 M1 graph blocks (DataFactory('main'), graph_ids 0..29, draws 0..1), with each (mu, q, beta_N, alpha_N) cell paired to its own D=0 baseline.",
+        "beta_N": [0.0, 0.5, 1.0, 2.5],
+        "alpha_N": [0.0, 0.75, 1.5, 3.0],
+        "alpha_D": [0.5, 1.0, 2.0],
+        "mu_anchors": [0.02, 0.5],
+        "q_anchors": [0.2, 0.8],
+        "modes": ["direct", "both"],
+        "blocks": 30,
+        "draws": 2,
+        "contrasts": 768,
+        "bootstrap_replicates": 5000,
+        "bootstrap_seed": [20261219, 1, 768, 1],
+        "interior_baseline_bounds": [0.05, 0.95],
+        "margins": [0.01, 0.02, 0.05]
+      },
+      "part2_lhs_screen": {
+        "description": "Explicitly descriptive point-estimate parameter-space screen via stratified Latin Hypercube Sampling (no simultaneous inference; reports continuous distributions, unconditional and interior-baseline box volume fractions, and marginal continuous rank associations).",
+        "mu_q_anchors": [[0.15, 0.8], [0.15, 0.2]],
+        "modes": ["direct", "both"],
+        "blocks": 10,
+        "draws": 2,
+        "interior_baseline_bounds": [0.05, 0.95],
+        "margin": 0.02,
+        "main_10d_box": {
+          "replicates": 2,
+          "samples_per_replicate": 128,
+          "seeds": [2026121901, 2026121902],
+          "fixed": {"evidence": 0.0, "evidence_weight": 1.0, "skepticism": 0.0},
+          "log_uniform": {
+            "credibility_weight": [0.5, 2.0],
+            "identity_weight": [0.4, 1.6],
+            "attenuation": [0.5, 2.0],
+            "identity_threat": [0.5, 2.0],
+            "belief_share": [0.5, 2.0],
+            "direct_threat": [0.5, 2.0],
+            "expressive_identity": [0.2, 0.8],
+            "expressive_norm": [0.75, 3.0]
+          },
+          "uniform": {
+            "norm_weight": [0.0, 3.0],
+            "share_intercept": [-2.6, -1.0]
+          }
+        },
+        "companion_13d_e_chi_box": {
+          "replicates": 1,
+          "samples_per_replicate": 64,
+          "seeds": [2026121903],
+          "log_uniform": {
+            "evidence_weight": [0.5, 2.0],
+            "credibility_weight": [0.5, 2.0],
+            "identity_weight": [0.4, 1.6],
+            "attenuation": [0.5, 2.0],
+            "identity_threat": [0.5, 2.0],
+            "belief_share": [0.5, 2.0],
+            "direct_threat": [0.5, 2.0],
+            "expressive_identity": [0.2, 0.8],
+            "expressive_norm": [0.75, 3.0]
+          },
+          "uniform": {
+            "norm_weight": [0.0, 3.0],
+            "share_intercept": [-2.6, -1.0],
+            "evidence": [-1.0, 1.0],
+            "skepticism": [0.0, 0.8]
+          }
+        }
+      },
+      "outputs": [
+        "analyses/results/revision_joint_factorial_30blk.json",
+        "analyses/results/revision_joint_factorial_384_contexts.csv",
+        "analyses/results/revision_joint_lhs_screen.json",
+        "analyses/results/revision_joint_lhs_draws.csv"
+      ]
+    },
+    "C_studentized_figures": {
+      "script": "analyses/generate_studentized_figures.py",
+      "description": "Regenerates Figures 1-2 and Supplementary Figures S1-S5 with studentized simultaneous 95% bands at 600 dpi (PNG, PDF, SVG) matching exact Graphite and plum visual style without touching work/ or creating any new manifest.",
+      "figure_stems": [
+        "figure_1_primary_regimes",
+        "figure_2_effects_beta_2p5",
+        "supp_effects_beta_0",
+        "supp_effects_beta_0p5",
+        "supp_effects_beta_1",
+        "supp_regimes_margin_0p01",
+        "supp_regimes_margin_0p05"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3398 @@
+{
+  "provenance": {
+    "specification": "analyses/revision_specification.json",
+    "specification_sha256": "5f8ffad6429b002a3f686d9a1280f1f31d147457339847b4b4f45c7daa4b2f45",
+    "input_sha256": {
+      "work/study_v2/prospective_execution_plan.json": "a1c208a1f064f5e5d43c08d6cef0413ef42c90eab2d0b301d6a27142d36de2a4"
+    },
+    "code_sha256": {
+      "analyses/run_joint_sensitivity.py": "0b25d87518bf658a54eb1e4a8d3fadd6f7c12f3095059e7377096e02538f820a",
+      "analyses/analysis_common.py": "c1463e5e766ce7472c4ea92b57d2fbf3589cbe196801a0c645201b5cb27a399b"
+    },
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scope": "explicitly descriptive point-estimate LHS parameter-space screen (not simultaneous inference)"
+  },
+  "elapsed_seconds": 15.910857060007402,
+  "physical_executions": 38400,
+  "scope_warning": "All classifications in this LHS screen are descriptive 10-block point-estimate screens (not simultaneous confidence-band classifications). Volume fractions are conditional on the declared sampling box and fixed distributional/network inputs (N=1000, k=12, Beta(2,4) prior, Beta(2,2) sensitivity, Uniform(0,1) threshold, g_i=0.5). Exact rational nonseed amplifier counts are used for strict >0.02 and [0.05,0.95] boundary checks.",
+  "main_10d_box": {
+    "pooled_256": {
+      "mu=0.15|q=0.8": {
+        "n_total": 256,
+        "baseline_interior_count": 251,
+        "baseline_interior_fraction": 0.98046875,
+        "baseline_extinct_lt_0.05_count": 0,
+        "baseline_saturated_gt_0.95_count": 5,
+        "baseline_R_quantiles_05_50_95": [
+          0.10688131313131313,
+          0.40414141414141413,
+          0.9197095959595959
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 256,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 76,
+            "point_dissociation_fraction": 0.296875,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 176,
+            "point_both_rise_fraction": 0.6875,
+            "point_amp_le_margin_count": 4,
+            "point_amp_le_margin_fraction": 0.015625,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              3.6982323232323235,
+              8.887626262626263,
+              13.80050505050505,
+              19.421717171717173,
+              32.27651515151515
+            ],
+            "dR_pp_min_max": [
+              0.297979797979798,
+              54.24747474747475
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.42512802226297325,
+              1.4848654891169901,
+              3.238437202954003,
+              5.8762581978324215,
+              12.112089025909455
+            ],
+            "dB_pp_min_max": [
+              0.04640646325905162,
+              25.248706111987516
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.08720067649932127,
+                "spearman_dB": -0.2169618333714809
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1819220255496899,
+                "spearman_dB": -0.19215280956740674
+              },
+              "attenuation": {
+                "spearman_dR": 0.10463888057888138,
+                "spearman_dB": 0.07078636415655756
+              },
+              "identity_threat": {
+                "spearman_dR": 0.07260351206717759,
+                "spearman_dB": 0.009213349736781873
+              },
+              "belief_share": {
+                "spearman_dR": -0.3053606205225466,
+                "spearman_dB": -0.32109178301670865
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6785982702345951,
+                "spearman_dB": 0.39920676928358895
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.08785693376933752,
+                "spearman_dB": -0.03852497711146716
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.03664562053774173,
+                "spearman_dB": -0.01647831311512932
+              },
+              "norm_weight": {
+                "spearman_dR": 0.10892583202067152,
+                "spearman_dB": 0.5723320553902495
+              },
+              "share_intercept": {
+                "spearman_dR": -0.14359552808057138,
+                "spearman_dB": -0.37355373083085375
+              }
+            }
+          },
+          "both": {
+            "n": 256,
+            "exact_dR_margin_ties": 1,
+            "point_dissociation_count": 134,
+            "point_dissociation_fraction": 0.5234375,
+            "point_amp_and_belief_decrease_count": 106,
+            "point_amp_and_belief_decrease_fraction": 0.4140625,
+            "point_standalone_belief_decrease_count": 192,
+            "point_standalone_belief_decrease_fraction": 0.75,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.140625,
+            "point_amp_le_margin_count": 86,
+            "point_amp_le_margin_fraction": 0.3359375,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -8.766414141414142,
+              0.36616161616161613,
+              5.98989898989899,
+              11.661616161616163,
+              25.262626262626263
+            ],
+            "dR_pp_min_max": [
+              -24.232323232323232,
+              46.101010101010104
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.543786411500127,
+              -6.240093207423139,
+              -2.8966569792565284,
+              -0.08511555496177749,
+              5.6949897733686035
+            ],
+            "dB_pp_min_max": [
+              -18.88620912743609,
+              17.937624823427647
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.45180526408444044,
+                "spearman_dB": -0.6534633211261158
+              },
+              "identity_weight": {
+                "spearman_dR": -0.10059202705438745,
+                "spearman_dB": -0.11720287823300526
+              },
+              "attenuation": {
+                "spearman_dR": -0.1623990220862014,
+                "spearman_dB": -0.32331769283588924
+              },
+              "identity_threat": {
+                "spearman_dR": 0.021814591174477538,
+                "spearman_dB": -0.042036936369878694
+              },
+              "belief_share": {
+                "spearman_dR": -0.5562550873419049,
+                "spearman_dB": -0.43393081940947587
+              },
+              "direct_threat": {
+                "spearman_dR": 0.48757937683069,
+                "spearman_dB": 0.23115129320210576
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.0583844392087448,
+                "spearman_dB": -0.01785377088578622
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.04883561575253302,
+                "spearman_dB": -0.0328500514991989
+              },
+              "norm_weight": {
+                "spearman_dR": -0.028767708239483887,
+                "spearman_dB": 0.19593728542000458
+              },
+              "share_intercept": {
+                "spearman_dR": -0.12303426561334632,
+                "spearman_dB": -0.22302014190890365
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 251,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 74,
+            "point_dissociation_fraction": 0.2948207171314741,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 176,
+            "point_both_rise_fraction": 0.701195219123506,
+            "point_amp_le_margin_count": 1,
+            "point_amp_le_margin_fraction": 0.00398406374501992,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.845959595959596,
+              9.22979797979798,
+              13.954545454545455,
+              19.633838383838384,
+              32.35606060606061
+            ],
+            "dR_pp_min_max": [
+              1.9848484848484849,
+              54.24747474747475
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.47426994460546523,
+              1.5730627111293534,
+              3.3332474407495924,
+              5.925195534584228,
+              12.170064431167516
+            ],
+            "dB_pp_min_max": [
+              0.04640646325905162,
+              25.248706111987516
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.07269665579523102,
+                "spearman_dB": -0.20604742933029785
+              },
+              "identity_weight": {
+                "spearman_dR": -0.19612714781391888,
+                "spearman_dB": -0.20505027509011572
+              },
+              "attenuation": {
+                "spearman_dR": 0.12705750845333344,
+                "spearman_dB": 0.09150977044204135
+              },
+              "identity_threat": {
+                "spearman_dR": 0.08033088224831908,
+                "spearman_dB": 0.015418706127869474
+              },
+              "belief_share": {
+                "spearman_dR": -0.2799260633515633,
+                "spearman_dB": -0.29919180421172453
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7085321017894458,
+                "spearman_dB": 0.4144579776133561
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.08965624922334618,
+                "spearman_dB": -0.03778030734206033
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.07722558854592979,
+                "spearman_dB": 0.02009561752988048
+              },
+              "norm_weight": {
+                "spearman_dR": 0.15593173134732427,
+                "spearman_dB": 0.6374524758110416
+              },
+              "share_intercept": {
+                "spearman_dR": -0.11536257168707696,
+                "spearman_dB": -0.35789565547334473
+              }
+            }
+          },
+          "both": {
+            "n": 251,
+            "exact_dR_margin_ties": 1,
+            "point_dissociation_count": 134,
+            "point_dissociation_fraction": 0.5338645418326693,
+            "point_amp_and_belief_decrease_count": 106,
+            "point_amp_and_belief_decrease_fraction": 0.42231075697211157,
+            "point_standalone_belief_decrease_count": 187,
+            "point_standalone_belief_decrease_fraction": 0.7450199203187251,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.14342629482071714,
+            "point_amp_le_margin_count": 81,
+            "point_amp_le_margin_fraction": 0.32270916334661354,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -9.022727272727273,
+              0.6792929292929293,
+              6.282828282828283,
+              12.015151515151516,
+              25.77777777777778
+            ],
+            "dR_pp_min_max": [
+              -24.232323232323232,
+              46.101010101010104
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.584009803188426,
+              -6.303497588117088,
+              -2.8790732772644314,
+              0.007622704589148599,
+              5.745617443181695
+            ],
+            "dB_pp_min_max": [
+              -18.88620912743609,
+              17.937624823427647
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.44692573997507745,
+                "spearman_dB": -0.6521092771770063
+              },
+              "identity_weight": {
+                "spearman_dR": -0.10746629856403737,
+                "spearman_dB": -0.12158603680516031
+              },
+              "attenuation": {
+                "spearman_dR": -0.15141552102543873,
+                "spearman_dB": -0.31766040599506734
+              },
+              "identity_threat": {
+                "spearman_dR": 0.02765968910599142,
+                "spearman_dB": -0.03657218744071334
+              },
+              "belief_share": {
+                "spearman_dR": -0.5483969620905002,
+                "spearman_dB": -0.43515386074748624
+              },
+              "direct_threat": {
+                "spearman_dR": 0.5000766459146658,
+                "spearman_dB": 0.23333788654904192
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.05961610262363554,
+                "spearman_dB": -0.019309428950863215
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.02547869547139413,
+                "spearman_dB": -0.020720925820527415
+              },
+              "norm_weight": {
+                "spearman_dR": -0.003040414403971484,
+                "spearman_dB": 0.21010510339594005
+              },
+              "share_intercept": {
+                "spearman_dR": -0.10690435500578431,
+                "spearman_dB": -0.22192601024473535
+              }
+            }
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 256,
+        "baseline_interior_count": 248,
+        "baseline_interior_fraction": 0.96875,
+        "baseline_extinct_lt_0.05_count": 8,
+        "baseline_saturated_gt_0.95_count": 0,
+        "baseline_R_quantiles_05_50_95": [
+          0.05207070707070707,
+          0.2106060606060606,
+          0.5930808080808081
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 256,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 82,
+            "point_dissociation_fraction": 0.3203125,
+            "point_amp_and_belief_decrease_count": 11,
+            "point_amp_and_belief_decrease_fraction": 0.04296875,
+            "point_standalone_belief_decrease_count": 11,
+            "point_standalone_belief_decrease_fraction": 0.04296875,
+            "point_both_rise_count": 174,
+            "point_both_rise_fraction": 0.6796875,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.824494949494949,
+              8.502525252525253,
+              13.525252525252526,
+              20.079545454545453,
+              32.446969696969695
+            ],
+            "dR_pp_min_max": [
+              3.015151515151515,
+              58.813131313131315
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.07804801839928897,
+              1.613060780585663,
+              3.4567611918234364,
+              6.8424004691824205,
+              14.524145037542434
+            ],
+            "dB_pp_min_max": [
+              -0.6583079220623833,
+              27.83957660779649
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.014558553042630807,
+                "spearman_dB": -0.007596131837949187
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1623113437479588,
+                "spearman_dB": -0.24664468413824675
+              },
+              "attenuation": {
+                "spearman_dR": 0.051157356328733444,
+                "spearman_dB": 0.009852082856488899
+              },
+              "identity_threat": {
+                "spearman_dR": 0.06578850901437433,
+                "spearman_dB": 0.02135285534447242
+              },
+              "belief_share": {
+                "spearman_dR": -0.08586713836173655,
+                "spearman_dB": -0.0757774948500801
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7396397984809832,
+                "spearman_dB": 0.40675855458915083
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.10368301922966659,
+                "spearman_dB": -0.07166185053788052
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.21092592440279265,
+                "spearman_dB": 0.1587584401464866
+              },
+              "norm_weight": {
+                "spearman_dR": 0.3154783511800331,
+                "spearman_dB": 0.8241960402838178
+              },
+              "share_intercept": {
+                "spearman_dR": 0.21413354114248398,
+                "spearman_dB": -0.08308036736095216
+              }
+            }
+          },
+          "both": {
+            "n": 256,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 112,
+            "point_dissociation_fraction": 0.4375,
+            "point_amp_and_belief_decrease_count": 28,
+            "point_amp_and_belief_decrease_fraction": 0.109375,
+            "point_standalone_belief_decrease_count": 33,
+            "point_standalone_belief_decrease_fraction": 0.12890625,
+            "point_both_rise_count": 138,
+            "point_both_rise_fraction": 0.5390625,
+            "point_amp_le_margin_count": 6,
+            "point_amp_le_margin_fraction": 0.0234375,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.371212121212121,
+              8.422979797979798,
+              12.472222222222221,
+              17.617424242424242,
+              29.997474747474747
+            ],
+            "dR_pp_min_max": [
+              -6.2727272727272725,
+              55.919191919191924
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.419288228746175,
+              0.8744495061594737,
+              2.1719982061393757,
+              4.682224656873991,
+              10.937545341587498
+            ],
+            "dB_pp_min_max": [
+              -5.862559230315066,
+              23.545331952194363
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.14618707032553438,
+                "spearman_dB": -0.2707334344243534
+              },
+              "identity_weight": {
+                "spearman_dR": -0.07810434106529987,
+                "spearman_dB": -0.1505250057221332
+              },
+              "attenuation": {
+                "spearman_dR": -0.028298840158133304,
+                "spearman_dB": -0.15189760242618447
+              },
+              "identity_threat": {
+                "spearman_dR": 0.12131865270805439,
+                "spearman_dB": 0.07383268482490273
+              },
+              "belief_share": {
+                "spearman_dR": -0.17445300818240203,
+                "spearman_dB": -0.21174110208285649
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7123476972148368,
+                "spearman_dB": 0.3514341096360723
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.11518237352201087,
+                "spearman_dB": -0.07343285076676585
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.08257261663065875,
+                "spearman_dB": -0.013670891508354314
+              },
+              "norm_weight": {
+                "spearman_dR": 0.1307104715508501,
+                "spearman_dB": 0.5694960231174182
+              },
+              "share_intercept": {
+                "spearman_dR": 0.024179972726867238,
+                "spearman_dB": -0.32193579766536967
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 248,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 81,
+            "point_dissociation_fraction": 0.32661290322580644,
+            "point_amp_and_belief_decrease_count": 11,
+            "point_amp_and_belief_decrease_fraction": 0.04435483870967742,
+            "point_standalone_belief_decrease_count": 11,
+            "point_standalone_belief_decrease_fraction": 0.04435483870967742,
+            "point_both_rise_count": 167,
+            "point_both_rise_fraction": 0.6733870967741935,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.947727272727273,
+              8.67929292929293,
+              13.717171717171716,
+              20.469696969696972,
+              33.16212121212117
+            ],
+            "dR_pp_min_max": [
+              3.015151515151515,
+              58.813131313131315
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.07345568336724839,
+              1.5823658184945266,
+              3.4960506899599837,
+              6.938439620839656,
+              14.575203726548505
+            ],
+            "dB_pp_min_max": [
+              -0.6583079220623833,
+              27.83957660779649
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.019709919394094493,
+                "spearman_dB": -0.003873139154502298
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1826152256325813,
+                "spearman_dB": -0.2539199504036782
+              },
+              "attenuation": {
+                "spearman_dR": 0.07390560874172819,
+                "spearman_dB": 0.01190972588276575
+              },
+              "identity_threat": {
+                "spearman_dR": 0.07269834913449387,
+                "spearman_dB": 0.0150346717941375
+              },
+              "belief_share": {
+                "spearman_dR": -0.12789831797944565,
+                "spearman_dB": -0.0867982836399798
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7488715131975722,
+                "spearman_dB": 0.40304092168596023
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.11323143154877381,
+                "spearman_dB": -0.066268993959382
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.20804556510109795,
+                "spearman_dB": 0.16109678363447258
+              },
+              "norm_weight": {
+                "spearman_dR": 0.3329609408838483,
+                "spearman_dB": 0.8300995545457264
+              },
+              "share_intercept": {
+                "spearman_dR": 0.18212233013311419,
+                "spearman_dB": -0.08469217079890674
+              }
+            }
+          },
+          "both": {
+            "n": 248,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 112,
+            "point_dissociation_fraction": 0.45161290322580644,
+            "point_amp_and_belief_decrease_count": 28,
+            "point_amp_and_belief_decrease_fraction": 0.11290322580645161,
+            "point_standalone_belief_decrease_count": 33,
+            "point_standalone_belief_decrease_fraction": 0.13306451612903225,
+            "point_both_rise_count": 130,
+            "point_both_rise_fraction": 0.5241935483870968,
+            "point_amp_le_margin_count": 6,
+            "point_amp_le_margin_fraction": 0.024193548387096774,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.4914141414141415,
+              8.544191919191919,
+              12.585858585858587,
+              17.630050505050505,
+              30.090404040404035
+            ],
+            "dR_pp_min_max": [
+              -6.2727272727272725,
+              55.919191919191924
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.4207085201953966,
+              0.7988374135161962,
+              2.149027546242138,
+              4.610023347557866,
+              11.062434766268536
+            ],
+            "dB_pp_min_max": [
+              -5.862559230315066,
+              23.545331952194363
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.14750989429703035,
+                "spearman_dB": -0.2664866072622736
+              },
+              "identity_weight": {
+                "spearman_dR": -0.09419024507494597,
+                "spearman_dB": -0.1529146493247379
+              },
+              "attenuation": {
+                "spearman_dR": -0.014789618590156085,
+                "spearman_dB": -0.16991067312216085
+              },
+              "identity_threat": {
+                "spearman_dR": 0.12495431964104824,
+                "spearman_dB": 0.060527338556262404
+              },
+              "belief_share": {
+                "spearman_dR": -0.21306420898154615,
+                "spearman_dB": -0.20516623107291382
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7153384909692599,
+                "spearman_dB": 0.3446464452560143
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.12161970260275387,
+                "spearman_dB": -0.06295365607657219
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.08082699446648804,
+                "spearman_dB": -0.005733787966283313
+              },
+              "norm_weight": {
+                "spearman_dR": 0.13803473556146395,
+                "spearman_dB": 0.5671037290077117
+              },
+              "share_intercept": {
+                "spearman_dR": -0.003980534364810741,
+                "spearman_dB": -0.30945540028731877
+              }
+            }
+          }
+        }
+      }
+    },
+    "replicate_1_128": {
+      "mu=0.15|q=0.8": {
+        "n_total": 128,
+        "baseline_interior_count": 127,
+        "baseline_interior_fraction": 0.9921875,
+        "baseline_extinct_lt_0.05_count": 0,
+        "baseline_saturated_gt_0.95_count": 1,
+        "baseline_R_quantiles_05_50_95": [
+          0.11126515151515151,
+          0.42378787878787877,
+          0.9131085858585857
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 38,
+            "point_dissociation_fraction": 0.296875,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 88,
+            "point_both_rise_fraction": 0.6875,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.015625,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              3.676010101010101,
+              8.68939393939394,
+              13.830808080808081,
+              18.916666666666664,
+              30.821717171717157
+            ],
+            "dR_pp_min_max": [
+              0.297979797979798,
+              47.66666666666667
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.4457495861326368,
+              1.549953359148768,
+              3.238437202954003,
+              5.9364414139304245,
+              11.393712897662143
+            ],
+            "dB_pp_min_max": [
+              0.04829301639891648,
+              18.145091997561824
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.24736232970510585,
+                "spearman_dB": -0.29598516755173043
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1377411098888831,
+                "spearman_dB": -0.13202137886833915
+              },
+              "attenuation": {
+                "spearman_dR": 0.12651375451188684,
+                "spearman_dB": 0.10871406335835927
+              },
+              "identity_threat": {
+                "spearman_dR": 0.0008841113179133147,
+                "spearman_dB": -0.03482649697857535
+              },
+              "belief_share": {
+                "spearman_dR": -0.34758164081368087,
+                "spearman_dB": -0.3477785661966673
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6694124665425079,
+                "spearman_dB": 0.4307933528657755
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.038053982292061764,
+                "spearman_dB": -0.04413683391320271
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.1466251410931577,
+                "spearman_dB": 0.08088033327229445
+              },
+              "norm_weight": {
+                "spearman_dR": 0.1708280460712442,
+                "spearman_dB": 0.5703568485625343
+              },
+              "share_intercept": {
+                "spearman_dR": -0.03994523659996047,
+                "spearman_dB": -0.2710755813953488
+              }
+            }
+          },
+          "both": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 60,
+            "point_dissociation_fraction": 0.46875,
+            "point_amp_and_belief_decrease_count": 48,
+            "point_amp_and_belief_decrease_fraction": 0.375,
+            "point_standalone_belief_decrease_count": 96,
+            "point_standalone_belief_decrease_fraction": 0.75,
+            "point_both_rise_count": 20,
+            "point_both_rise_fraction": 0.15625,
+            "point_amp_le_margin_count": 48,
+            "point_amp_le_margin_fraction": 0.375,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -9.17651515151515,
+              0.11616161616161616,
+              5.595959595959597,
+              11.517676767676768,
+              26.88787878787876
+            ],
+            "dR_pp_min_max": [
+              -15.707070707070708,
+              44.333333333333336
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.402354830794973,
+              -6.300292502841823,
+              -3.197086325246095,
+              -0.07228914354650041,
+              5.848883452102627
+            ],
+            "dB_pp_min_max": [
+              -13.886062571089946,
+              11.393186584150913
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.5497086564862099,
+                "spearman_dB": -0.6887017029848013
+              },
+              "identity_weight": {
+                "spearman_dR": -0.10146451446104587,
+                "spearman_dB": -0.1550883537813587
+              },
+              "attenuation": {
+                "spearman_dR": -0.1876672918476115,
+                "spearman_dB": -0.3204083501190258
+              },
+              "identity_threat": {
+                "spearman_dR": -0.027559252249980085,
+                "spearman_dB": -0.05480337850210584
+              },
+              "belief_share": {
+                "spearman_dR": -0.6158085158590338,
+                "spearman_dB": -0.5065178080937557
+              },
+              "direct_threat": {
+                "spearman_dR": 0.44599236342043663,
+                "spearman_dB": 0.24874107306354148
+              },
+              "expressive_identity": {
+                "spearman_dR": 0.052643550887394475,
+                "spearman_dB": 0.02701542757736678
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.01739334452114088,
+                "spearman_dB": 0.029493224684123787
+              },
+              "norm_weight": {
+                "spearman_dR": -0.06103264220767496,
+                "spearman_dB": 0.0742709668558872
+              },
+              "share_intercept": {
+                "spearman_dR": -0.0014163029343584035,
+                "spearman_dB": -0.11056811939205274
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 127,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 38,
+            "point_dissociation_fraction": 0.2992125984251969,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 88,
+            "point_both_rise_fraction": 0.6929133858267716,
+            "point_amp_le_margin_count": 1,
+            "point_amp_le_margin_fraction": 0.007874015748031496,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.154545454545456,
+              8.790404040404042,
+              13.924242424242426,
+              18.984848484848484,
+              30.912121212121193
+            ],
+            "dR_pp_min_max": [
+              1.9848484848484849,
+              47.66666666666667
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.5059666849530493,
+              1.5603527097651422,
+              3.24676537256963,
+              5.943773424017291,
+              11.416008803963516
+            ],
+            "dB_pp_min_max": [
+              0.07256474751171083,
+              18.145091997561824
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.23030358066142512,
+                "spearman_dB": -0.2801134233220847
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1373062800348891,
+                "spearman_dB": -0.13220613048368954
+              },
+              "attenuation": {
+                "spearman_dR": 0.14496939587068516,
+                "spearman_dB": 0.12603697975253092
+              },
+              "identity_threat": {
+                "spearman_dR": -0.002158912985849279,
+                "spearman_dB": -0.03844441319835021
+              },
+              "belief_share": {
+                "spearman_dR": -0.33506505299918327,
+                "spearman_dB": -0.3354717379077615
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6717968922791647,
+                "spearman_dB": 0.4296669947506562
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.016292909127942592,
+                "spearman_dB": -0.0223858736407949
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.16863248827189342,
+                "spearman_dB": 0.1021102830896138
+              },
+              "norm_weight": {
+                "spearman_dR": 0.1907723313479434,
+                "spearman_dB": 0.5983607517810273
+              },
+              "share_intercept": {
+                "spearman_dR": -0.03231924962398249,
+                "spearman_dB": -0.2667791526059243
+              }
+            }
+          },
+          "both": {
+            "n": 127,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 60,
+            "point_dissociation_fraction": 0.47244094488188976,
+            "point_amp_and_belief_decrease_count": 48,
+            "point_amp_and_belief_decrease_fraction": 0.3779527559055118,
+            "point_standalone_belief_decrease_count": 95,
+            "point_standalone_belief_decrease_fraction": 0.7480314960629921,
+            "point_both_rise_count": 20,
+            "point_both_rise_fraction": 0.15748031496062992,
+            "point_amp_le_margin_count": 47,
+            "point_amp_le_margin_fraction": 0.3700787401574803,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -9.227777777777778,
+              0.1414141414141414,
+              5.858585858585859,
+              11.530303030303031,
+              27.052525252525214
+            ],
+            "dR_pp_min_max": [
+              -15.707070707070708,
+              44.333333333333336
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.416813143511666,
+              -6.303497588117088,
+              -3.1703203632139347,
+              -0.030175031180668527,
+              5.872902016821422
+            ],
+            "dB_pp_min_max": [
+              -13.886062571089946,
+              11.393186584150913
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.543410663115252,
+                "spearman_dB": -0.6878046494188227
+              },
+              "identity_weight": {
+                "spearman_dR": -0.10171849894889659,
+                "spearman_dB": -0.15476776340457443
+              },
+              "attenuation": {
+                "spearman_dR": -0.1792494145024171,
+                "spearman_dB": -0.31695256842894637
+              },
+              "identity_threat": {
+                "spearman_dR": -0.028751499458110244,
+                "spearman_dB": -0.05645388076490439
+              },
+              "belief_share": {
+                "spearman_dR": -0.6121330449071284,
+                "spearman_dB": -0.5048158042744657
+              },
+              "direct_threat": {
+                "spearman_dR": 0.4459309231796907,
+                "spearman_dB": 0.24753937007874016
+              },
+              "expressive_identity": {
+                "spearman_dR": 0.0659541528578046,
+                "spearman_dB": 0.03570256842894638
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.030239605594098017,
+                "spearman_dB": 0.03831552305961755
+              },
+              "norm_weight": {
+                "spearman_dR": -0.05127228680746852,
+                "spearman_dB": 0.08223190851143607
+              },
+              "share_intercept": {
+                "spearman_dR": 0.0034800592314044795,
+                "spearman_dB": -0.1089238845144357
+              }
+            }
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 128,
+        "baseline_interior_count": 124,
+        "baseline_interior_fraction": 0.96875,
+        "baseline_extinct_lt_0.05_count": 4,
+        "baseline_saturated_gt_0.95_count": 0,
+        "baseline_R_quantiles_05_50_95": [
+          0.05312878787878788,
+          0.2214141414141414,
+          0.5670202020202021
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 43,
+            "point_dissociation_fraction": 0.3359375,
+            "point_amp_and_belief_decrease_count": 6,
+            "point_amp_and_belief_decrease_fraction": 0.046875,
+            "point_standalone_belief_decrease_count": 6,
+            "point_standalone_belief_decrease_fraction": 0.046875,
+            "point_both_rise_count": 85,
+            "point_both_rise_fraction": 0.6640625,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.849242424242424,
+              8.303030303030303,
+              14.38888888888889,
+              21.19191919191919,
+              33.80429292929293
+            ],
+            "dR_pp_min_max": [
+              3.015151515151515,
+              58.813131313131315
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.09991241853956374,
+              1.6465123846890706,
+              3.8883606350145135,
+              7.4276005359118304,
+              13.592925544748375
+            ],
+            "dB_pp_min_max": [
+              -0.42064465065525636,
+              24.762770456691165
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.117892953861813,
+                "spearman_dB": -0.03103254898370262
+              },
+              "identity_weight": {
+                "spearman_dR": -0.14024466135546612,
+                "spearman_dB": -0.19780603369346272
+              },
+              "attenuation": {
+                "spearman_dR": 0.10099469676279671,
+                "spearman_dB": 0.07816791796374291
+              },
+              "identity_threat": {
+                "spearman_dR": 0.047038155554999656,
+                "spearman_dB": 0.02242034425929317
+              },
+              "belief_share": {
+                "spearman_dR": -0.0799190852166819,
+                "spearman_dB": -0.05310382713788683
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7468365838976351,
+                "spearman_dB": 0.4482638253067204
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.0601739324499512,
+                "spearman_dB": -0.08945820362570958
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.30988816993280704,
+                "spearman_dB": 0.21772569126533603
+              },
+              "norm_weight": {
+                "spearman_dR": 0.41418469342981723,
+                "spearman_dB": 0.8277730726973082
+              },
+              "share_intercept": {
+                "spearman_dR": 0.3123316361641921,
+                "spearman_dB": 0.04455456876030031
+              }
+            }
+          },
+          "both": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 56,
+            "point_dissociation_fraction": 0.4375,
+            "point_amp_and_belief_decrease_count": 7,
+            "point_amp_and_belief_decrease_fraction": 0.0546875,
+            "point_standalone_belief_decrease_count": 11,
+            "point_standalone_belief_decrease_fraction": 0.0859375,
+            "point_both_rise_count": 68,
+            "point_both_rise_fraction": 0.53125,
+            "point_amp_le_margin_count": 4,
+            "point_amp_le_margin_fraction": 0.03125,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.334848484848485,
+              8.503787878787879,
+              12.166666666666668,
+              17.67676767676768,
+              30.3030303030303
+            ],
+            "dR_pp_min_max": [
+              -6.2727272727272725,
+              55.919191919191924
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.3394325435594896,
+              0.8975627638000185,
+              2.3075556705636604,
+              4.629263524696738,
+              11.199168741695646
+            ],
+            "dB_pp_min_max": [
+              -5.862559230315066,
+              17.447115124546727
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.22690538694495857,
+                "spearman_dB": -0.2712987548068119
+              },
+              "identity_weight": {
+                "spearman_dR": -0.08353588314895857,
+                "spearman_dB": -0.11738349203442593
+              },
+              "attenuation": {
+                "spearman_dR": 0.030214376149232856,
+                "spearman_dB": -0.06581898919611792
+              },
+              "identity_threat": {
+                "spearman_dR": 0.0738878834922149,
+                "spearman_dB": 0.05883194469877312
+              },
+              "belief_share": {
+                "spearman_dR": -0.202482099557662,
+                "spearman_dB": -0.2438255356161875
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6960436620689137,
+                "spearman_dB": 0.37276254349020327
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.04941023311752862,
+                "spearman_dB": -0.03941013550631752
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.17532635675156646,
+                "spearman_dB": 0.04356459439663066
+              },
+              "norm_weight": {
+                "spearman_dR": 0.2180756933089233,
+                "spearman_dB": 0.572760254532137
+              },
+              "share_intercept": {
+                "spearman_dR": 0.11395626640829983,
+                "spearman_dB": -0.2229788500274675
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 124,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 42,
+            "point_dissociation_fraction": 0.3387096774193548,
+            "point_amp_and_belief_decrease_count": 6,
+            "point_amp_and_belief_decrease_fraction": 0.04838709677419355,
+            "point_standalone_belief_decrease_count": 6,
+            "point_standalone_belief_decrease_fraction": 0.04838709677419355,
+            "point_both_rise_count": 82,
+            "point_both_rise_fraction": 0.6612903225806451,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.924242424242425,
+              8.411616161616163,
+              14.404040404040405,
+              21.49621212121212,
+              33.80934343434343
+            ],
+            "dR_pp_min_max": [
+              3.015151515151515,
+              58.813131313131315
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.08987918445330512,
+              1.6257503371180457,
+              3.8883606350145135,
+              7.617070772246944,
+              13.705245478259021
+            ],
+            "dB_pp_min_max": [
+              -0.42064465065525636,
+              24.762770456691165
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.12499468921288363,
+                "spearman_dB": -0.032396538158929976
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1463196637604703,
+                "spearman_dB": -0.20234146341463416
+              },
+              "attenuation": {
+                "spearman_dR": 0.12363512767147905,
+                "spearman_dB": 0.07772777340676633
+              },
+              "identity_threat": {
+                "spearman_dR": 0.05099299920226486,
+                "spearman_dB": 0.012940991345397324
+              },
+              "belief_share": {
+                "spearman_dR": -0.11915990426435565,
+                "spearman_dB": -0.06345239968528718
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7562812844718796,
+                "spearman_dB": 0.4491014948859166
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.0664328346701604,
+                "spearman_dB": -0.08353737214791503
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.3239627442376068,
+                "spearman_dB": 0.22396852871754525
+              },
+              "norm_weight": {
+                "spearman_dR": 0.43430123414882116,
+                "spearman_dB": 0.8343981117230527
+              },
+              "share_intercept": {
+                "spearman_dR": 0.2830185413355846,
+                "spearman_dB": 0.04261841070023603
+              }
+            }
+          },
+          "both": {
+            "n": 124,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 56,
+            "point_dissociation_fraction": 0.45161290322580644,
+            "point_amp_and_belief_decrease_count": 7,
+            "point_amp_and_belief_decrease_fraction": 0.056451612903225805,
+            "point_standalone_belief_decrease_count": 11,
+            "point_standalone_belief_decrease_fraction": 0.08870967741935484,
+            "point_both_rise_count": 64,
+            "point_both_rise_fraction": 0.5161290322580645,
+            "point_amp_le_margin_count": 4,
+            "point_amp_le_margin_fraction": 0.03225806451612903,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.398484848484848,
+              8.628787878787879,
+              12.272727272727273,
+              17.67676767676768,
+              30.343434343434343
+            ],
+            "dR_pp_min_max": [
+              -6.2727272727272725,
+              55.919191919191924
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.3845571167200164,
+              0.8734145956977792,
+              2.1740214933528472,
+              4.496778304635962,
+              11.20761665825909
+            ],
+            "dB_pp_min_max": [
+              -5.862559230315066,
+              17.447115124546727
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.22816472776679614,
+                "spearman_dB": -0.2652966168371361
+              },
+              "identity_weight": {
+                "spearman_dR": -0.09272113007717828,
+                "spearman_dB": -0.12378914240755311
+              },
+              "attenuation": {
+                "spearman_dR": 0.038889247313953296,
+                "spearman_dB": -0.09377812745869395
+              },
+              "identity_threat": {
+                "spearman_dR": 0.06914273395545471,
+                "spearman_dB": 0.03412116443745083
+              },
+              "belief_share": {
+                "spearman_dR": -0.2393182029210124,
+                "spearman_dB": -0.23369315499606608
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6972369657212185,
+                "spearman_dB": 0.3679496459480724
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.05587752577965856,
+                "spearman_dB": -0.032711250983477574
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.1935335650701269,
+                "spearman_dB": 0.054394964594807235
+              },
+              "norm_weight": {
+                "spearman_dR": 0.2239066431495121,
+                "spearman_dB": 0.5684028324154209
+              },
+              "share_intercept": {
+                "spearman_dR": 0.09072584135037999,
+                "spearman_dB": -0.201309205350118
+              }
+            }
+          }
+        }
+      }
+    },
+    "replicate_2_128": {
+      "mu=0.15|q=0.8": {
+        "n_total": 128,
+        "baseline_interior_count": 124,
+        "baseline_interior_fraction": 0.96875,
+        "baseline_extinct_lt_0.05_count": 0,
+        "baseline_saturated_gt_0.95_count": 4,
+        "baseline_R_quantiles_05_50_95": [
+          0.10486616161616162,
+          0.38851010101010097,
+          0.9086843434343431
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 38,
+            "point_dissociation_fraction": 0.296875,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 88,
+            "point_both_rise_fraction": 0.6875,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.015625,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.110606060606061,
+              9.255050505050505,
+              13.767676767676768,
+              19.744949494949495,
+              33.25984848484848
+            ],
+            "dR_pp_min_max": [
+              0.9696969696969697,
+              54.24747474747475
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.4305679015431223,
+              1.4519432748616983,
+              3.2297587313546634,
+              5.643315367733498,
+              13.505454022978078
+            ],
+            "dB_pp_min_max": [
+              0.04640646325905162,
+              25.248706111987516
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": 0.06966443874748214,
+                "spearman_dB": -0.1422759110053104
+              },
+              "identity_weight": {
+                "spearman_dR": -0.2181663156930965,
+                "spearman_dB": -0.2514992675334188
+              },
+              "attenuation": {
+                "spearman_dR": 0.08427371360556675,
+                "spearman_dB": 0.03126144479033144
+              },
+              "identity_threat": {
+                "spearman_dR": 0.14430163889397546,
+                "spearman_dB": 0.05481482329243728
+              },
+              "belief_share": {
+                "spearman_dR": -0.2596307910639077,
+                "spearman_dB": -0.29718687053653176
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6890908258560703,
+                "spearman_dB": 0.367995788317158
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.14079953305255447,
+                "spearman_dB": -0.03435726057498627
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.06786188427028017,
+                "spearman_dB": -0.11399011170115364
+              },
+              "norm_weight": {
+                "spearman_dR": 0.055753296099615456,
+                "spearman_dB": 0.5728460904596228
+              },
+              "share_intercept": {
+                "spearman_dR": -0.240231871452115,
+                "spearman_dB": -0.4727098974546786
+              }
+            }
+          },
+          "both": {
+            "n": 128,
+            "exact_dR_margin_ties": 1,
+            "point_dissociation_count": 74,
+            "point_dissociation_fraction": 0.578125,
+            "point_amp_and_belief_decrease_count": 58,
+            "point_amp_and_belief_decrease_fraction": 0.453125,
+            "point_standalone_belief_decrease_count": 96,
+            "point_standalone_belief_decrease_fraction": 0.75,
+            "point_both_rise_count": 16,
+            "point_both_rise_fraction": 0.125,
+            "point_amp_le_margin_count": 38,
+            "point_amp_le_margin_fraction": 0.296875,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -8.002020202020203,
+              1.3825757575757576,
+              6.3232323232323235,
+              12.627525252525253,
+              23.95555555555555
+            ],
+            "dR_pp_min_max": [
+              -24.232323232323232,
+              46.101010101010104
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.842506557611811,
+              -6.064307602572658,
+              -2.3721927560535123,
+              -0.180520766172085,
+              5.602894844748693
+            ],
+            "dB_pp_min_max": [
+              -18.88620912743609,
+              17.937624823427647
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.3456703580940495,
+                "spearman_dB": -0.6151174235488006
+              },
+              "identity_weight": {
+                "spearman_dR": -0.08648268186164353,
+                "spearman_dB": -0.07285753524995423
+              },
+              "attenuation": {
+                "spearman_dR": -0.1327797861825346,
+                "spearman_dB": -0.32348127632301776
+              },
+              "identity_threat": {
+                "spearman_dR": 0.069155244511213,
+                "spearman_dB": -0.025704999084416775
+              },
+              "belief_share": {
+                "spearman_dR": -0.4974971638343476,
+                "spearman_dB": -0.36071690166636144
+              },
+              "direct_threat": {
+                "spearman_dR": 0.5278459300126859,
+                "spearman_dB": 0.21139099981688336
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.16757485976552433,
+                "spearman_dB": -0.05424258377586522
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.12203597388879837,
+                "spearman_dB": -0.10051387108588171
+              },
+              "norm_weight": {
+                "spearman_dR": 0.00047495947823174837,
+                "spearman_dB": 0.3308345541109687
+              },
+              "share_intercept": {
+                "spearman_dR": -0.25004613687728283,
+                "spearman_dB": -0.33557841970335106
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 124,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 36,
+            "point_dissociation_fraction": 0.2903225806451613,
+            "point_amp_and_belief_decrease_count": 0,
+            "point_amp_and_belief_decrease_fraction": 0.0,
+            "point_standalone_belief_decrease_count": 0,
+            "point_standalone_belief_decrease_fraction": 0.0,
+            "point_both_rise_count": 88,
+            "point_both_rise_fraction": 0.7096774193548387,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.8641414141414145,
+              9.911616161616163,
+              14.005050505050505,
+              19.92676767676768,
+              33.29318181818182
+            ],
+            "dR_pp_min_max": [
+              2.2626262626262625,
+              54.24747474747475
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.46918738570496443,
+              1.5889405051497536,
+              3.4938371767158634,
+              5.757408682049373,
+              13.684391546433172
+            ],
+            "dB_pp_min_max": [
+              0.04640646325905162,
+              25.248706111987516
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": 0.08861054287962235,
+                "spearman_dB": -0.13340676632572776
+              },
+              "identity_weight": {
+                "spearman_dR": -0.24935955940204563,
+                "spearman_dB": -0.2826498819826908
+              },
+              "attenuation": {
+                "spearman_dR": 0.11039496459480724,
+                "spearman_dB": 0.055634933123524785
+              },
+              "identity_threat": {
+                "spearman_dR": 0.16559559402045634,
+                "spearman_dB": 0.07165381589299764
+              },
+              "belief_share": {
+                "spearman_dR": -0.2177435090479937,
+                "spearman_dB": -0.26484972462627854
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7491361132966169,
+                "spearman_dB": 0.39789771833202203
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.16944767899291896,
+                "spearman_dB": -0.054571203776553896
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.01430684500393391,
+                "spearman_dB": -0.06739260424862313
+              },
+              "norm_weight": {
+                "spearman_dR": 0.12740204563335955,
+                "spearman_dB": 0.6779354838709677
+              },
+              "share_intercept": {
+                "spearman_dR": -0.19661369000786783,
+                "spearman_dB": -0.45071911880409127
+              }
+            }
+          },
+          "both": {
+            "n": 124,
+            "exact_dR_margin_ties": 1,
+            "point_dissociation_count": 74,
+            "point_dissociation_fraction": 0.5967741935483871,
+            "point_amp_and_belief_decrease_count": 58,
+            "point_amp_and_belief_decrease_fraction": 0.46774193548387094,
+            "point_standalone_belief_decrease_count": 92,
+            "point_standalone_belief_decrease_fraction": 0.7419354838709677,
+            "point_both_rise_count": 16,
+            "point_both_rise_fraction": 0.12903225806451613,
+            "point_amp_le_margin_count": 34,
+            "point_amp_le_margin_fraction": 0.27419354838709675,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -8.11919191919192,
+              1.8775252525252526,
+              6.457070707070708,
+              12.891414141414142,
+              24.12525252525252
+            ],
+            "dR_pp_min_max": [
+              -24.232323232323232,
+              46.101010101010104
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -10.997924926964439,
+              -6.1515100071128295,
+              -2.3368852575400982,
+              0.005185126239517779,
+              5.626590421209732
+            ],
+            "dB_pp_min_max": [
+              -18.88620912743609,
+              17.937624823427647
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.3386220906724738,
+                "spearman_dB": -0.6103792289535799
+              },
+              "identity_weight": {
+                "spearman_dR": -0.09515042509913448,
+                "spearman_dB": -0.08210857592446892
+              },
+              "attenuation": {
+                "spearman_dR": -0.11786328538690498,
+                "spearman_dB": -0.31493312352478364
+              },
+              "identity_threat": {
+                "spearman_dR": 0.08307487501957574,
+                "spearman_dB": -0.01091424075531078
+              },
+              "belief_share": {
+                "spearman_dR": -0.48145473084989715,
+                "spearman_dB": -0.36387726199842646
+              },
+              "direct_threat": {
+                "spearman_dR": 0.556044934768485,
+                "spearman_dB": 0.217183320220299
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.18378943161223635,
+                "spearman_dB": -0.06527773406766325
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.08940375988014196,
+                "spearman_dB": -0.0879748229740362
+              },
+              "norm_weight": {
+                "spearman_dR": 0.04430534115716131,
+                "spearman_dB": 0.3545239968528718
+              },
+              "share_intercept": {
+                "spearman_dR": -0.22465810331751387,
+                "spearman_dB": -0.33626435877262
+              }
+            }
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 128,
+        "baseline_interior_count": 124,
+        "baseline_interior_fraction": 0.96875,
+        "baseline_extinct_lt_0.05_count": 4,
+        "baseline_saturated_gt_0.95_count": 0,
+        "baseline_R_quantiles_05_50_95": [
+          0.052760101010101014,
+          0.19257575757575757,
+          0.6467979797979796
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 39,
+            "point_dissociation_fraction": 0.3046875,
+            "point_amp_and_belief_decrease_count": 5,
+            "point_amp_and_belief_decrease_fraction": 0.0390625,
+            "point_standalone_belief_decrease_count": 5,
+            "point_standalone_belief_decrease_fraction": 0.0390625,
+            "point_both_rise_count": 89,
+            "point_both_rise_fraction": 0.6953125,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.832828282828283,
+              8.757575757575758,
+              12.664141414141415,
+              18.209595959595962,
+              31.498484848484843
+            ],
+            "dR_pp_min_max": [
+              3.111111111111111,
+              53.48484848484848
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.07345568336724838,
+              1.5791138278394932,
+              3.2279955504359803,
+              5.853986892816389,
+              14.575203726548507
+            ],
+            "dB_pp_min_max": [
+              -0.6583079220623833,
+              27.83957660779649
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": 0.08827964280743311,
+                "spearman_dB": 0.013745193188060795
+              },
+              "identity_weight": {
+                "spearman_dR": -0.1855091372613837,
+                "spearman_dB": -0.30727545321369715
+              },
+              "attenuation": {
+                "spearman_dR": 0.0159655281929564,
+                "spearman_dB": -0.06629394799487273
+              },
+              "identity_threat": {
+                "spearman_dR": 0.08966732760556642,
+                "spearman_dB": 0.014780946713056216
+              },
+              "belief_share": {
+                "spearman_dR": -0.09185901122488624,
+                "spearman_dB": -0.09469419520234389
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7357132842952779,
+                "spearman_dB": 0.3633720930232558
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.1513148671119174,
+                "spearman_dB": -0.03351606848562534
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.10097481280602587,
+                "spearman_dB": 0.10262543490203259
+              },
+              "norm_weight": {
+                "spearman_dR": 0.19441893202713037,
+                "spearman_dB": 0.8172209760117195
+              },
+              "share_intercept": {
+                "spearman_dR": 0.11446253680272774,
+                "spearman_dB": -0.2008846822926204
+              }
+            }
+          },
+          "both": {
+            "n": 128,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 56,
+            "point_dissociation_fraction": 0.4375,
+            "point_amp_and_belief_decrease_count": 21,
+            "point_amp_and_belief_decrease_fraction": 0.1640625,
+            "point_standalone_belief_decrease_count": 22,
+            "point_standalone_belief_decrease_fraction": 0.171875,
+            "point_both_rise_count": 70,
+            "point_both_rise_fraction": 0.546875,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.015625,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.621464646464647,
+              8.422979797979798,
+              12.585858585858587,
+              17.31313131313131,
+              29.325757575757564
+            ],
+            "dR_pp_min_max": [
+              -0.37373737373737376,
+              48.505050505050505
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.3225187212553222,
+              0.796956671001887,
+              2.149027546242138,
+              4.682224656873991,
+              10.409531633468053
+            ],
+            "dB_pp_min_max": [
+              -3.088354245096539,
+              23.545331952194363
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.056826326488920206,
+                "spearman_dB": -0.2695591466764329
+              },
+              "identity_weight": {
+                "spearman_dR": -0.07509509919078594,
+                "spearman_dB": -0.17453877494964293
+              },
+              "attenuation": {
+                "spearman_dR": -0.08911498740365081,
+                "spearman_dB": -0.2416281358725508
+              },
+              "identity_threat": {
+                "spearman_dR": 0.18165769441526328,
+                "spearman_dB": 0.08550975096136239
+              },
+              "belief_share": {
+                "spearman_dR": -0.1368512761676176,
+                "spearman_dB": -0.17972898736495146
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7265849984342355,
+                "spearman_dB": 0.33196186595861565
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.1836977312103189,
+                "spearman_dB": -0.10623054385643654
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.016655054956548235,
+                "spearman_dB": -0.061258240249038635
+              },
+              "norm_weight": {
+                "spearman_dR": 0.03925282579434552,
+                "spearman_dB": 0.5710950375389123
+              },
+              "share_intercept": {
+                "spearman_dR": -0.06591064181052142,
+                "spearman_dB": -0.4170767716535433
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 124,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 39,
+            "point_dissociation_fraction": 0.31451612903225806,
+            "point_amp_and_belief_decrease_count": 5,
+            "point_amp_and_belief_decrease_fraction": 0.04032258064516129,
+            "point_standalone_belief_decrease_count": 5,
+            "point_standalone_belief_decrease_fraction": 0.04032258064516129,
+            "point_both_rise_count": 85,
+            "point_both_rise_fraction": 0.6854838709677419,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.101515151515152,
+              8.887626262626263,
+              12.90909090909091,
+              18.353535353535353,
+              31.617676767676762
+            ],
+            "dR_pp_min_max": [
+              3.227272727272727,
+              53.48484848484848
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.07115951585122808,
+              1.5072648757471239,
+              3.286667871718206,
+              5.853986892816389,
+              14.600733071051543
+            ],
+            "dB_pp_min_max": [
+              -0.6583079220623833,
+              27.83957660779649
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": 0.08803804260639227,
+                "spearman_dB": 0.02052557041699449
+              },
+              "identity_weight": {
+                "spearman_dR": -0.22102351227021266,
+                "spearman_dB": -0.31701652242328876
+              },
+              "attenuation": {
+                "spearman_dR": 0.039345521150536786,
+                "spearman_dB": -0.060525570416994495
+              },
+              "identity_threat": {
+                "spearman_dR": 0.0976871681741051,
+                "spearman_dB": 0.017737214791502753
+              },
+              "belief_share": {
+                "spearman_dR": -0.13340089189961232,
+                "spearman_dB": -0.10978442171518489
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7432407340421828,
+                "spearman_dB": 0.3536931549960661
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.15899971361121576,
+                "spearman_dB": -0.02515814319433517
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.08123078278807432,
+                "spearman_dB": 0.10219354838709678
+              },
+              "norm_weight": {
+                "spearman_dR": 0.20607460605800262,
+                "spearman_dB": 0.8236223446105428
+              },
+              "share_intercept": {
+                "spearman_dR": 0.0825148151532494,
+                "spearman_dB": -0.20404091266719118
+              }
+            }
+          },
+          "both": {
+            "n": 124,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 56,
+            "point_dissociation_fraction": 0.45161290322580644,
+            "point_amp_and_belief_decrease_count": 21,
+            "point_amp_and_belief_decrease_fraction": 0.1693548387096774,
+            "point_standalone_belief_decrease_count": 22,
+            "point_standalone_belief_decrease_fraction": 0.1774193548387097,
+            "point_both_rise_count": 66,
+            "point_both_rise_fraction": 0.532258064516129,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.016129032258064516,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              4.662373737373738,
+              8.478535353535353,
+              12.704545454545455,
+              17.617424242424242,
+              29.5580808080808
+            ],
+            "dR_pp_min_max": [
+              -0.37373737373737376,
+              48.505050505050505
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.3977873044952187,
+              0.6678841373612107,
+              2.131237089794598,
+              4.682224656873991,
+              10.425272506277537
+            ],
+            "dB_pp_min_max": [
+              -3.088354245096539,
+              23.545331952194363
+            ],
+            "marginal_spearman_continuous": {
+              "credibility_weight": {
+                "spearman_dR": -0.05743518085794814,
+                "spearman_dB": -0.26677576711250983
+              },
+              "identity_weight": {
+                "spearman_dR": -0.10081526485498689,
+                "spearman_dB": -0.17372777340676632
+              },
+              "attenuation": {
+                "spearman_dR": -0.07071293581902667,
+                "spearman_dB": -0.24934697088906374
+              },
+              "identity_threat": {
+                "spearman_dR": 0.1913079328215316,
+                "spearman_dB": 0.08535641227380016
+              },
+              "belief_share": {
+                "spearman_dR": -0.17751404801603096,
+                "spearman_dB": -0.17900865460267507
+              },
+              "direct_threat": {
+                "spearman_dR": 0.7311891914866511,
+                "spearman_dB": 0.3222407553107789
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.18661870435696487,
+                "spearman_dB": -0.08900078678206137
+              },
+              "expressive_norm": {
+                "spearman_dR": -0.037359618189846705,
+                "spearman_dB": -0.05393548387096774
+              },
+              "norm_weight": {
+                "spearman_dR": 0.04590408482159077,
+                "spearman_dB": 0.571933910306845
+              },
+              "share_intercept": {
+                "spearman_dR": -0.10000645162317907,
+                "spearman_dB": -0.4136270653029111
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "companion_13d_e_chi_box": {
+    "varied_dimensions": 13,
+    "n_partial_cancellation_alphaB_chi_le_alphaD": 57,
+    "n_over_cancellation_alphaB_chi_gt_alphaD": 7,
+    "sample_64": {
+      "mu=0.15|q=0.8": {
+        "n_total": 64,
+        "baseline_interior_count": 56,
+        "baseline_interior_fraction": 0.875,
+        "baseline_extinct_lt_0.05_count": 2,
+        "baseline_saturated_gt_0.95_count": 6,
+        "baseline_R_quantiles_05_50_95": [
+          0.08566666666666667,
+          0.3646212121212121,
+          0.96435101010101
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 64,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 21,
+            "point_dissociation_fraction": 0.328125,
+            "point_amp_and_belief_decrease_count": 3,
+            "point_amp_and_belief_decrease_fraction": 0.046875,
+            "point_standalone_belief_decrease_count": 4,
+            "point_standalone_belief_decrease_fraction": 0.0625,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.5625,
+            "point_amp_le_margin_count": 7,
+            "point_amp_le_margin_fraction": 0.109375,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              1.2843434343434343,
+              8.431818181818182,
+              13.154040404040403,
+              18.516414141414142,
+              27.64646464646464
+            ],
+            "dR_pp_min_max": [
+              0.3181818181818182,
+              40.9040404040404
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.11912777492444276,
+              0.8530902235920353,
+              3.291807107222888,
+              5.863460060165876,
+              9.197376522378864
+            ],
+            "dB_pp_min_max": [
+              -0.5454381675039475,
+              19.108041014459047
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.3451007326007326,
+                "spearman_dB": -0.3333333333333333
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.23054029304029305,
+                "spearman_dB": -0.183974358974359
+              },
+              "identity_weight": {
+                "spearman_dR": 0.07907509157509157,
+                "spearman_dB": -0.02248168498168498
+              },
+              "attenuation": {
+                "spearman_dR": -0.1843864468864469,
+                "spearman_dB": -0.2526098901098901
+              },
+              "identity_threat": {
+                "spearman_dR": -0.09739010989010989,
+                "spearman_dB": 0.052564102564102565
+              },
+              "belief_share": {
+                "spearman_dR": -0.5243589743589744,
+                "spearman_dB": -0.43223443223443225
+              },
+              "direct_threat": {
+                "spearman_dR": 0.38434065934065936,
+                "spearman_dB": 0.15993589743589742
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.06382783882783882,
+                "spearman_dB": -0.02367216117216117
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.18008241758241758,
+                "spearman_dB": 0.23507326007326007
+              },
+              "norm_weight": {
+                "spearman_dR": 0.05572344322344323,
+                "spearman_dB": 0.4276098901098901
+              },
+              "share_intercept": {
+                "spearman_dR": -0.1396978021978022,
+                "spearman_dB": -0.21085164835164835
+              },
+              "evidence": {
+                "spearman_dR": -0.06762820512820512,
+                "spearman_dB": -0.16753663003663002
+              },
+              "skepticism": {
+                "spearman_dR": 0.06227106227106227,
+                "spearman_dB": 0.02728937728937729
+              }
+            }
+          },
+          "both": {
+            "n": 64,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 29,
+            "point_dissociation_fraction": 0.453125,
+            "point_amp_and_belief_decrease_count": 20,
+            "point_amp_and_belief_decrease_fraction": 0.3125,
+            "point_standalone_belief_decrease_count": 50,
+            "point_standalone_belief_decrease_fraction": 0.78125,
+            "point_both_rise_count": 5,
+            "point_both_rise_fraction": 0.078125,
+            "point_amp_le_margin_count": 30,
+            "point_amp_le_margin_fraction": 0.46875,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -17.00631313131313,
+              -5.1010101010101,
+              2.5656565656565657,
+              10.761363636363637,
+              17.331060606060603
+            ],
+            "dR_pp_min_max": [
+              -19.22222222222222,
+              28.136363636363637
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -16.82116704500572,
+              -12.517304240351477,
+              -6.74679774012138,
+              -0.7512748082271452,
+              3.0398863344749127
+            ],
+            "dB_pp_min_max": [
+              -18.886699888399935,
+              4.421634348191353
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": 0.03159340659340659,
+                "spearman_dB": 0.2097069597069597
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.2965201465201465,
+                "spearman_dB": -0.32284798534798537
+              },
+              "identity_weight": {
+                "spearman_dR": 0.07857142857142857,
+                "spearman_dB": -0.006043956043956044
+              },
+              "attenuation": {
+                "spearman_dR": -0.2321886446886447,
+                "spearman_dB": -0.2972985347985348
+              },
+              "identity_threat": {
+                "spearman_dR": -0.20975274725274726,
+                "spearman_dB": -0.2304029304029304
+              },
+              "belief_share": {
+                "spearman_dR": -0.434478021978022,
+                "spearman_dB": -0.14075091575091575
+              },
+              "direct_threat": {
+                "spearman_dR": 0.49047619047619045,
+                "spearman_dB": 0.26726190476190476
+              },
+              "expressive_identity": {
+                "spearman_dR": 0.007097069597069597,
+                "spearman_dB": -0.004899267399267399
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.1808150183150183,
+                "spearman_dB": 0.19757326007326007
+              },
+              "norm_weight": {
+                "spearman_dR": 0.026144688644688645,
+                "spearman_dB": 0.19532967032967033
+              },
+              "share_intercept": {
+                "spearman_dR": -0.15146520146520145,
+                "spearman_dB": -0.13988095238095238
+              },
+              "evidence": {
+                "spearman_dR": -0.39267399267399267,
+                "spearman_dB": -0.5842948717948718
+              },
+              "skepticism": {
+                "spearman_dR": -0.17312271062271062,
+                "spearman_dB": -0.3274725274725275
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 56,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 20,
+            "point_dissociation_fraction": 0.35714285714285715,
+            "point_amp_and_belief_decrease_count": 2,
+            "point_amp_and_belief_decrease_fraction": 0.03571428571428571,
+            "point_standalone_belief_decrease_count": 2,
+            "point_standalone_belief_decrease_fraction": 0.03571428571428571,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.6428571428571429,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.7108585858585865,
+              10.309343434343434,
+              13.681818181818182,
+              20.68686868686869,
+              27.916666666666668
+            ],
+            "dR_pp_min_max": [
+              2.6414141414141414,
+              40.9040404040404
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.3725397973451837,
+              1.3476035318904136,
+              3.4981458267801866,
+              6.1483866733626265,
+              9.406435009259216
+            ],
+            "dB_pp_min_max": [
+              -0.19892683717590312,
+              19.108041014459047
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.17505126452494874,
+                "spearman_dB": -0.17607655502392344
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.22406015037593985,
+                "spearman_dB": -0.18284347231715653
+              },
+              "identity_weight": {
+                "spearman_dR": 0.13909774436090225,
+                "spearman_dB": -0.03144224196855776
+              },
+              "attenuation": {
+                "spearman_dR": -0.12091592617908407,
+                "spearman_dB": -0.20656185919343814
+              },
+              "identity_threat": {
+                "spearman_dR": -0.05263157894736842,
+                "spearman_dB": 0.10840738209159262
+              },
+              "belief_share": {
+                "spearman_dR": -0.4380041011619959,
+                "spearman_dB": -0.3311004784688995
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6935064935064935,
+                "spearman_dB": 0.3784688995215311
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.15502392344497606,
+                "spearman_dB": -0.08810663021189337
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.2900205058099795,
+                "spearman_dB": 0.31203007518796994
+              },
+              "norm_weight": {
+                "spearman_dR": 0.30498974709501026,
+                "spearman_dB": 0.7442241968557758
+              },
+              "share_intercept": {
+                "spearman_dR": -0.18865345181134655,
+                "spearman_dB": -0.30136705399863295
+              },
+              "evidence": {
+                "spearman_dR": -0.010936431989063569,
+                "spearman_dB": -0.19125085440874914
+              },
+              "skepticism": {
+                "spearman_dR": 0.07395762132604237,
+                "spearman_dB": 0.0017771701982228299
+              }
+            }
+          },
+          "both": {
+            "n": 56,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 27,
+            "point_dissociation_fraction": 0.48214285714285715,
+            "point_amp_and_belief_decrease_count": 20,
+            "point_amp_and_belief_decrease_fraction": 0.35714285714285715,
+            "point_standalone_belief_decrease_count": 44,
+            "point_standalone_belief_decrease_fraction": 0.7857142857142857,
+            "point_both_rise_count": 5,
+            "point_both_rise_fraction": 0.08928571428571429,
+            "point_amp_le_margin_count": 24,
+            "point_amp_le_margin_fraction": 0.42857142857142855,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -13.85479797979798,
+              -4.372474747474747,
+              4.181818181818182,
+              11.813131313131313,
+              18.20328282828283
+            ],
+            "dR_pp_min_max": [
+              -17.873737373737374,
+              28.136363636363637
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -17.1827402015223,
+              -12.517304240351477,
+              -6.74679774012138,
+              -0.7512748082271452,
+              3.119717760428853
+            ],
+            "dB_pp_min_max": [
+              -18.886699888399935,
+              4.421634348191353
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": 0.09603554340396446,
+                "spearman_dB": 0.19931647300068353
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.3183185235816815,
+                "spearman_dB": -0.3485304169514696
+              },
+              "identity_weight": {
+                "spearman_dR": 0.17634996582365003,
+                "spearman_dB": 0.07033492822966507
+              },
+              "attenuation": {
+                "spearman_dR": -0.1989747095010253,
+                "spearman_dB": -0.3212576896787423
+              },
+              "identity_threat": {
+                "spearman_dR": -0.21667805878332194,
+                "spearman_dB": -0.2700615174299385
+              },
+              "belief_share": {
+                "spearman_dR": -0.36103896103896105,
+                "spearman_dB": -0.08961038961038961
+              },
+              "direct_threat": {
+                "spearman_dR": 0.6300751879699248,
+                "spearman_dB": 0.3138755980861244
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.04647983595352016,
+                "spearman_dB": -0.04887218045112782
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.2597402597402597,
+                "spearman_dB": 0.2766233766233766
+              },
+              "norm_weight": {
+                "spearman_dR": 0.17259056732740943,
+                "spearman_dB": 0.30970608339029393
+              },
+              "share_intercept": {
+                "spearman_dR": -0.11161995898838004,
+                "spearman_dB": -0.07136021872863978
+              },
+              "evidence": {
+                "spearman_dR": -0.3331510594668489,
+                "spearman_dB": -0.5423103212576896
+              },
+              "skepticism": {
+                "spearman_dR": -0.14524948735475052,
+                "spearman_dB": -0.2806561859193438
+              }
+            }
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 64,
+        "baseline_interior_count": 53,
+        "baseline_interior_fraction": 0.828125,
+        "baseline_extinct_lt_0.05_count": 10,
+        "baseline_saturated_gt_0.95_count": 1,
+        "baseline_R_quantiles_05_50_95": [
+          0.020916666666666667,
+          0.17876262626262626,
+          0.8309924242424237
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 64,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 26,
+            "point_dissociation_fraction": 0.40625,
+            "point_amp_and_belief_decrease_count": 10,
+            "point_amp_and_belief_decrease_fraction": 0.15625,
+            "point_standalone_belief_decrease_count": 12,
+            "point_standalone_belief_decrease_fraction": 0.1875,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.5625,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.03125,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              2.697979797979798,
+              6.861111111111111,
+              12.416666666666668,
+              18.20959595959596,
+              28.056060606060605
+            ],
+            "dR_pp_min_max": [
+              0.39898989898989895,
+              33.64646464646464
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.2619052355112321,
+              0.5017894314963682,
+              2.858762710788561,
+              5.411812366691536,
+              11.364073770510092
+            ],
+            "dB_pp_min_max": [
+              -2.194233343482001,
+              14.391831903737968
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.4048076923076923,
+                "spearman_dB": -0.3435897435897436
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.2521978021978022,
+                "spearman_dB": -0.16616300366300366
+              },
+              "identity_weight": {
+                "spearman_dR": 0.13237179487179487,
+                "spearman_dB": 0.019826007326007325
+              },
+              "attenuation": {
+                "spearman_dR": -0.21456043956043955,
+                "spearman_dB": -0.15544871794871795
+              },
+              "identity_threat": {
+                "spearman_dR": 0.0723901098901099,
+                "spearman_dB": 0.20842490842490843
+              },
+              "belief_share": {
+                "spearman_dR": -0.2505952380952381,
+                "spearman_dB": -0.13635531135531134
+              },
+              "direct_threat": {
+                "spearman_dR": 0.4360805860805861,
+                "spearman_dB": 0.1766941391941392
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.22527472527472528,
+                "spearman_dB": -0.19496336996336996
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.28424908424908424,
+                "spearman_dB": 0.2894688644688645
+              },
+              "norm_weight": {
+                "spearman_dR": 0.2684981684981685,
+                "spearman_dB": 0.5423534798534798
+              },
+              "share_intercept": {
+                "spearman_dR": -0.022252747252747253,
+                "spearman_dB": -0.13154761904761905
+              },
+              "evidence": {
+                "spearman_dR": 0.1635989010989011,
+                "spearman_dB": 0.3001373626373626
+              },
+              "skepticism": {
+                "spearman_dR": 0.16886446886446888,
+                "spearman_dB": 0.03127289377289377
+              }
+            }
+          },
+          "both": {
+            "n": 64,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 35,
+            "point_dissociation_fraction": 0.546875,
+            "point_amp_and_belief_decrease_count": 24,
+            "point_amp_and_belief_decrease_fraction": 0.375,
+            "point_standalone_belief_decrease_count": 40,
+            "point_standalone_belief_decrease_fraction": 0.625,
+            "point_both_rise_count": 12,
+            "point_both_rise_fraction": 0.1875,
+            "point_amp_le_margin_count": 17,
+            "point_amp_le_margin_fraction": 0.265625,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -13.881313131313131,
+              1.9204545454545456,
+              5.575757575757576,
+              13.952020202020202,
+              23.771717171717167
+            ],
+            "dR_pp_min_max": [
+              -25.51010101010101,
+              29.338383838383837
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -13.89083974286136,
+              -6.312459479474292,
+              -2.5269896926859547,
+              1.1497474425696699,
+              6.4301336342273325
+            ],
+            "dB_pp_min_max": [
+              -21.209878951664024,
+              10.395075766735648
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.20323267479398416,
+                "spearman_dB": -0.07875457875457875
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.2106275327368091,
+                "spearman_dB": -0.13791208791208792
+              },
+              "identity_weight": {
+                "spearman_dR": 0.21161198750938331,
+                "spearman_dB": 0.026465201465201465
+              },
+              "attenuation": {
+                "spearman_dR": -0.13038302162349216,
+                "spearman_dB": -0.12106227106227106
+              },
+              "identity_threat": {
+                "spearman_dR": -0.12873463223685624,
+                "spearman_dB": -0.1254120879120879
+              },
+              "belief_share": {
+                "spearman_dR": -0.4030998879235867,
+                "spearman_dB": -0.16648351648351647
+              },
+              "direct_threat": {
+                "spearman_dR": 0.29306989636564057,
+                "spearman_dB": 0.01703296703296703
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.117722475362247,
+                "spearman_dB": -0.037866300366300364
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.20556789309171836,
+                "spearman_dB": 0.1865842490842491
+              },
+              "norm_weight": {
+                "spearman_dR": 0.08290024956956367,
+                "spearman_dB": 0.18223443223443223
+              },
+              "share_intercept": {
+                "spearman_dR": -0.1848485542735866,
+                "spearman_dB": -0.19716117216117215
+              },
+              "evidence": {
+                "spearman_dR": -0.3300441860797652,
+                "spearman_dB": -0.612912087912088
+              },
+              "skepticism": {
+                "spearman_dR": -0.2257377687809715,
+                "spearman_dB": -0.34945054945054943
+              }
+            }
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 53,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 17,
+            "point_dissociation_fraction": 0.32075471698113206,
+            "point_amp_and_belief_decrease_count": 3,
+            "point_amp_and_belief_decrease_fraction": 0.05660377358490566,
+            "point_standalone_belief_decrease_count": 3,
+            "point_standalone_belief_decrease_fraction": 0.05660377358490566,
+            "point_both_rise_count": 36,
+            "point_both_rise_fraction": 0.6792452830188679,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.121212121212121,
+              7.727272727272727,
+              14.878787878787877,
+              20.242424242424242,
+              28.096969696969694
+            ],
+            "dR_pp_min_max": [
+              3.9292929292929295,
+              33.64646464646464
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.013062733747673264,
+              1.284866709414692,
+              3.5133263549778193,
+              6.308982139528643,
+              11.638021009233286
+            ],
+            "dB_pp_min_max": [
+              -1.7996505844113455,
+              14.391831903737968
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.29350104821802936,
+                "spearman_dB": -0.19988711498145462
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.25826479600064506,
+                "spearman_dB": -0.15384615384615385
+              },
+              "identity_weight": {
+                "spearman_dR": 0.006047411707789066,
+                "spearman_dB": -0.11635220125786164
+              },
+              "attenuation": {
+                "spearman_dR": -0.22625383002741492,
+                "spearman_dB": -0.2612481857764877
+              },
+              "identity_threat": {
+                "spearman_dR": -0.04668601838413159,
+                "spearman_dB": 0.10675697468150298
+              },
+              "belief_share": {
+                "spearman_dR": -0.252781809385583,
+                "spearman_dB": -0.19061441702951137
+              },
+              "direct_threat": {
+                "spearman_dR": 0.5896629575874859,
+                "spearman_dB": 0.294791162715691
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.2849540396710208,
+                "spearman_dB": -0.2571359458151911
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.28559909691985164,
+                "spearman_dB": 0.2825350749879052
+              },
+              "norm_weight": {
+                "spearman_dR": 0.2931785195936139,
+                "spearman_dB": 0.6881954523463958
+              },
+              "share_intercept": {
+                "spearman_dR": -0.10949846798903402,
+                "spearman_dB": -0.2880986937590711
+              },
+              "evidence": {
+                "spearman_dR": -0.11046605386228028,
+                "spearman_dB": -0.03580067731011127
+              },
+              "skepticism": {
+                "spearman_dR": 0.0871633607482664,
+                "spearman_dB": -0.025963554265441058
+              }
+            }
+          },
+          "both": {
+            "n": 53,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 26,
+            "point_dissociation_fraction": 0.49056603773584906,
+            "point_amp_and_belief_decrease_count": 19,
+            "point_amp_and_belief_decrease_fraction": 0.3584905660377358,
+            "point_standalone_belief_decrease_count": 34,
+            "point_standalone_belief_decrease_fraction": 0.6415094339622641,
+            "point_both_rise_count": 12,
+            "point_both_rise_fraction": 0.22641509433962265,
+            "point_amp_le_margin_count": 15,
+            "point_amp_le_margin_fraction": 0.2830188679245283,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -14.318181818181818,
+              1.6313131313131315,
+              5.8232323232323235,
+              14.66161616161616,
+              23.917171717171716
+            ],
+            "dR_pp_min_max": [
+              -25.51010101010101,
+              29.338383838383837
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -14.633319480059408,
+              -7.874690194937113,
+              -3.1523341132119347,
+              1.7034107427220941,
+              6.468890231659307
+            ],
+            "dB_pp_min_max": [
+              -21.209878951664024,
+              10.395075766735648
+            ],
+            "marginal_spearman_continuous": {
+              "evidence_weight": {
+                "spearman_dR": -0.2129177923756069,
+                "spearman_dB": -0.20158039025963553
+              },
+              "credibility_weight": {
+                "spearman_dR": -0.22981091015734886,
+                "spearman_dB": -0.1625544267053701
+              },
+              "identity_weight": {
+                "spearman_dR": 0.16199653280916276,
+                "spearman_dB": 0.021851314304144494
+              },
+              "attenuation": {
+                "spearman_dR": -0.05414667584935431,
+                "spearman_dB": -0.1280438638929205
+              },
+              "identity_threat": {
+                "spearman_dR": -0.12623472977239636,
+                "spearman_dB": -0.08837284308982422
+              },
+              "belief_share": {
+                "spearman_dR": -0.4045075195804704,
+                "spearman_dB": -0.17021448153523625
+              },
+              "direct_threat": {
+                "spearman_dR": 0.2923033506387332,
+                "spearman_dB": -0.009353330108047089
+              },
+              "expressive_identity": {
+                "spearman_dR": -0.10131838898691539,
+                "spearman_dB": 0.01128850185453959
+              },
+              "expressive_norm": {
+                "spearman_dR": 0.2355360240595144,
+                "spearman_dB": 0.24084825028221254
+              },
+              "norm_weight": {
+                "spearman_dR": 0.0872878281562562,
+                "spearman_dB": 0.17569746815029835
+              },
+              "share_intercept": {
+                "spearman_dR": -0.1963068985186196,
+                "spearman_dB": -0.1516690856313498
+              },
+              "evidence": {
+                "spearman_dR": -0.4126516956948185,
+                "spearman_dB": -0.6178842122238348
+              },
+              "skepticism": {
+                "spearman_dR": -0.31097044737607576,
+                "spearman_dB": -0.35816803741332043
+              }
+            }
+          }
+        }
+      }
+    },
+    "partial_cancellation_subset": {
+      "mu=0.15|q=0.8": {
+        "n_total": 57,
+        "baseline_interior_count": 50,
+        "baseline_interior_fraction": 0.8771929824561403,
+        "baseline_extinct_lt_0.05_count": 2,
+        "baseline_saturated_gt_0.95_count": 5,
+        "baseline_R_quantiles_05_50_95": [
+          0.0834040404040404,
+          0.35803030303030303,
+          0.9681414141414141
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 57,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 16,
+            "point_dissociation_fraction": 0.2807017543859649,
+            "point_amp_and_belief_decrease_count": 2,
+            "point_amp_and_belief_decrease_fraction": 0.03508771929824561,
+            "point_standalone_belief_decrease_count": 3,
+            "point_standalone_belief_decrease_fraction": 0.05263157894736842,
+            "point_both_rise_count": 35,
+            "point_both_rise_fraction": 0.6140350877192983,
+            "point_amp_le_margin_count": 6,
+            "point_amp_le_margin_fraction": 0.10526315789473684,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              1.1848484848484848,
+              9.242424242424242,
+              13.333333333333334,
+              20.646464646464647,
+              27.8989898989899
+            ],
+            "dR_pp_min_max": [
+              0.3181818181818182,
+              40.9040404040404
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.005636503401163961,
+              1.1375325085994519,
+              3.4277793304970183,
+              6.122440360607571,
+              9.372772473924984
+            ],
+            "dB_pp_min_max": [
+              -0.5454381675039475,
+              19.108041014459047
+            ]
+          },
+          "both": {
+            "n": 57,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 28,
+            "point_dissociation_fraction": 0.49122807017543857,
+            "point_amp_and_belief_decrease_count": 19,
+            "point_amp_and_belief_decrease_fraction": 0.3333333333333333,
+            "point_standalone_belief_decrease_count": 43,
+            "point_standalone_belief_decrease_fraction": 0.7543859649122807,
+            "point_both_rise_count": 5,
+            "point_both_rise_fraction": 0.08771929824561403,
+            "point_amp_le_margin_count": 24,
+            "point_amp_le_margin_fraction": 0.42105263157894735,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -13.175757575757576,
+              -3.954545454545454,
+              4.262626262626262,
+              11.636363636363637,
+              18.04444444444443
+            ],
+            "dR_pp_min_max": [
+              -17.833333333333336,
+              28.136363636363637
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -17.124276682797593,
+              -11.787865198510756,
+              -5.710775432935,
+              -0.11499633769013334,
+              3.113790316796609
+            ],
+            "dB_pp_min_max": [
+              -18.886699888399935,
+              4.421634348191353
+            ]
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 50,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 15,
+            "point_dissociation_fraction": 0.3,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.02,
+            "point_standalone_belief_decrease_count": 1,
+            "point_standalone_belief_decrease_fraction": 0.02,
+            "point_both_rise_count": 35,
+            "point_both_rise_fraction": 0.7,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              6.114646464646465,
+              10.852272727272727,
+              15.717171717171718,
+              21.99368686868687,
+              28.022727272727273
+            ],
+            "dR_pp_min_max": [
+              2.6414141414141414,
+              40.9040404040404
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.3889670399898651,
+              1.7556931056861003,
+              3.9029045971877947,
+              6.898421419381751,
+              9.608410221264593
+            ],
+            "dB_pp_min_max": [
+              -0.1453180683528918,
+              19.108041014459047
+            ]
+          },
+          "both": {
+            "n": 50,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 26,
+            "point_dissociation_fraction": 0.52,
+            "point_amp_and_belief_decrease_count": 19,
+            "point_amp_and_belief_decrease_fraction": 0.38,
+            "point_standalone_belief_decrease_count": 38,
+            "point_standalone_belief_decrease_fraction": 0.76,
+            "point_both_rise_count": 5,
+            "point_both_rise_fraction": 0.1,
+            "point_amp_le_margin_count": 19,
+            "point_amp_le_margin_fraction": 0.38,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -11.834848484848484,
+              -1.8207070707070707,
+              4.648989898989899,
+              12.373737373737374,
+              19.156313131313123
+            ],
+            "dR_pp_min_max": [
+              -17.22222222222222,
+              28.136363636363637
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -17.533521313870544,
+              -12.16413041836621,
+              -6.099049021544662,
+              -0.26087059047356187,
+              3.155282422222314
+            ],
+            "dB_pp_min_max": [
+              -18.886699888399935,
+              4.421634348191353
+            ]
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 57,
+        "baseline_interior_count": 47,
+        "baseline_interior_fraction": 0.8245614035087719,
+        "baseline_extinct_lt_0.05_count": 9,
+        "baseline_saturated_gt_0.95_count": 1,
+        "baseline_R_quantiles_05_50_95": [
+          0.020565656565656565,
+          0.17843434343434345,
+          0.7844141414141408
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 57,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 22,
+            "point_dissociation_fraction": 0.38596491228070173,
+            "point_amp_and_belief_decrease_count": 8,
+            "point_amp_and_belief_decrease_fraction": 0.14035087719298245,
+            "point_standalone_belief_decrease_count": 10,
+            "point_standalone_belief_decrease_fraction": 0.17543859649122806,
+            "point_both_rise_count": 33,
+            "point_both_rise_fraction": 0.5789473684210527,
+            "point_amp_le_margin_count": 2,
+            "point_amp_le_margin_fraction": 0.03508771929824561,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              2.7636363636363637,
+              6.863636363636363,
+              12.974747474747476,
+              19.42929292929293,
+              28.078787878787875
+            ],
+            "dR_pp_min_max": [
+              0.39898989898989895,
+              33.64646464646464
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -1.2958587298623967,
+              0.6277041532525379,
+              3.0784640444234963,
+              5.769600997433592,
+              11.503148380866426
+            ],
+            "dB_pp_min_max": [
+              -2.194233343482001,
+              14.391831903737968
+            ]
+          },
+          "both": {
+            "n": 57,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 33,
+            "point_dissociation_fraction": 0.5789473684210527,
+            "point_amp_and_belief_decrease_count": 22,
+            "point_amp_and_belief_decrease_fraction": 0.38596491228070173,
+            "point_standalone_belief_decrease_count": 33,
+            "point_standalone_belief_decrease_fraction": 0.5789473684210527,
+            "point_both_rise_count": 12,
+            "point_both_rise_fraction": 0.21052631578947367,
+            "point_amp_le_margin_count": 12,
+            "point_amp_le_margin_fraction": 0.21052631578947367,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -13.52020202020202,
+              3.080808080808081,
+              7.636363636363637,
+              14.242424242424242,
+              23.892929292929292
+            ],
+            "dR_pp_min_max": [
+              -16.717171717171716,
+              29.338383838383837
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -13.420518601771741,
+              -6.260231730778029,
+              -1.8882055669739175,
+              1.288840400824963,
+              6.466891743809765
+            ],
+            "dB_pp_min_max": [
+              -15.71159566513277,
+              10.395075766735648
+            ]
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 47,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 14,
+            "point_dissociation_fraction": 0.2978723404255319,
+            "point_amp_and_belief_decrease_count": 2,
+            "point_amp_and_belief_decrease_fraction": 0.0425531914893617,
+            "point_standalone_belief_decrease_count": 2,
+            "point_standalone_belief_decrease_fraction": 0.0425531914893617,
+            "point_both_rise_count": 33,
+            "point_both_rise_fraction": 0.7021276595744681,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.059090909090909,
+              8.83080808080808,
+              15.237373737373739,
+              21.929292929292927,
+              28.12424242424242
+            ],
+            "dR_pp_min_max": [
+              3.9292929292929295,
+              33.64646464646464
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              0.20347658396800772,
+              1.457625395338059,
+              4.142630495185793,
+              6.540864813444722,
+              11.84032995178357
+            ],
+            "dB_pp_min_max": [
+              -1.7996505844113455,
+              14.391831903737968
+            ]
+          },
+          "both": {
+            "n": 47,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 25,
+            "point_dissociation_fraction": 0.5319148936170213,
+            "point_amp_and_belief_decrease_count": 18,
+            "point_amp_and_belief_decrease_fraction": 0.3829787234042553,
+            "point_standalone_belief_decrease_count": 28,
+            "point_standalone_belief_decrease_fraction": 0.5957446808510638,
+            "point_both_rise_count": 12,
+            "point_both_rise_fraction": 0.2553191489361702,
+            "point_amp_le_margin_count": 10,
+            "point_amp_le_margin_fraction": 0.2127659574468085,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -13.7979797979798,
+              3.0353535353535355,
+              7.9393939393939394,
+              18.318181818181817,
+              23.953535353535354
+            ],
+            "dR_pp_min_max": [
+              -16.717171717171716,
+              29.338383838383837
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -13.782304094917603,
+              -7.208914925131388,
+              -2.9928056084948813,
+              2.6340121587150405,
+              6.471887963433618
+            ],
+            "dB_pp_min_max": [
+              -15.71159566513277,
+              10.395075766735648
+            ]
+          }
+        }
+      }
+    },
+    "over_cancellation_subset": {
+      "mu=0.15|q=0.8": {
+        "n_total": 7,
+        "baseline_interior_count": 6,
+        "baseline_interior_fraction": 0.8571428571428571,
+        "baseline_extinct_lt_0.05_count": 0,
+        "baseline_saturated_gt_0.95_count": 1,
+        "baseline_R_quantiles_05_50_95": [
+          0.15980303030303034,
+          0.4212121212121212,
+          0.9088080808080807
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 7,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 5,
+            "point_dissociation_fraction": 0.7142857142857143,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.14285714285714285,
+            "point_standalone_belief_decrease_count": 1,
+            "point_standalone_belief_decrease_fraction": 0.14285714285714285,
+            "point_both_rise_count": 1,
+            "point_both_rise_fraction": 0.14285714285714285,
+            "point_amp_le_margin_count": 1,
+            "point_amp_le_margin_fraction": 0.14285714285714285,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              2.714141414141414,
+              5.265151515151516,
+              7.075757575757575,
+              9.742424242424242,
+              12.168181818181816
+            ],
+            "dR_pp_min_max": [
+              1.7777777777777777,
+              12.727272727272727
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.04275192702587821,
+              0.3483268287358615,
+              1.189476748084625,
+              1.3398099458059245,
+              3.2762173288441505
+            ],
+            "dB_pp_min_max": [
+              -0.19892683717590312,
+              4.0941949395799355
+            ]
+          },
+          "both": {
+            "n": 7,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 1,
+            "point_dissociation_fraction": 0.14285714285714285,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.14285714285714285,
+            "point_standalone_belief_decrease_count": 7,
+            "point_standalone_belief_decrease_fraction": 1.0,
+            "point_both_rise_count": 0,
+            "point_both_rise_fraction": 0.0,
+            "point_amp_le_margin_count": 6,
+            "point_amp_le_margin_fraction": 0.8571428571428571,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -18.817676767676765,
+              -16.828282828282827,
+              -11.984848484848484,
+              -4.457070707070708,
+              0.13838383838383383
+            ],
+            "dR_pp_min_max": [
+              -19.22222222222222,
+              2.0353535353535355
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -15.835616155152033,
+              -14.945493955814973,
+              -13.168867698159206,
+              -11.401445459780707,
+              -4.313269175520983
+            ],
+            "dB_pp_min_max": [
+              -16.196115714257303,
+              -1.5229178826942935
+            ]
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 6,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 5,
+            "point_dissociation_fraction": 0.8333333333333334,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.16666666666666666,
+            "point_standalone_belief_decrease_count": 1,
+            "point_standalone_belief_decrease_fraction": 0.16666666666666666,
+            "point_both_rise_count": 1,
+            "point_both_rise_fraction": 0.16666666666666666,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.082070707070708,
+              5.992424242424242,
+              7.848484848484848,
+              10.303030303030303,
+              12.261363636363637
+            ],
+            "dR_pp_min_max": [
+              4.8989898989899,
+              12.727272727272727
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.055445762678374894,
+              0.5786172826318136,
+              1.2507468679512408,
+              1.3537064247999586,
+              3.4125469306334497
+            ],
+            "dB_pp_min_max": [
+              -0.19892683717590312,
+              4.0941949395799355
+            ]
+          },
+          "both": {
+            "n": 6,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 1,
+            "point_dissociation_fraction": 0.16666666666666666,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.16666666666666666,
+            "point_standalone_belief_decrease_count": 6,
+            "point_standalone_belief_decrease_fraction": 1.0,
+            "point_both_rise_count": 0,
+            "point_both_rise_fraction": 0.0,
+            "point_amp_le_margin_count": 5,
+            "point_amp_le_margin_fraction": 0.8333333333333334,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -17.3510101010101,
+              -14.833333333333332,
+              -8.305555555555555,
+              -4.372474747474747,
+              0.4545454545454546
+            ],
+            "dR_pp_min_max": [
+              -17.873737373737374,
+              2.0353535353535355
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -14.969972236527354,
+              -14.464619970332457,
+              -12.573834879468691,
+              -11.112767159281972,
+              -3.8482106267165292
+            ],
+            "dB_pp_min_max": [
+              -14.994450517239738,
+              -1.5229178826942935
+            ]
+          }
+        }
+      },
+      "mu=0.15|q=0.2": {
+        "n_total": 7,
+        "baseline_interior_count": 6,
+        "baseline_interior_fraction": 0.8571428571428571,
+        "baseline_extinct_lt_0.05_count": 1,
+        "baseline_saturated_gt_0.95_count": 0,
+        "baseline_R_quantiles_05_50_95": [
+          0.05870707070707071,
+          0.19752525252525252,
+          0.689424242424242
+        ],
+        "unconditional": {
+          "direct": {
+            "n": 7,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 4,
+            "point_dissociation_fraction": 0.5714285714285714,
+            "point_amp_and_belief_decrease_count": 2,
+            "point_amp_and_belief_decrease_fraction": 0.2857142857142857,
+            "point_standalone_belief_decrease_count": 2,
+            "point_standalone_belief_decrease_fraction": 0.2857142857142857,
+            "point_both_rise_count": 3,
+            "point_both_rise_fraction": 0.42857142857142855,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              3.443434343434343,
+              6.237373737373737,
+              7.616161616161617,
+              8.815656565656566,
+              12.69343434343434
+            ],
+            "dR_pp_min_max": [
+              2.6767676767676765,
+              13.88888888888889
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.8221355655842558,
+              -0.003772728891674737,
+              1.1156264399535567,
+              2.6620834376858458,
+              4.445607950398853
+            ],
+            "dB_pp_min_max": [
+              -1.1367865042253307,
+              5.072420663711654
+            ]
+          },
+          "both": {
+            "n": 7,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 2,
+            "point_dissociation_fraction": 0.2857142857142857,
+            "point_amp_and_belief_decrease_count": 2,
+            "point_amp_and_belief_decrease_fraction": 0.2857142857142857,
+            "point_standalone_belief_decrease_count": 7,
+            "point_standalone_belief_decrease_fraction": 1.0,
+            "point_both_rise_count": 0,
+            "point_both_rise_fraction": 0.0,
+            "point_amp_le_margin_count": 5,
+            "point_amp_le_margin_fraction": 0.7142857142857143,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -18.564646464646465,
+              -0.7803030303030304,
+              1.1868686868686869,
+              1.9974747474747474,
+              3.0535353535353527
+            ],
+            "dR_pp_min_max": [
+              -25.51010101010101,
+              3.3383838383838382
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -17.326181617175113,
+              -6.643314563802185,
+              -4.6141532187357726,
+              -2.5901752620576115,
+              -1.0993915483173697
+            ],
+            "dB_pp_min_max": [
+              -21.209878951664024,
+              -0.9228154359500949
+            ]
+          }
+        },
+        "interior_baseline_only": {
+          "direct": {
+            "n": 6,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 3,
+            "point_dissociation_fraction": 0.5,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.16666666666666666,
+            "point_standalone_belief_decrease_count": 1,
+            "point_standalone_belief_decrease_fraction": 0.16666666666666666,
+            "point_both_rise_count": 3,
+            "point_both_rise_fraction": 0.5,
+            "point_amp_le_margin_count": 0,
+            "point_amp_le_margin_fraction": 0.0,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              5.734848484848484,
+              7.335858585858586,
+              7.671717171717171,
+              9.359848484848484,
+              12.892676767676768
+            ],
+            "dR_pp_min_max": [
+              5.232323232323232,
+              13.88888888888889
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -0.045861385490044704,
+              0.3392100482171881,
+              1.72837418132813,
+              2.822564195177417,
+              4.550076735950988
+            ],
+            "dB_pp_min_max": [
+              -0.08795004208841467,
+              5.072420663711654
+            ]
+          },
+          "both": {
+            "n": 6,
+            "exact_dR_margin_ties": 0,
+            "point_dissociation_count": 1,
+            "point_dissociation_fraction": 0.16666666666666666,
+            "point_amp_and_belief_decrease_count": 1,
+            "point_amp_and_belief_decrease_fraction": 0.16666666666666666,
+            "point_standalone_belief_decrease_count": 6,
+            "point_standalone_belief_decrease_fraction": 1.0,
+            "point_both_rise_count": 0,
+            "point_both_rise_fraction": 0.0,
+            "point_amp_le_margin_count": 5,
+            "point_amp_le_margin_fraction": 0.8333333333333334,
+            "dR_pp_quantiles_05_25_50_75_95": [
+              -19.72222222222222,
+              -1.5694444444444444,
+              0.9924242424242424,
+              1.5012626262626263,
+              2.1931818181818183
+            ],
+            "dR_pp_min_max": [
+              -25.51010101010101,
+              2.388888888888889
+            ],
+            "dB_pp_quantiles_05_25_50_75_95": [
+              -17.973464506256597,
+              -7.453767866918254,
+              -4.81828058815291,
+              -3.905249339889603,
+              -2.0507888696159773
+            ],
+            "dB_pp_min_max": [
+              -21.209878951664024,
+              -1.511402477174343
+            ]
+          }
+        }
+      }
+    }
+  }
+}

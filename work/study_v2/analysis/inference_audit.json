@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "scope": "Independent primary inference and declared supporting zero-variance audit.",
+  "raw_main_rows": 62560,
+  "primary_graph_blocks": 30,
+  "actor_draws_averaged_within_each_block": 2,
+  "primary_weighted_contrasts_checked": 792,
+  "maximum_primary_estimate_difference": 0.0,
+  "maximum_primary_standard_error_difference": 0.0,
+  "bootstrap_replicates_independently_recomputed": 5000,
+  "bootstrap_method": "Naive direct resampled complete-block means with original standard errors; higher 95th percentile.",
+  "bootstrap_stream_key": [
+    20261031,
+    2,
+    60,
+    1
+  ],
+  "independent_primary_critical_value": 3.741888238361651,
+  "production_primary_critical_value": 3.74188823836165,
+  "maximum_primary_interval_endpoint_difference": 2.7755575615628914e-17,
+  "endpoint_case_pairs_checked": 324,
+  "classification_records_checked": 972,
+  "primary_classification_summary_verified": {
+    "0.02": {
+      "cases": 324,
+      "dissociation": 127,
+      "not_estimable": 0,
+      "approximately_unchanged_belief": 146,
+      "belief_decrease": 132
+    },
+    "0.01": {
+      "cases": 324,
+      "dissociation": 97,
+      "not_estimable": 0,
+      "approximately_unchanged_belief": 83,
+      "belief_decrease": 132
+    },
+    "0.05": {
+      "cases": 324,
+      "dissociation": 175,
+      "not_estimable": 0,
+      "approximately_unchanged_belief": 262,
+      "belief_decrease": 132
+    }
+  },
+  "supporting_contrasts_with_unregistered_zero_variance": 72,
+  "supporting_zero_variance_bounds_remain_null": true,
+  "uncertainty_interpretation": "Monte Carlo uncertainty within the simulator, not human-population uncertainty",
+  "coverage_scope": "Simultaneous within each named family, not jointly across all families",
+  "production_analysis_source_sha256": "7304417a6895832a928ea71d300c85509bd01577e85f94e617f7269522902a91",
+  "audit_source_sha256": "79e5a761a53e275978332391031f0538f8d3ec043c7da87eee9d2454ee1de066"
+}

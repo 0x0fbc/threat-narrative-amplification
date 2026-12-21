@@ -1,0 +1,4 @@
+dataset,primary_contrasts,fixed_SE_critical,studentized_critical,studentized_to_fixed_halfwidth_ratio,wider_studentized_bands,bootstrap_replicates,zero_denominator_replicates,infinite_replicates
+original,792,3.7418882383616485,5.1768110232736815,1.3834755859892547,792,5000,0,0
+confirmation_91,792,3.7624967063709085,5.062811086718319,1.3455988089360003,792,5000,0,0
+confirmation_92,792,3.753298640517979,4.9851871870315545,1.3282149022768854,792,5000,0,0

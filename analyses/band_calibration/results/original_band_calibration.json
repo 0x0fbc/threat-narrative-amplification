@@ -1,0 +1,144 @@
+{
+  "description": "Coverage of the original fixed-SE and studentized simultaneous bands when the observed 30 x 792 block matrix is the population (report only; stand-in population, not the simulator)",
+  "matrix_shape": [
+    30,
+    792
+  ],
+  "valid_contrasts": 792,
+  "results_jsonl_sha256": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+  "prospective_analysis_plan_sha256": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9",
+  "code_sha256": {
+    "bands.py": "a3159e60df622aa014da2d60436d683ebfc356bd775dffcb5b017f7796625496",
+    "calibrate_original_bands.py": "e047924c0e4934b6068d9aa3158c4f7d501068d91ec2b25a9228b94245073b8e",
+    "results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+    "prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9"
+  },
+  "bootstrap_seed_original": [
+    20261031,
+    2,
+    60,
+    1
+  ],
+  "critical_values_reproduced": {
+    "fixed_SE": 3.7418882383616485,
+    "studentized": 5.1768110232736815
+  },
+  "calibration_seed": 11220401,
+  "replications": 1000,
+  "bootstrap_replicates": 5000,
+  "modes": {
+    "resample": {
+      "units": 30,
+      "contrasts": 792,
+      "mode": "resample",
+      "replications": 1000,
+      "replicates": 5000,
+      "nominal": 0.95,
+      "coverage": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "finite_fraction": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "monte_carlo_se": 0.006892024376045114,
+      "distinct_population_rows_per_sample": {
+        "mean": 19.114,
+        "min": 14,
+        "max": 25
+      },
+      "seconds": 1912.5105845620274,
+      "observed_coverage_se": {
+        "fixed_SE": 0.015284501954594399,
+        "studentized": 0.005891010100144119
+      },
+      "coverage_given_finite": {
+        "fixed_SE": 0.628,
+        "studentized": 0.964
+      },
+      "calibration_seed": 11220401,
+      "stand_in_population": {
+        "description": "observed original 30 x 792 block matrix",
+        "shape": [
+          30,
+          792
+        ]
+      },
+      "code_sha256": {
+        "bands.py": "a3159e60df622aa014da2d60436d683ebfc356bd775dffcb5b017f7796625496",
+        "calibrate_original_bands.py": "e047924c0e4934b6068d9aa3158c4f7d501068d91ec2b25a9228b94245073b8e",
+        "results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+        "prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9"
+      },
+      "environment": {
+        "python": "3.12.14",
+        "numpy": "2.3.5",
+        "cpu_affinity": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      }
+    },
+    "gaussian": {
+      "units": 30,
+      "contrasts": 792,
+      "mode": "gaussian",
+      "replications": 1000,
+      "replicates": 5000,
+      "nominal": 0.95,
+      "coverage": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "finite_fraction": {
+        "fixed_SE": 1.0,
+        "studentized": 1.0
+      },
+      "monte_carlo_se": 0.006892024376045114,
+      "seconds": 1906.0862237510155,
+      "observed_coverage_se": {
+        "fixed_SE": 0.013939296969359681,
+        "studentized": 0.0035820385257559714
+      },
+      "coverage_given_finite": {
+        "fixed_SE": 0.736,
+        "studentized": 0.987
+      },
+      "calibration_seed": 11220401,
+      "stand_in_population": {
+        "description": "observed original 30 x 792 block matrix",
+        "shape": [
+          30,
+          792
+        ]
+      },
+      "code_sha256": {
+        "bands.py": "a3159e60df622aa014da2d60436d683ebfc356bd775dffcb5b017f7796625496",
+        "calibrate_original_bands.py": "e047924c0e4934b6068d9aa3158c4f7d501068d91ec2b25a9228b94245073b8e",
+        "results.jsonl": "4dd76b05a157bdfee0f8fbb8ce2d1993f90c9c0c62f234aa29ecd7077acdea4b",
+        "prospective_analysis_plan.json": "22f7ea57a06d0006ce0d31d558ce0d009eada044ace9a8c52ae4dcf953bb05e9"
+      },
+      "environment": {
+        "python": "3.12.14",
+        "numpy": "2.3.5",
+        "cpu_affinity": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      }
+    }
+  }
+}
